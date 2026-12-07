@@ -1,0 +1,49 @@
+---
+/** Decorative illustration: a car under a fitted cover, plus a printed spare tire cover. */
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+<svg class={className} viewBox="0 0 560 420" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <!-- ground shadow -->
+  <ellipse cx="278" cy="342" rx="250" ry="16" fill="currentColor" opacity="0.18" />
+
+  <!-- tyres peeking below the hem -->
+  <g fill="#0a0a0e">
+    <circle cx="150" cy="300" r="40" />
+    <circle cx="390" cy="300" r="40" />
+  </g>
+  <g fill="#3a3846">
+    <circle cx="150" cy="300" r="18" />
+    <circle cx="390" cy="300" r="18" />
+  </g>
+
+  <!-- the cover -->
+  <path
+    d="M40 300C38 268 52 250 84 244L150 232C182 190 222 164 272 160L372 160C414 162 444 190 472 226C502 234 518 256 516 300L445 300A55 55 0 0 0 335 300L205 300A55 55 0 0 0 95 300Z"
+    fill="var(--color-accent)"
+  />
+  <!-- soft highlight on the roof -->
+  <path d="M190 214c30-30 60-44 92-46h86c26 2 50 16 70 40" stroke="#fff" stroke-opacity="0.3" stroke-width="9" stroke-linecap="round" />
+  <!-- drape folds -->
+  <path d="M236 168c-6 34-4 72 6 120M320 160c6 40 4 86-6 132M408 178c12 30 16 62 12 96M150 238c8 18 10 34 6 52" stroke="#0a0a0e" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round" />
+  <!-- elastic hem stitch -->
+  <path
+    d="M46 292H90M210 292H330M450 292H508M88 300A62 62 0 0 1 212 300M328 300A62 62 0 0 1 452 300"
+    stroke="var(--color-lime)" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"
+  />
+
+  <!-- spare tire cover -->
+  <g transform="translate(468 92)">
+    <circle r="64" fill="#0a0a0e" />
+    <circle r="56" fill="var(--color-lime)" />
+    <circle r="48" stroke="#0a0a0e" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5" />
+    <path d="M-26 14c4-18 14-28 26-28s22 10 26 28" stroke="#0a0a0e" stroke-width="6" stroke-linecap="round" />
+    <circle cx="0" cy="-24" r="5" fill="#0a0a0e" />
+  </g>
+
+  <!-- sparkles -->
+  <g fill="var(--color-lime)">
+    <path d="M70 120l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" />
+    <path d="M330 72l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity="0.8" />
+  </g>
+</svg>

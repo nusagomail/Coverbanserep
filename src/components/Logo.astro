@@ -1,0 +1,39 @@
+---
+interface Props {
+  class?: string;
+  /** Show the drape mark next to the wordmark. */
+  mark?: boolean;
+}
+const { class: className = '', mark = true } = Astro.props;
+const width = mark ? 190 : 150;
+---
+<svg
+  class={className}
+  viewBox={`0 0 ${width} 32`}
+  height="32"
+  width={width}
+  role="img"
+  aria-label="Multicover"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  {mark && (
+    <g aria-hidden="true">
+      <rect x="0" y="0" width="32" height="32" rx="10" fill="var(--color-accent)" />
+      <!-- a cover draped over a car roof -->
+      <path d="M5 23c1.5-6 5-10 11-10s9.5 4 11 10" fill="none" stroke="var(--color-on-accent)" stroke-width="3" stroke-linecap="round" />
+      <path d="M8.5 23c1.2-4 3.8-6.6 7.5-6.6s6.3 2.6 7.5 6.6" fill="none" stroke="var(--color-lime)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 2.2" />
+      <circle cx="16" cy="8" r="2" fill="var(--color-lime)" />
+    </g>
+  )}
+  <text
+    x={mark ? 40 : 0}
+    y="24"
+    fill="currentColor"
+    font-family="'Bricolage Grotesque Variable','Bricolage Grotesque Fallback',system-ui,sans-serif"
+    font-size="25"
+    font-weight="800"
+    letter-spacing="-1"
+    textLength="150"
+    lengthAdjust="spacingAndGlyphs"
+  >multicover</text>
+</svg>

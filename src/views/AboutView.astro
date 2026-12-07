@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Cta from '../components/Cta.astro';
+import { t, type Locale } from '../i18n/ui';
+import { pagePath } from '../i18n/routes';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+
+const copy = {
+  id: {
+    title: 'Tentang Multicover, Toko Cover Kendaraan Online | Multicover',
+    description:
+      'Multicover adalah toko cover kendaraan: cover mobil, cover motor, cover ban serep, dan custom print. Pesan via WhatsApp, kirim ke seluruh Indonesia.',
+    eyebrow: 'Tentang kami',
+    h1: 'Tentang Multicover, Toko Cover Kendaraan',
+    lead: 'Multicover adalah toko cover kendaraan yang fokus pada satu hal: membuat mobil dan motor Anda tetap terlindungi dengan cover yang pas, awet, dan mudah dipesan.',
+    sections: [
+      {
+        title: 'Spesialis cover kendaraan',
+        text: 'Kami menyediakan cover mobil, cover motor, dan cover ban serep, termasuk cover ban serep custom print dengan desain Anda sendiri. Setiap produk punya pilihan ukuran yang disesuaikan dengan kelas kendaraan.',
+      },
+      {
+        title: 'Pesan semudah chat',
+        text: 'Tidak perlu membuat akun atau mengisi formulir panjang. Pilih produk di situs ini, kirim pesan WhatsApp yang sudah terisi otomatis, dan tim kami akan membantu memastikan ukurannya sebelum pesanan diproses.',
+      },
+      {
+        title: 'Dikirim ke seluruh Indonesia',
+        text: 'Pesanan dikemas ringkas dan dikirim lewat ekspedisi pilihan Anda. Nomor resi kami kirim lewat chat agar Anda bisa memantau pengiriman.',
+      },
+    ],
+    commitTitle: 'Yang kami jaga',
+    commits: [
+      { title: 'Ukuran yang pas', text: 'Kami membantu mencocokkan ukuran dengan tipe kendaraan Anda sebelum pesanan diproses.' },
+      { title: 'Harga yang jelas', text: 'Harga setiap varian tercantum di situs. Ongkos kirim diinformasikan sebelum Anda membayar.' },
+      { title: 'Desain disetujui dulu', text: 'Untuk custom print, mockup dikirim dan disetujui sebelum cover dicetak.' },
+      { title: 'Mudah dihubungi', text: 'Tanya jawab dan pemesanan dilayani lewat WhatsApp dan telepon pada jam operasional.' },
+    ],
+  },
+  en: {
+    title: 'About Multicover, Online Vehicle Cover Shop | Multicover',
+    description:
+      'Multicover is a vehicle cover shop: car covers, motorcycle covers, spare tire covers and custom prints. Order on WhatsApp, shipped across Indonesia.',
+    eyebrow: 'About us',
+    h1: 'About Multicover, Your Vehicle Cover Shop',
+    lead: 'Multicover is a vehicle cover shop focused on one thing: keeping your car and motorcycle protected with covers that fit, last and are easy to order.',
+    sections: [
+      {
+        title: 'Vehicle cover specialists',
+        text: 'We offer car covers, motorcycle covers and spare tire covers, including spare tire covers custom printed with your own design. Every product comes in sizes matched to vehicle classes.',
+      },
+      {
+        title: 'Ordering is as easy as a chat',
+        text: 'No account and no long forms. Choose a product on this site, send the pre-filled WhatsApp message, and our team will help confirm the size before your order is processed.',
+      },
+      {
+        title: 'Shipped across Indonesia',
+        text: 'Orders are packed compactly and sent with your preferred courier. We send the tracking number in the chat so you can follow the delivery.',
+      },
+    ],
+    commitTitle: 'What we stand by',
+    commits: [
+      { title: 'The right fit', text: 'We help match the size to your vehicle model before your order is processed.' },
+      { title: 'Clear prices', text: 'Every variant’s price is listed on the site. Shipping is confirmed before you pay.' },
+      { title: 'Designs approved first', text: 'For custom prints, a mockup is sent and approved before the cover is printed.' },
+      { title: 'Easy to reach', text: 'Questions and orders are handled on WhatsApp and by phone during business hours.' },
+    ],
+  },
+}[locale];
+
+const path = pagePath('about', locale);
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  { name: d.nav.about, path },
+];
+---
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  path={path}
+  alternates={{ id: pagePath('about', 'id'), en: pagePath('about', 'en') }}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} locale={locale} eyebrow={copy.eyebrow} title={copy.h1} lead={copy.lead} />
+
+  <div class="container-site grid gap-16 pb-16 sm:pb-20">
+    <div class="grid gap-5 md:grid-cols-3">
+      {copy.sections.map((s, i) => (
+        <section class:list={['stitch rounded-(--radius-card) p-7 sm:p-8', i === 1 ? 'weave bg-panel text-panel-text' : i === 2 ? 'bg-lime text-on-lime' : 'card']}>
+          <span class="text-5xl font-extrabold" aria-hidden="true">0{i + 1}</span>
+          <h2 class="mt-3 text-xl font-extrabold">{s.title}</h2>
+          <p class:list={['mt-3 leading-relaxed', i === 0 ? 'text-muted' : 'opacity-80']}>{s.text}</p>
+        </section>
+      ))}
+    </div>
+
+    <section aria-labelledby="komitmen">
+      <h2 id="komitmen" class="text-3xl font-extrabold leading-tight sm:text-4xl">{copy.commitTitle}</h2>
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2">
+        {copy.commits.map((c) => (
+          <li class="card flex gap-4 p-6">
+            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </span>
+            <div>
+              <h3 class="font-extrabold">{c.title}</h3>
+              <p class="mt-1 leading-relaxed text-muted">{c.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <Cta locale={locale} />
+  </div>
+</BaseLayout>

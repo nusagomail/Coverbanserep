@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import WaButton from '../components/WaButton.astro';
+import { t, type Locale } from '../i18n/ui';
+import { pagePath } from '../i18n/routes';
+import { bisnis } from '../data/bisnis';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+
+const copy = {
+  id: {
+    title: 'Kontak: Order Cover via WhatsApp | Multicover',
+    description: `Order cover via WhatsApp atau telepon ${bisnis.teleponTampil}. Buka ${bisnis.jam.id}, pengiriman ke seluruh Indonesia.`,
+    eyebrow: 'Kontak',
+    h1: 'Kontak dan Order Cover via WhatsApp',
+    lead: 'Cara tercepat untuk order cover via WhatsApp: kirim pesan berisi produk, varian, dan tipe kendaraan Anda. Tim kami membalas pada jam operasional.',
+    waTitle: 'Chat WhatsApp',
+    waText: 'Kirim pesan kapan saja. Kami membalas pada jam operasional.',
+    phoneTitle: 'Telepon',
+    phoneText: 'Hubungi kami langsung pada jam operasional.',
+    addressTitle: 'Alamat',
+    hoursTitle: 'Jam operasional',
+    areaTitle: 'Pengiriman',
+    areaText: 'Pesanan dikirim ke alamat Anda di seluruh Indonesia lewat ekspedisi pilihan.',
+    prepTitle: 'Sertakan info ini saat chat',
+    prep: ['Produk dan varian yang diinginkan', 'Merek, tipe, dan tahun kendaraan', 'Warna dan jumlah pesanan', 'Alamat pengiriman lengkap'],
+  },
+  en: {
+    title: 'Contact: Order Covers on WhatsApp | Multicover',
+    description: `Order covers on WhatsApp or by phone at ${bisnis.teleponTampil}. Open ${bisnis.jam.en}, shipping across Indonesia.`,
+    eyebrow: 'Contact',
+    h1: 'Contact Us and Order Covers on WhatsApp',
+    lead: 'The fastest way to order covers on WhatsApp: send a message with the product, variant and your vehicle model. Our team replies during business hours.',
+    waTitle: 'WhatsApp chat',
+    waText: 'Send a message at any time. We reply during business hours.',
+    phoneTitle: 'Phone',
+    phoneText: 'Call us directly during business hours.',
+    addressTitle: 'Address',
+    hoursTitle: 'Business hours',
+    areaTitle: 'Shipping',
+    areaText: 'Orders are delivered to your address anywhere in Indonesia with your preferred courier.',
+    prepTitle: 'Include this in your chat',
+    prep: ['The product and variant you want', 'Your vehicle’s make, model and year', 'Colour and quantity', 'Full delivery address'],
+  },
+}[locale];
+
+const path = pagePath('contact', locale);
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  { name: d.nav.contact, path },
+];
+const label = 'text-sm font-bold text-muted';
+---
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  path={path}
+  alternates={{ id: pagePath('contact', 'id'), en: pagePath('contact', 'en') }}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} locale={locale} eyebrow={copy.eyebrow} title={copy.h1} lead={copy.lead} />
+
+  <div class="container-site grid gap-5 pb-16 sm:pb-20 lg:grid-cols-[1.25fr_1fr]">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <section class="weave relative overflow-hidden rounded-(--radius-card) bg-panel p-7 text-panel-text sm:col-span-2 sm:p-9">
+        <div class="pointer-events-none absolute -right-20 -bottom-24 size-64 rounded-full bg-accent/50 blur-2xl" aria-hidden="true"></div>
+        <h2 class="relative text-3xl font-extrabold">{copy.waTitle}</h2>
+        <p class="relative mt-2 text-panel-muted">{copy.waText}</p>
+        <WaButton locale={locale} variant="lime" class="relative mt-7" />
+      </section>
+
+      <section class="card p-7">
+        <h2 class={label}>{copy.phoneTitle}</h2>
+        <a href={bisnis.teleponHref} class="mt-3 inline-block text-xl font-extrabold tabular-nums underline decoration-border underline-offset-4 hover:text-accent-text hover:decoration-accent-text">{bisnis.teleponTampil}</a>
+        <p class="mt-2 text-sm text-muted">{copy.phoneText}</p>
+      </section>
+
+      <section class="card p-7">
+        <h2 class={label}>{copy.hoursTitle}</h2>
+        <p class="mt-3 text-lg font-extrabold">{bisnis.jam[locale]}</p>
+      </section>
+
+      <section class="card p-7">
+        <h2 class={label}>{copy.addressTitle}</h2>
+        <address class="mt-3 leading-relaxed not-italic">{bisnis.alamatSatuBaris}</address>
+      </section>
+
+      <section class="card p-7">
+        <h2 class={label}>{copy.areaTitle}</h2>
+        <p class="mt-3 text-lg font-extrabold">{d.footer.serviceAreaValue}</p>
+        <p class="mt-1 text-sm text-muted">{copy.areaText}</p>
+      </section>
+    </div>
+
+    <aside aria-labelledby="persiapan" class="stitch self-start rounded-(--radius-card) bg-lime p-7 text-on-lime sm:p-9">
+      <h2 id="persiapan" class="text-2xl font-extrabold">{copy.prepTitle}</h2>
+      <ol class="mt-6 space-y-4">
+        {copy.prep.map((p, i) => (
+          <li class="flex gap-3 leading-relaxed">
+            <span class="grid size-7 shrink-0 place-items-center rounded-full bg-on-lime text-xs font-extrabold text-lime">{i + 1}</span>
+            <span class="font-semibold">{p}</span>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </div>
+</BaseLayout>

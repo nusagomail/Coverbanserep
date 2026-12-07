@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import PostCard from '../components/PostCard.astro';
+import Pagination from '../components/Pagination.astro';
+import Cta from '../components/Cta.astro';
+import { t, locales, type Locale } from '../i18n/ui';
+import { blogIndexPath, pagePath, type Alternates } from '../i18n/routes';
+import { getPosts, POSTS_PER_PAGE } from '../lib/content';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale; page?: number }
+const { locale, page = 1 } = Astro.props;
+const d = t(locale);
+
+const copy = {
+  id: {
+    title: 'Blog: Tips Cover Kendaraan | Multicover',
+    description:
+      'Tips cover kendaraan dari Multicover: cara memilih ukuran cover mobil, bahan cover motor, merawat cover, dan menyiapkan desain custom print.',
+    h1: 'Blog: Tips Cover Kendaraan',
+    lead: 'Kumpulan tips cover kendaraan dari tim Multicover, mulai dari memilih ukuran dan bahan yang tepat hingga menyiapkan desain cover ban serep custom.',
+    empty: 'Belum ada artikel. Silakan kunjungi kembali nanti.',
+    pageTitle: (n: number) => `Blog: Tips Cover Kendaraan, Halaman ${n} | Multicover`,
+    pageDescription: (n: number) => `Tips cover kendaraan dari Multicover, halaman ${n}: cara memilih, merawat, dan mendesain cover mobil, motor, dan ban serep.`,
+  },
+  en: {
+    title: 'Blog: Vehicle Cover Tips | Multicover',
+    description:
+      'Vehicle cover tips from Multicover: choosing a car cover size, motorcycle cover materials, cover care, and preparing custom print designs.',
+    h1: 'Blog: Vehicle Cover Tips',
+    lead: 'Vehicle cover tips from the Multicover team, from choosing the right size and material to preparing a custom spare tire cover design.',
+    empty: 'No articles yet. Please check back soon.',
+    pageTitle: (n: number) => `Blog: Vehicle Cover Tips, Page ${n} | Multicover`,
+    pageDescription: (n: number) => `Vehicle cover tips from Multicover, page ${n}: choosing, caring for and designing car, motorcycle and spare tire covers.`,
+  },
+}[locale];
+
+const all = await getPosts(locale);
+const last = Math.max(1, Math.ceil(all.length / POSTS_PER_PAGE));
+const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+
+const lastPages = Object.fromEntries(
+  await Promise.all(
+    locales.map(async (l) => [l, Math.max(1, Math.ceil((await getPosts(l)).length / POSTS_PER_PAGE))] as const),
+  ),
+) as Record<Locale, number>;
+const alternates: Alternates = {};
+for (const l of locales) if (page <= lastPages[l]) alternates[l] = blogIndexPath(l, page);
+
+const path = blogIndexPath(locale, page);
+const blogRoot = { name: d.nav.blog, path: pagePath('blog', locale) };
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  blogRoot,
+  ...(page > 1 ? [{ name: `${d.content.page} ${page}`, path }] : []),
+];
+---
+<BaseLayout
+  title={page > 1 ? copy.pageTitle(page) : copy.title}
+  description={page > 1 ? copy.pageDescription(page) : copy.description}
+  locale={locale}
+  path={path}
+  alternates={alternates}
+  langFallback={pagePath('blog', locale === 'id' ? 'en' : 'id')}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <section>
+    <div class="container-site pt-8 pb-10 sm:pt-12 sm:pb-14">
+      <Breadcrumb items={crumbs} locale={locale} />
+      <h1 class="mt-8 max-w-4xl text-4xl font-extrabold leading-[1.05] sm:text-6xl">{copy.h1}</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{copy.lead}</p>
+    </div>
+  </section>
+
+  <div class="container-site pb-12 sm:pb-16">
+    {posts.length > 0 ? (
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p) => <li class="grid"><PostCard post={p} locale={locale} headingLevel="h2" /></li>)}
+      </ul>
+    ) : (
+      <p class="text-muted">{copy.empty}</p>
+    )}
+    <div class="mt-10"><Pagination current={page} last={last} locale={locale} /></div>
+  </div>
+
+  <div class="container-site pb-16 sm:pb-20">
+    <Cta locale={locale} />
+  </div>
+</BaseLayout>

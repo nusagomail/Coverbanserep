@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import WaButton from '../components/WaButton.astro';
+import { t, type Locale } from '../i18n/ui';
+import { pagePath } from '../i18n/routes';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+
+const copy = {
+  id: {
+    title: 'Kebijakan Privasi | Multicover',
+    description:
+      'Kebijakan privasi situs Multicover: tanpa cookie, tanpa formulir, analitik tanpa cookie, serta cara kami menangani pesan WhatsApp Anda.',
+    h1: 'Kebijakan Privasi',
+    updated: 'Terakhir diperbarui: 7 Desember 2026',
+    sections: [
+      { title: 'Ringkasan', text: 'Situs ini dirancang untuk mengumpulkan data seminimal mungkin. Kami tidak menggunakan cookie, tidak menyediakan formulir, dan tidak meminta Anda membuat akun.' },
+      { title: 'Cookie', text: 'Situs ini tidak memasang cookie. Pilihan tema terang atau gelap hanya disimpan di penyimpanan lokal peramban Anda dan tidak dikirimkan kepada kami.' },
+      { title: 'Analitik', text: 'Kami menggunakan Cloudflare Web Analytics untuk melihat statistik kunjungan secara agregat, misalnya jumlah pengunjung per halaman. Layanan ini tidak menggunakan cookie dan tidak digunakan untuk mengidentifikasi Anda secara pribadi.' },
+      { title: 'Menghubungi kami melalui WhatsApp', text: 'Saat Anda menekan tombol WhatsApp, Anda akan diarahkan ke WhatsApp. Pesan yang Anda kirim diproses oleh WhatsApp (Meta) sesuai kebijakan privasinya. Kami hanya menggunakan isi pesan dan nomor Anda untuk menjawab pertanyaan serta memproses pesanan Anda.' },
+      { title: 'Pertanyaan', text: 'Jika Anda memiliki pertanyaan mengenai privasi atau kebijakan ini, silakan hubungi kami melalui WhatsApp.' },
+    ],
+  },
+  en: {
+    title: 'Privacy Policy | Multicover',
+    description:
+      'Multicover website privacy policy: no cookies, no forms, cookieless analytics, and how we handle your WhatsApp messages.',
+    h1: 'Privacy Policy',
+    updated: 'Last updated: 7 December 2026',
+    sections: [
+      { title: 'Summary', text: 'This website is designed to collect as little data as possible. We do not use cookies, we do not provide forms, and you are never asked to create an account.' },
+      { title: 'Cookies', text: 'This website does not set cookies. Your light or dark theme preference is stored only in your browser’s local storage and is never sent to us.' },
+      { title: 'Analytics', text: 'We use Cloudflare Web Analytics to view aggregate visit statistics, such as the number of visitors per page. This service does not use cookies and is not used to identify you personally.' },
+      { title: 'Contacting us on WhatsApp', text: 'When you press a WhatsApp button, you are redirected to WhatsApp. Messages you send are processed by WhatsApp (Meta) in accordance with its privacy policy. We use your message and phone number only to answer your questions and process your order.' },
+      { title: 'Questions', text: 'If you have any questions about privacy or this policy, please contact us on WhatsApp.' },
+    ],
+  },
+}[locale];
+
+const path = pagePath('privacy', locale);
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  { name: d.nav.privacy, path },
+];
+---
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  path={path}
+  alternates={{ id: pagePath('privacy', 'id'), en: pagePath('privacy', 'en') }}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} locale={locale} title={copy.h1}>
+    <p class="mt-4 text-sm text-muted">{copy.updated}</p>
+  </PageHeader>
+
+  <div class="container-site py-12 sm:py-16">
+    <div class="prose-mc">
+      {copy.sections.map((s) => (
+        <>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+        </>
+      ))}
+    </div>
+    <WaButton locale={locale} class="mt-8" />
+  </div>
+</BaseLayout>

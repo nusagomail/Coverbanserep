@@ -1,0 +1,41 @@
+---
+import Img from './Img.astro';
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { productPath } from '../i18n/routes';
+import { rupiah, type ProdukEntry } from '../lib/content';
+
+interface Props { entry: ProdukEntry; locale: Locale; headingLevel?: 'h2' | 'h3' }
+const { entry, locale, headingLevel: Heading = 'h3' } = Astro.props;
+const { data } = entry;
+const d = t(locale);
+const img = data.gambar[0];
+const href = productPath(data.slug, locale);
+const from = Math.min(...data.varian.map((v) => v.harga));
+---
+<article class="group card relative flex flex-col overflow-hidden p-2 transition-[transform,box-shadow] duration-200 focus-within:-translate-y-1 hover:-translate-y-1">
+  <div class="relative aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-surface-2">
+    <Img
+      src={img.src}
+      alt=""
+      widths={[320, 480, 640]}
+      sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+      class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+    />
+    <p class="price-tag absolute bottom-3 left-3 text-sm"><small>{d.product.from}</small>{rupiah(from)}</p>
+  </div>
+  <div class="flex flex-1 flex-col px-3 pt-4 pb-3">
+    <p class="text-xs font-semibold tracking-wide text-muted">{data.namaAlternatif}</p>
+    <Heading class="mt-1 text-xl font-extrabold">
+      <a href={href} class="after:absolute after:inset-0 after:content-['']">{data.nama}</a>
+    </Heading>
+    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{data.ringkasan}</p>
+    <span class="min-h-4 flex-1" aria-hidden="true"></span>
+    <span class="mt-auto inline-flex items-center justify-between rounded-full bg-surface-2 py-2 pr-2 pl-4 text-sm font-bold transition-colors group-hover:bg-accent group-hover:text-on-accent" aria-hidden="true">
+      {d.buttons.readMore}
+      <span class="grid size-7 place-items-center rounded-full bg-surface text-text">
+        <svg class="size-4 -rotate-45 transition-transform group-hover:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </span>
+    </span>
+  </div>
+</article>
