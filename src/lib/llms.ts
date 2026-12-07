@@ -23,7 +23,7 @@ export function buildLlmsTxt(site: URL, data: Record<Locale, LlmsProduct[]>): st
     items.map((p) => `- [${p.nama}](${abs(site, p.path)}): ${p.ringkasan} (${from} ${rupiah(p.hargaMulai)})`).join('\n');
   return `# ${bisnis.nama}
 
-> ${bisnis.nama} membuat cover mobil premium, cover ban serep premium, dan cover ban serep custom print premium. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia. ${bisnis.nama} makes premium car covers, premium spare tire covers and premium custom-printed spare tire covers, ordered on WhatsApp and shipped across Indonesia.
+> ${bisnis.nama} membuat cover ban serep premium dan custom print cover ban serep untuk SUV dan jip. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia. ${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and jeeps, ordered on WhatsApp and shipped across Indonesia.
 
 ## Produk
 
@@ -51,14 +51,14 @@ const labels: Record<Locale, { uses: string; features: string; prices: string; f
     features: 'Fitur',
     prices: 'Pilihan ukuran',
     faq: 'Pertanyaan umum',
-    intro: 'Cover mobil premium dan cover ban serep premium (polos maupun custom print). Pesan via WhatsApp, kirim ke seluruh Indonesia.',
+    intro: 'Cover ban serep premium untuk SUV dan jip, polos maupun custom print. Pesan via WhatsApp, kirim ke seluruh Indonesia.',
   },
   en: {
     uses: 'Suitable for',
     features: 'Features',
     prices: 'Size options',
     faq: 'FAQ',
-    intro: 'Premium car covers and premium spare tire covers (plain or custom printed). Order on WhatsApp, shipped across Indonesia.',
+    intro: 'Premium spare tire covers for SUVs and jeeps, plain or custom printed. Order on WhatsApp, shipped across Indonesia.',
   },
 };
 

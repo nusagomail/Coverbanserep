@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { alternateGroups, readBlogMeta, sitemapLinks } from '../../src/lib/sitemap-alternates';
 
-const site = new URL('https://multicover.id');
+const site = new URL('https://coverbanserep.id');
 
 describe('sitemap alternates', () => {
   const groups = alternateGroups([
@@ -12,19 +12,19 @@ describe('sitemap alternates', () => {
   const links = (p: string) => sitemapLinks(new URL(p, site).href, site, groups);
 
   it('pairs products by slugId with hreflang id/en/x-default', () => {
-    expect(links('/produk/cover-mobil/')).toEqual([
-      { lang: 'id', url: 'https://multicover.id/produk/cover-mobil/' },
-      { lang: 'en', url: 'https://multicover.id/en/products/car-cover/' },
-      { lang: 'x-default', url: 'https://multicover.id/produk/cover-mobil/' },
+    expect(links('/produk/cover-ban-serep-premium/')).toEqual([
+      { lang: 'id', url: 'https://coverbanserep.id/produk/cover-ban-serep-premium/' },
+      { lang: 'en', url: 'https://coverbanserep.id/en/products/spare-tire-cover/' },
+      { lang: 'x-default', url: 'https://coverbanserep.id/produk/cover-ban-serep-premium/' },
     ]);
-    expect(links('/en/products/car-cover/')?.[0]?.url).toBe('https://multicover.id/produk/cover-mobil/');
+    expect(links('/en/products/spare-tire-cover/')?.[0]?.url).toBe('https://coverbanserep.id/produk/cover-ban-serep-premium/');
   });
   it('pairs static pages with different slugs', () => {
-    expect(links('/en/privacy-policy/')?.map((l) => l.url)).toContain('https://multicover.id/kebijakan-privasi/');
-    expect(links('/tentang-kami/')?.map((l) => l.url)).toContain('https://multicover.id/en/about/');
+    expect(links('/en/privacy-policy/')?.map((l) => l.url)).toContain('https://coverbanserep.id/kebijakan-privasi/');
+    expect(links('/tentang-kami/')?.map((l) => l.url)).toContain('https://coverbanserep.id/en/about/');
   });
   it('pairs blog posts by kunci, skips unpaired posts', () => {
-    expect(links('/blog/artikel-a/')?.map((l) => l.url)).toContain('https://multicover.id/en/blog/article-a/');
+    expect(links('/blog/artikel-a/')?.map((l) => l.url)).toContain('https://coverbanserep.id/en/blog/article-a/');
     expect(links('/blog/hanya-id/')).toBeUndefined();
   });
   it('pairs blog pagination only when both locales have the page', () => {
@@ -35,14 +35,14 @@ describe('sitemap alternates', () => {
         { locale: 'en' as const, slug: `b${i}`, kunci: `k${i}` },
       ]).flat(),
     );
-    expect(sitemapLinks('https://multicover.id/blog/halaman/2/', site, many)?.map((l) => l.url)).toContain(
-      'https://multicover.id/en/blog/page/2/',
+    expect(sitemapLinks('https://coverbanserep.id/blog/halaman/2/', site, many)?.map((l) => l.url)).toContain(
+      'https://coverbanserep.id/en/blog/page/2/',
     );
   });
   it('reads blog frontmatter and skips drafts', () => {
     const meta = readBlogMeta(['src/content/blog']);
-    expect(meta).toContainEqual(expect.objectContaining({ locale: 'id', slug: 'cara-memilih-ukuran-cover-mobil', kunci: 'ukuran-cover-mobil', terbit: '2026-12-07' }));
-    expect(meta).toContainEqual(expect.objectContaining({ locale: 'en', slug: 'how-to-choose-car-cover-size', kunci: 'ukuran-cover-mobil', terbit: '2026-12-07' }));
+    expect(meta).toContainEqual(expect.objectContaining({ locale: 'id', slug: 'cara-membaca-ukuran-ban-serep', kunci: 'ukuran-ban-serep', terbit: '2026-12-07' }));
+    expect(meta).toContainEqual(expect.objectContaining({ locale: 'en', slug: 'how-to-read-spare-tire-size', kunci: 'ukuran-ban-serep', terbit: '2026-12-07' }));
   });
 });
 
@@ -64,8 +64,8 @@ describe('lastmodFor', () => {
     expect(lastmodFor('/en/blog/', ctx)).toBe(new Date('2026-05-01').toISOString());
   });
   it('products use file date, others omitted', () => {
-    expect(lastmodFor('/produk/cover-mobil/', ctx)).toBe('2026-06-01T00:00:00+00:00');
-    expect(lastmodFor('/en/products/car-cover/', ctx)).toBe('2026-06-01T00:00:00+00:00');
+    expect(lastmodFor('/produk/cover-ban-serep-premium/', ctx)).toBe('2026-06-01T00:00:00+00:00');
+    expect(lastmodFor('/en/products/spare-tire-cover/', ctx)).toBe('2026-06-01T00:00:00+00:00');
     expect(lastmodFor('/tentang-kami/', ctx)).toBeUndefined();
     expect(lastmodFor('/blog/unknown/', ctx)).toBeUndefined();
   });

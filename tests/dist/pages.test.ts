@@ -3,12 +3,11 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { listHtml, loadHtml, readDist } from './helpers';
 
-const SITE = 'https://multicover.id';
+const SITE = 'https://coverbanserep.id';
 const WA = 'a[href*="wa.me/6285186800193"]';
 
 const slugs: Record<string, string> = {
-  'car-cover': 'cover-mobil',
-  'spare-tire-cover': 'cover-ban-serep',
+  'spare-tire-cover': 'cover-ban-serep-premium',
   'custom-print-spare-tire-cover': 'cover-ban-serep-custom-print',
 };
 
@@ -57,8 +56,8 @@ function singleLanguagePost(rel: string): boolean {
 }
 
 describe('pages', () => {
-  it('builds all 17 core pages', () => {
-    expect(expected).toHaveLength(17);
+  it('builds all 15 core pages', () => {
+    expect(expected).toHaveLength(15);
     const all = html();
     for (const f of expected) expect(all, f).toContain(f);
   });
@@ -173,14 +172,12 @@ describe('pages', () => {
 
   it('product pages show only starting prices and a pre-filled WhatsApp order link', () => {
     const fromPrices: Record<string, number> = {
-      'cover-mobil': 1399000,
-      'car-cover': 1399000,
-      'cover-ban-serep': 799000,
+      'cover-ban-serep-premium': 799000,
       'spare-tire-cover': 799000,
       'cover-ban-serep-custom-print': 999000,
       'custom-print-spare-tire-cover': 999000,
     };
-    const allowed = new Set(['Rp 1.399.000', 'Rp 799.000', 'Rp 999.000']);
+    const allowed = new Set(['Rp 799.000', 'Rp 999.000']);
     for (const f of productFiles) {
       const doc = loadHtml(f);
       const slug = f.split('/').at(-2)!;

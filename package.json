@@ -1,5 +1,5 @@
 {
-  "name": "multicover",
+  "name": "coverbanserep",
   "type": "module",
   "version": "0.0.1",
   "private": true,
@@ -18,8 +18,7 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/bodoni-moda": "^5.3.1",
-    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "~7.4.14",
     "tailwindcss": "^4.3.5"

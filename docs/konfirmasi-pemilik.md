@@ -12,18 +12,19 @@ Nilai berikut **masih disalin dari Multitangki** sebagai pengisi sementara dan w
 - [ ] Alamat lengkap (jalan, kecamatan, kota, provinsi, kode pos) dan koordinat bila ada.
 - [ ] Jam operasional (saat ini Senin–Sabtu 08.00–17.00).
 - [ ] Kota produksi: teks "dijahit di Bogor" muncul di beranda, halaman Tentang, dan data terstruktur. Benar?
-- [ ] Domain final (contoh di dokumentasi: `multicover.id`).
+- [ ] Domain final (contoh di dokumentasi: `coverbanserep.id`).
 
 ## Harga dan produk
 
 Situs hanya menampilkan harga mulai, sesuai arahan pemilik:
 
-- [x] Cover Mobil Premium mulai Rp 1.399.000; Cover Ban Serep Premium mulai Rp 799.000; Custom Print Cover Ban Serep mulai Rp 999.000.
-- [ ] Pilihan ukuran cover mobil (Sedan / Hatchback, SUV / MPV, SUV besar / Double cabin, Mobil sport & klasik): sesuai?
-- [ ] Pilihan ring cover ban serep (15–16, 17–18, 19–20): sesuai?
-- [ ] Nama dan klaim bahan: cover mobil "bahan luar berlapis, bernapas, lapisan dalam lembut", cover ban serep "kulit sintetis tebal, jahitan ganda, piping". Benar?
-- [ ] Pilihan warna: cover mobil (Hijau botol, Abu graphite, Hitam, Silver); cover ban serep (Hitam, Cokelat cognac, Abu graphite).
-- [ ] "Pola mengikuti model mobil": apakah setiap cover benar-benar dibuat per model, atau per kelompok ukuran?
+- [x] Bisnis hanya menjual cover ban serep, dengan merek coverbanserep.id.
+- [x] Cover Ban Serep Premium mulai Rp 799.000; Custom Print Cover Ban Serep mulai Rp 999.000.
+- [ ] Pilihan ring (15–16, 17–18, 19–20) dan contoh mobil per ring (Jimny/Terios/Rush, Wrangler/Bronco/Pajero, Defender/G-Class): sesuai?
+- [ ] Klaim bahan: "kulit sintetis tebal, jahitan ganda, piping, lapisan dalam pelindung velg". Benar?
+- [ ] Pilihan warna: Hitam, Grafit, Cokelat tua.
+- [ ] Tali elastis dan pengunci di belakang cover: benar ada?
+- [ ] Potongan kamera mundur / lampu rem ketiga: benar bisa dibuat, dan apakah ada biaya tambahan?
 
 ## Custom print
 

@@ -26,26 +26,26 @@ const from = data.hargaMulai;
 
 const copy = {
   id: {
-    title: `Jual ${data.nama}, Harga Mulai ${rupiah(from)} | Multicover`,
+    title: `Jual ${data.nama}, Harga Mulai ${rupiah(from)} | coverbanserep.id`,
     ask: (p: string) => `Tanya ${p} via WhatsApp`,
-    facts: ['Pola mengikuti model mobil', 'Harga final dikonfirmasi via WhatsApp', 'Kirim ke seluruh Indonesia'],
+    facts: ['Ukuran dihitung dari kode ban Anda', 'Harga final dikonfirmasi via WhatsApp', 'Kirim ke seluruh Indonesia'],
     prepareNote: 'Sertakan info ini di chat agar ukuran dan harga final bisa langsung kami konfirmasi.',
     order: [
-      { title: 'Pilih ukuran', text: 'Tentukan ukuran, warna, dan jumlah di form pesanan.' },
+      { title: 'Pilih ukuran', text: 'Tentukan ukuran ring, warna, dan jumlah di form pesanan.' },
       { title: 'Kirim pesan', text: 'Tekan tombol pesan, lalu kirim chat WhatsApp yang sudah terisi.' },
-      { title: 'Harga final', text: 'Kami cocokkan dengan mobil Anda dan kirim harga final serta ongkos kirim.' },
+      { title: 'Harga final', text: 'Kami hitung dari kode ukuran ban Anda, lalu kirim harga final dan ongkos kirim.' },
       { title: 'Dibuat dan dikirim', text: 'Setelah pembayaran, cover dibuat, diperiksa, dan dikirim dengan nomor resi.' },
     ],
   },
   en: {
-    title: `${data.nama}, From ${rupiah(from)} | Multicover`,
+    title: `${data.nama}, From ${rupiah(from)} | coverbanserep.id`,
     ask: (p: string) => `Ask about the ${p} on WhatsApp`,
-    facts: ['Cut to your car’s model', 'Final price confirmed on WhatsApp', 'Shipping across Indonesia'],
+    facts: ['Sized from your tire size code', 'Final price confirmed on WhatsApp', 'Shipping across Indonesia'],
     prepareNote: 'Include this in your chat so we can confirm the size and final price straight away.',
     order: [
-      { title: 'Choose a size', text: 'Pick the size, colour and quantity in the order form.' },
+      { title: 'Choose a size', text: 'Pick the rim size, colour and quantity in the order form.' },
       { title: 'Send the message', text: 'Press the order button and send the pre-filled WhatsApp chat.' },
-      { title: 'Final price', text: 'We match it to your car and send the final price and shipping.' },
+      { title: 'Final price', text: 'We work it out from your tire size code, then send the final price and shipping.' },
       { title: 'Made and shipped', text: 'After payment, your cover is made, checked and shipped with tracking.' },
     ],
   },
@@ -99,12 +99,12 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
         </div>
         <div>
           <p class="kicker">{data.namaAlternatif}</p>
-          <h1 class="mt-2 text-[2.75rem] leading-[1.04] sm:text-6xl">{data.nama}</h1>
+          <h1 class="wide mt-2 text-[2.4rem] leading-[1.02] font-[800] tracking-[-0.03em] sm:text-[3.5rem]">{data.nama}</h1>
           <p class="mt-6 text-lg leading-relaxed text-muted">{data.ringkasan}</p>
           <p class="mt-7 text-muted">{d.product.from} <span class="price text-[2.5rem] leading-none text-text">{rupiah(from)}</span></p>
           <ul class="mt-6 grid gap-2 border-t border-border pt-6 text-[0.9375rem]">
             {copy.facts.map((f) => (
-              <li class="flex items-center gap-3"><span class="h-px w-5 bg-brass" aria-hidden="true"></span>{f}</li>
+              <li class="flex items-center gap-3"><span class="h-px w-5 bg-accent" aria-hidden="true"></span>{f}</li>
             ))}
           </ul>
           <div class="mt-9">
@@ -122,7 +122,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
         <h2 id="fitur" class={h2}>{d.product.features}</h2>
         <ul class="mt-8 border-t border-border">
           {data.fitur.map((a) => (
-            <li class="flex gap-4 border-b border-border py-4 leading-relaxed"><span class="mt-[0.8rem] h-px w-4 shrink-0 bg-brass" aria-hidden="true"></span><span>{a}</span></li>
+            <li class="flex gap-4 border-b border-border py-4 leading-relaxed"><span class="mt-[0.8rem] h-px w-4 shrink-0 bg-accent" aria-hidden="true"></span><span>{a}</span></li>
           ))}
         </ul>
       </section>
@@ -131,7 +131,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
         <h2 id="kegunaan" class={h2}>{d.product.uses}</h2>
         <ul class="mt-8 border-t border-border">
           {data.aplikasi.map((a) => (
-            <li class="flex gap-4 border-b border-border py-4 leading-relaxed"><span class="mt-[0.8rem] h-px w-4 shrink-0 bg-brass" aria-hidden="true"></span><span>{a}</span></li>
+            <li class="flex gap-4 border-b border-border py-4 leading-relaxed"><span class="mt-[0.8rem] h-px w-4 shrink-0 bg-accent" aria-hidden="true"></span><span>{a}</span></li>
           ))}
         </ul>
       </section>
@@ -147,7 +147,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
             <li class="border-b border-panel-border py-3 leading-relaxed">{a}</li>
           ))}
         </ul>
-        <WaButton locale={locale} productName={productName} variant="brass" class="mt-7 w-full" />
+        <WaButton locale={locale} productName={productName} variant="primary" class="mt-7 w-full" />
       </aside>
     </div>
 
@@ -156,7 +156,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
       <ol class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
         {copy.order.map((s, i) => (
           <li class="border-t border-border py-6">
-            <span class="price text-lg text-brass-text" aria-hidden="true">{i + 1}.</span>
+            <span class="price text-lg text-accent-text" aria-hidden="true">{i + 1}</span>
             <h3 class="mt-1 text-xl">{s.title}</h3>
             <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
           </li>

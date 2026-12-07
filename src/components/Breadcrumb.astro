@@ -13,7 +13,7 @@ const { items, locale } = Astro.props;
         {i === items.length - 1 ? (
           <span aria-current="page" class="text-text">{it.name}</span>
         ) : (
-          <a href={it.path} class="underline decoration-border underline-offset-4 hover:text-text hover:decoration-brass">{it.name}</a>
+          <a href={it.path} class="underline decoration-border underline-offset-4 hover:text-text hover:decoration-accent">{it.name}</a>
         )}
       </li>
     ))}

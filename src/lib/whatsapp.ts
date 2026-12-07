@@ -9,11 +9,11 @@ export function waLink(locale: Locale, productName?: string): string {
   const text =
     locale === 'id'
       ? productName
-        ? `Halo Multicover, saya tertarik dengan *${productName}*. Mohon info lebih lanjut.`
-        : 'Halo Multicover, saya ingin bertanya tentang cover mobil dan cover ban serep premium.'
+        ? `Halo coverbanserep.id, saya tertarik dengan *${productName}*. Mohon info lebih lanjut.`
+        : 'Halo coverbanserep.id, saya ingin bertanya tentang cover ban serep.'
       : productName
-        ? `Hello Multicover, I'm interested in *${productName}*. Please send more information.`
-        : 'Hello Multicover, I would like to ask about your premium car and spare tire covers.';
+        ? `Hello coverbanserep.id, I'm interested in *${productName}*. Please send more information.`
+        : 'Hello coverbanserep.id, I would like to ask about your spare tire covers.';
   return waUrl(text);
 }
 
@@ -33,21 +33,21 @@ export function waOrderText(locale: Locale, o: OrderInput): string {
   const qty = Math.min(99, Math.max(1, Math.floor(o.qty) || 1));
   if (locale === 'id') {
     return [
-      `Halo Multicover, saya ingin memesan *${o.product}* (mulai ${rupiah(o.from)}).`,
+      `Halo coverbanserep.id, saya ingin memesan *${o.product}* (mulai ${rupiah(o.from)}).`,
       `- Ukuran: ${o.variant}`,
       ...(o.color ? [`- Warna: ${o.color}`] : []),
       `- Jumlah: ${qty}`,
-      '- Mobil saya (merek, tipe, tahun): ',
+      '- Mobil dan ukuran ban (mis. Jimny 2023, 195/80 R15): ',
       ...(o.custom ? ['Desain/logo akan saya kirim lewat chat ini.'] : []),
       'Mohon info harga final dan ongkos kirim ke alamat saya. Terima kasih.',
     ].join('\n');
   }
   return [
-    `Hello Multicover, I would like to order *${o.product}* (from ${rupiah(o.from)}).`,
+    `Hello coverbanserep.id, I would like to order *${o.product}* (from ${rupiah(o.from)}).`,
     `- Size: ${o.variant}`,
     ...(o.color ? [`- Colour: ${o.color}`] : []),
     `- Quantity: ${qty}`,
-    '- My car (make, model, year): ',
+    '- Car and tire size (e.g. Jimny 2023, 195/80 R15): ',
     ...(o.custom ? ['I will send my design/logo in this chat.'] : []),
     'Please let me know the final price and shipping cost to my address. Thank you.',
   ].join('\n');

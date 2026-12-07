@@ -4,9 +4,9 @@ kunci: custom-print-spare-tire-cover
 slug: cover-ban-serep-custom-print
 nama: Custom Print Cover Ban Serep
 namaAlternatif: Custom Printed Spare Tire Cover
-urutan: 3
+urutan: 2
 hargaMulai: 999000
-ringkasan: Custom print cover ban serep Multicover membawa desain Anda sendiri, seperti logo, monogram, nama klub, atau karya seni, ke cover ban serep premium. Dicetak full color di atas bahan yang sama dengan cover ban serep premium, dan mockup dikirim untuk disetujui sebelum dicetak.
+ringkasan: Custom print cover ban serep membawa desain Anda sendiri, seperti logo, monogram, nama klub, atau karya seni, ke cover ban serep premium. Dicetak full color di atas bahan yang sama dengan cover ban serep premium, dan mockup dikirim untuk disetujui sebelum dicetak.
 deskripsiMeta: Custom print cover ban serep premium dengan logo, monogram, atau desain Anda. Mockup sebelum cetak, bisa 1 pcs. Mulai Rp 999.000. Order via WhatsApp.
 gambar:
   - src: ../../../assets/produk/custom-print-spare-tire-cover/utama.svg
@@ -48,7 +48,6 @@ faq:
     jawab: Kami hanya mencetak desain milik Anda sendiri atau yang sudah Anda kantongi izinnya. Untuk logo perusahaan, pastikan Anda berwenang menggunakannya.
 terkait:
   - spare-tire-cover
-  - car-cover
 ---
 
 ## Desain Anda, dibuat dengan rapi

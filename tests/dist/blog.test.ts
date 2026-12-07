@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { listHtml, loadHtml, readDist } from './helpers';
 
-const SITE = 'https://multicover.id';
+const SITE = 'https://coverbanserep.id';
 const SRC = join(process.cwd(), 'src/content/blog');
 
 interface Post { locale: 'id' | 'en'; slug: string; kunci?: string; draft: boolean }
@@ -41,13 +41,13 @@ describe('blog', () => {
     expect(published().filter((p) => p.locale === 'en').length).toBeGreaterThan(0);
   });
 
-  it('every article has BlogPosting and BreadcrumbList JSON-LD authored by Tim Multicover', () => {
+  it('every article has BlogPosting and BreadcrumbList JSON-LD authored by Tim coverbanserep.id', () => {
     for (const p of published()) {
       const doc = loadHtml(postFile(p));
       const data = doc.querySelectorAll('script[type="application/ld+json"]').map((b) => JSON.parse(b.text));
       const post = data.find((d) => d['@type'] === 'BlogPosting');
       expect(post, postFile(p)).toBeTruthy();
-      expect(post.author.name).toBe('Tim Multicover');
+      expect(post.author.name).toBe('Tim coverbanserep.id');
       expect(data.map((d) => d['@type'])).toContain('BreadcrumbList');
       expect(doc.querySelector('meta[property="og:type"]')?.getAttribute('content')).toBe('article');
       expect(doc.querySelector('time[datetime]'), postFile(p)).toBeTruthy();

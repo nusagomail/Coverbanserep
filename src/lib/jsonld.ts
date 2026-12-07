@@ -9,8 +9,8 @@ const imageUrl = (site: URL, p: string): string =>
   /\.svg(\?|#|$)/i.test(p) ? abs(site, '/og-default.png') : abs(site, p);
 
 const orgDesc: Record<Locale, string> = {
-  id: `${bisnis.nama} adalah atelier cover mobil premium, cover ban serep premium, dan cover ban serep custom print yang dijahit di ${bisnis.produksi} dan dikirim ke seluruh Indonesia.`,
-  en: `${bisnis.nama} makes premium car covers, premium spare tire covers and custom-printed spare tire covers, sewn in ${bisnis.produksi} and shipped across Indonesia.`,
+  id: `${bisnis.nama} adalah spesialis cover ban serep premium dan custom print cover ban serep untuk SUV dan jip, dibuat di ${bisnis.produksi} dan dikirim ke seluruh Indonesia.`,
+  en: `${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and jeeps, made in ${bisnis.produksi} and shipped across Indonesia.`,
 };
 
 export function orgJsonLd(site: URL, locale: Locale): object {
@@ -119,7 +119,7 @@ export function blogPostingJsonLd(
     datePublished: p.terbit.toISOString(),
     dateModified: (p.diperbarui ?? p.terbit).toISOString(),
     inLanguage: p.locale,
-    author: { '@type': 'Organization', name: 'Tim Multicover' },
+    author: { '@type': 'Organization', name: 'Tim coverbanserep.id' },
     publisher: { '@id': orgId(site) },
   };
 }

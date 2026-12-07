@@ -8,8 +8,8 @@ import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import Img from '../components/Img.astro';
 import { t, type Locale } from '../i18n/ui';
-import { pagePath, productPath } from '../i18n/routes';
-import { getProduk, getPosts, rupiah } from '../lib/content';
+import { blogPath, pagePath, productPath } from '../i18n/routes';
+import { getProduk, getPosts, postSlug, rupiah } from '../lib/content';
 import { faqJsonLd, websiteJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { waOrderText } from '../lib/whatsapp';
@@ -19,81 +19,117 @@ const { locale } = Astro.props;
 const d = t(locale);
 
 const produk = await getProduk(locale);
-const posts = (await getPosts(locale)).slice(0, 3);
+const allPosts = await getPosts(locale);
+const posts = allPosts.slice(0, 3);
+const sizePost = allPosts.find((p) => p.data.kunci === 'ukuran-ban-serep');
 const site = getSiteUrl();
 const path = pagePath('home', locale);
 
 const copy = {
   id: {
-    title: 'Cover Mobil Premium dan Cover Ban Serep Premium | Multicover',
+    title: 'Cover Ban Serep Premium dan Custom Print | coverbanserep.id',
     description:
-      'Cover mobil premium mulai Rp 1.399.000, cover ban serep premium mulai Rp 799.000, dan custom print cover ban serep. Order via WhatsApp.',
-    h1: 'Cover mobil premium, dijahit mengikuti pola mobil Anda',
-    lead: 'Multicover membuat cover mobil premium, cover ban serep premium, dan custom print cover ban serep dengan desain Anda sendiri. Setiap cover dipotong mengikuti model mobil, dijahit rapi, lalu dikirim ke seluruh Indonesia.',
-    viewCollection: 'Lihat koleksi',
-    indexLabel: 'Harga mulai',
-    collectionTitle: 'Koleksi',
-    collectionLead: 'Tiga produk, satu standar pengerjaan. Harga yang tertera adalah harga mulai; harga final kami konfirmasi sesuai ukuran mobil Anda.',
-    detailsTitle: 'Detail yang membedakan',
+      'Cover ban serep premium mulai Rp 799.000 dan custom print cover ban serep mulai Rp 999.000. Pas untuk ring 15 sampai 20 inci. Order via WhatsApp.',
+    h1: 'Cover ban serep premium untuk SUV dan jip',
+    lead: 'Cover ban serep premium dari kulit sintetis tebal, dijahit ganda dan dibuat pas mengikuti kode ukuran ban Anda. Pilih warna polos, atau cetak desain sendiri. Dikirim ke seluruh Indonesia.',
+    viewCollection: 'Lihat produk dan harga',
+    specsLabel: 'Spesifikasi',
+    specs: [
+      { k: 'Ukuran ring', v: '15–20 inci' },
+      { k: 'Bahan', v: 'Kulit sintetis tebal' },
+      { k: 'Jahitan', v: 'Ganda, dengan piping' },
+      { k: 'Custom print', v: 'Mulai 1 pcs' },
+    ],
+    collectionTitle: 'Dua pilihan cover',
+    collectionLead: 'Harga yang tertera adalah harga mulai untuk ring terkecil. Harga final kami konfirmasi dari kode ukuran ban Anda.',
+    sizeTitle: 'Ukuran cover dihitung dari kode di dinding ban',
+    sizeLead: 'Cari tulisan seperti ini di sisi ban serep Anda, lalu kirimkan ke kami. Dari kode itu kami menghitung diameter ban, jadi cover pas tanpa perlu Anda mengukur.',
+    sizeParts: [
+      { part: '265', text: 'Lebar tapak ban dalam milimeter.' },
+      { part: '70', text: 'Tinggi dinding ban, 70 persen dari lebarnya.' },
+      { part: 'R17', text: 'Diameter velg dalam inci.' },
+    ],
+    sizeResult: 'Hasilnya: diameter ban sekitar 803 mm, cocok dengan cover Ring 17–18.',
+    sizeLink: 'Baca panduan lengkapnya',
+    detailsTitle: 'Detail pengerjaan',
     details: [
-      { title: 'Pola per model', text: 'Cover dipotong mengikuti lekuk bodi dan posisi spion mobil Anda, bukan ukuran umum S, M, atau L.' },
-      { title: 'Lapisan dalam yang lembut', text: 'Sisi yang menyentuh cat dibuat lembut agar tidak meninggalkan baret halus, termasuk pada cat yang sudah dilapisi coating.' },
-      { title: 'Jahitan ganda', text: 'Sambungan utama dijahit ganda dan pinggiran diberi piping, sehingga bentuk cover tetap tegas setelah lama dipakai.' },
-      { title: 'Mockup sebelum cetak', text: 'Untuk custom print, Anda menyetujui mockup desain terlebih dahulu. Cover baru dicetak setelah Anda puas.' },
+      { title: 'Pas, tidak bergetar', text: 'Tali elastis dan pengunci di sisi belakang menahan cover tetap rapat, juga di jalan tol dan jalan rusak.' },
+      { title: 'Jahitan ganda dan piping', text: 'Sambungan dijahit dua baris dan pinggiran diberi piping, sehingga bentuknya tetap bulat setelah bertahun-tahun.' },
+      { title: 'Potongan kamera mundur', text: 'Untuk mobil dengan kamera atau lampu rem di tengah ban serep, kami buatkan potongan yang presisi.' },
+      { title: 'Mockup sebelum cetak', text: 'Untuk custom print, Anda menyetujui mockup terlebih dahulu. Cover baru dicetak setelah Anda puas.' },
     ],
     flowTitle: 'Cara pesan',
-    flowLead: 'Seluruh pemesanan berlangsung lewat WhatsApp, dengan satu orang dari tim kami yang menemani dari ukuran sampai pengiriman.',
+    flowLead: 'Seluruh pemesanan berlangsung lewat WhatsApp, dari ukuran sampai nomor resi.',
     flow: [
-      { title: 'Pilih produk', text: 'Tentukan ukuran, warna, dan jumlah di halaman produk.' },
-      { title: 'Kirim via WhatsApp', text: 'Pesan sudah terisi. Tambahkan merek, tipe, dan tahun mobil Anda.' },
-      { title: 'Konfirmasi harga final', text: 'Kami cocokkan pola, lalu kirim harga final dan ongkos kirim.' },
+      { title: 'Pilih produk', text: 'Tentukan ukuran ring, warna, dan jumlah di halaman produk.' },
+      { title: 'Kirim via WhatsApp', text: 'Pesan sudah terisi. Tambahkan tipe mobil dan kode ukuran ban.' },
+      { title: 'Konfirmasi harga final', text: 'Kami hitung ukuran, lalu kirim harga final dan ongkos kirim.' },
       { title: 'Dibuat dan dikirim', text: 'Cover dijahit, diperiksa, dikemas, dan nomor resi dikirim lewat chat.' },
     ],
+    chatCar: 'Pajero Sport 2022, 265/60 R18',
     chatTime: '10.24',
     postsTitle: 'Panduan',
     allPosts: 'Semua artikel',
     faqTitle: 'Pertanyaan umum',
     faq: [
-      { tanya: 'Bagaimana cara memesan cover di Multicover?', jawab: 'Pilih produk, tentukan ukuran, warna, dan jumlah, lalu tekan tombol pesan. WhatsApp terbuka dengan pesan yang sudah terisi. Tambahkan merek, tipe, dan tahun mobil Anda, lalu kirim.' },
-      { tanya: 'Kenapa harga ditulis sebagai harga mulai?', jawab: 'Karena setiap cover dibuat mengikuti ukuran dan model mobil. Harga mulai adalah harga untuk ukuran terkecil; harga final untuk mobil Anda kami kirim lewat WhatsApp sebelum pembayaran.' },
+      { tanya: 'Bagaimana cara memesan cover ban serep di coverbanserep.id?', jawab: 'Pilih produk, tentukan ukuran ring, warna, dan jumlah, lalu tekan tombol pesan. WhatsApp terbuka dengan pesan yang sudah terisi. Tambahkan tipe mobil dan kode ukuran ban, lalu kirim.' },
+      { tanya: 'Di mana saya menemukan ukuran ban serep?', jawab: 'Di dinding samping ban, berupa kode seperti 265/70 R17. Foto saja tulisan itu dan kirim lewat WhatsApp.' },
+      { tanya: 'Kenapa harga ditulis sebagai harga mulai?', jawab: 'Karena harga bergantung pada diameter ban dan kebutuhan potongan kamera. Harga mulai adalah harga ring terkecil; harga final kami kirim sebelum pembayaran.' },
       { tanya: 'Apakah harga sudah termasuk ongkos kirim?', jawab: 'Belum. Ongkos kirim dihitung sesuai alamat dan ekspedisi pilihan Anda, lalu kami informasikan bersama harga final.' },
-      { tanya: 'Apakah bisa pesan cover ban serep dengan desain sendiri?', jawab: 'Bisa, lewat Custom Print Cover Ban Serep. Kirim logo, monogram, atau ide desain Anda; kami kirim mockup terlebih dahulu, dan cover baru dicetak setelah Anda setuju.' },
+      { tanya: 'Apakah bisa mencetak logo atau desain sendiri?', jawab: 'Bisa, lewat Custom Print Cover Ban Serep. Kirim logo, monogram, atau ide desain; kami kirim mockup terlebih dahulu dan cover baru dicetak setelah Anda setuju.' },
     ],
   },
   en: {
-    title: 'Premium Car Covers and Premium Spare Tire Covers | Multicover',
+    title: 'Premium Spare Tire Covers and Custom Prints | coverbanserep.id',
     description:
-      'Premium car covers from Rp 1,399,000, premium spare tire covers from Rp 799,000, and custom printed spare tire covers. Order on WhatsApp.',
-    h1: 'Premium car covers, tailored to the pattern of your car',
-    lead: 'Multicover makes premium car covers, premium spare tire covers, and custom printed spare tire covers carrying your own design. Every cover is cut to your car’s model, neatly sewn and shipped anywhere in Indonesia.',
-    viewCollection: 'View the collection',
-    indexLabel: 'Starting prices',
-    collectionTitle: 'The collection',
-    collectionLead: 'Three products, one standard of workmanship. Listed prices are starting prices; we confirm the final price for your car’s size.',
-    detailsTitle: 'The details that matter',
+      'Premium spare tire covers from Rp 799,000 and custom printed spare tire covers from Rp 999,000. Made for 15 to 20 inch rims. Order on WhatsApp.',
+    h1: 'Premium spare tire covers for SUVs and jeeps',
+    lead: 'Our premium spare tire covers are made of thick synthetic leather, double stitched and sized from your tire’s size code. Choose a plain colour or print your own design. Shipped anywhere in Indonesia.',
+    viewCollection: 'See products and prices',
+    specsLabel: 'Specifications',
+    specs: [
+      { k: 'Rim size', v: '15–20 inch' },
+      { k: 'Material', v: 'Thick synthetic leather' },
+      { k: 'Stitching', v: 'Double, with piping' },
+      { k: 'Custom print', v: 'From 1 piece' },
+    ],
+    collectionTitle: 'Two covers to choose from',
+    collectionLead: 'Listed prices are starting prices for the smallest rim. We confirm the final price from your tire size code.',
+    sizeTitle: 'Your cover is sized from the code on the sidewall',
+    sizeLead: 'Find a code like this on the side of your spare tire and send it to us. From it we work out the tire diameter, so the cover fits without you measuring anything.',
+    sizeParts: [
+      { part: '265', text: 'Tread width in millimetres.' },
+      { part: '70', text: 'Sidewall height, 70 percent of the width.' },
+      { part: 'R17', text: 'Rim diameter in inches.' },
+    ],
+    sizeResult: 'Result: a tire about 803 mm across, which fits the Rim 17–18 cover.',
+    sizeLink: 'Read the full guide',
+    detailsTitle: 'How they are made',
     details: [
-      { title: 'Cut per model', text: 'Each cover follows your car’s body lines and mirror positions instead of a generic S, M or L size.' },
-      { title: 'A soft inner lining', text: 'The side that touches the paint is soft so it leaves no fine scratches, including on ceramic-coated paint.' },
-      { title: 'Double stitching', text: 'Main seams are double stitched and edges are piped, so the cover keeps its shape after long use.' },
-      { title: 'A mockup before printing', text: 'For custom prints you approve a design mockup first. The cover is only printed once you are happy.' },
+      { title: 'A snug fit, no rattle', text: 'An elastic strap and a lock at the back keep the cover tight, on the highway and on broken roads.' },
+      { title: 'Double stitching and piping', text: 'Seams are sewn in two rows and the edge is piped, so the cover stays round for years.' },
+      { title: 'Reversing camera cut-out', text: 'If your car has a camera or brake light in the middle of the spare, we cut a precise opening for it.' },
+      { title: 'A mockup before printing', text: 'For custom prints you approve a mockup first. The cover is only printed once you are happy.' },
     ],
     flowTitle: 'How to order',
-    flowLead: 'Ordering happens entirely on WhatsApp, with one person from our team looking after you from sizing to delivery.',
+    flowLead: 'Ordering happens entirely on WhatsApp, from sizing to the tracking number.',
     flow: [
-      { title: 'Choose a product', text: 'Pick the size, colour and quantity on the product page.' },
-      { title: 'Send on WhatsApp', text: 'The message is pre-filled. Add your car’s make, model and year.' },
-      { title: 'Confirm the final price', text: 'We match the pattern, then send the final price and shipping.' },
+      { title: 'Choose a product', text: 'Pick the rim size, colour and quantity on the product page.' },
+      { title: 'Send on WhatsApp', text: 'The message is pre-filled. Add your car and tire size code.' },
+      { title: 'Confirm the final price', text: 'We work out the size, then send the final price and shipping.' },
       { title: 'Made and shipped', text: 'Your cover is sewn, checked, packed, and the tracking number sent in the chat.' },
     ],
+    chatCar: 'Pajero Sport 2022, 265/60 R18',
     chatTime: '10:24',
     postsTitle: 'Guides',
     allPosts: 'All articles',
     faqTitle: 'Frequently asked questions',
     faq: [
-      { tanya: 'How do I order from Multicover?', jawab: 'Choose a product, pick the size, colour and quantity, then press the order button. WhatsApp opens with the message pre-filled. Add your car’s make, model and year, then send it.' },
-      { tanya: 'Why are prices shown as starting prices?', jawab: 'Because every cover is made to your car’s size and model. The starting price is for the smallest size; we send the final price for your car on WhatsApp before payment.' },
+      { tanya: 'How do I order a spare tire cover from coverbanserep.id?', jawab: 'Choose a product, pick the rim size, colour and quantity, then press the order button. WhatsApp opens with the message pre-filled. Add your car and tire size code, then send it.' },
+      { tanya: 'Where do I find my spare tire size?', jawab: 'On the sidewall of the tire, as a code like 265/70 R17. Just take a photo of it and send it on WhatsApp.' },
+      { tanya: 'Why are prices shown as starting prices?', jawab: 'Because the price depends on the tire diameter and whether a camera cut-out is needed. The starting price is for the smallest rim; we send the final price before payment.' },
       { tanya: 'Do prices include shipping?', jawab: 'No. Shipping is calculated for your address and preferred courier and confirmed together with the final price.' },
-      { tanya: 'Can I order a spare tire cover with my own design?', jawab: 'Yes, with the Custom Printed Spare Tire Cover. Send your logo, monogram or design idea; we send a mockup first and only print once you approve.' },
+      { tanya: 'Can I print my own logo or design?', jawab: 'Yes, with the Custom Printed Spare Tire Cover. Send your logo, monogram or design idea; we send a mockup first and only print once you approve.' },
     ],
   },
 }[locale];
@@ -105,7 +141,7 @@ const demoMessage = waOrderText(locale, {
   from: demo.data.hargaMulai,
   color: demo.data.warna[0],
   qty: 1,
-}).replace(/: $/m, ': Range Rover Sport 2023');
+}).replace(/: $/m, `: ${copy.chatCar}`);
 ---
 <BaseLayout
   title={copy.title}
@@ -116,60 +152,60 @@ const demoMessage = waOrderText(locale, {
   jsonld={[websiteJsonLd(site, locale), faqJsonLd(copy.faq)]}
 >
   <!-- Hero -->
-  <section class="panel overflow-hidden">
-    <div class="container-site pt-14 sm:pt-20 lg:pt-24">
-      <div class="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-end">
-        <h1 class="text-[2.75rem] leading-[1.02] sm:text-7xl lg:text-[5.25rem]">{copy.h1}</h1>
-        <div class="lg:pb-3">
-          <p class="max-w-md text-lg leading-relaxed text-panel-muted">{copy.lead}</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <WaButton locale={locale} variant="brass" />
-            <a href="#koleksi" class="btn btn-ghost">{copy.viewCollection}</a>
-          </div>
+  <section class="panel relative overflow-hidden">
+    <div class="container-site relative grid gap-6 pt-14 sm:pt-20 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-10 lg:pt-16 lg:pb-16">
+      <div class="relative z-10">
+        <h1 class="wide text-[2.6rem] leading-[0.98] font-[800] tracking-[-0.035em] sm:text-7xl lg:text-[4.75rem]">{copy.h1}</h1>
+        <p class="mt-7 max-w-lg text-lg leading-relaxed text-panel-muted">{copy.lead}</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <WaButton locale={locale} />
+          <a href="#produk" class="btn btn-ghost">{copy.viewCollection}</a>
         </div>
       </div>
-      <CoverIllustration class="relative z-0 mx-auto mt-10 -mb-2 w-full max-w-5xl sm:mt-14" />
+      <div class="relative mx-auto -mb-24 w-[110%] max-w-xl sm:-mb-32 lg:-my-6 lg:mr-[-7rem] lg:ml-0 lg:w-auto lg:max-w-none">
+        <CoverIllustration class="w-full max-w-[44rem]" />
+      </div>
     </div>
-    <div class="seam" aria-hidden="true"></div>
-    <div class="container-site py-8 sm:py-10">
-      <h2 class="sr-only">{copy.indexLabel}</h2>
-      <ul class="grid gap-x-10 gap-y-5 sm:grid-cols-3">
-        {produk.map((p) => (
-          <li>
-            <a href={productPath(p.data.slug, locale)} class="group flex items-baseline justify-between gap-4 border-b border-panel-border pb-4 sm:block sm:border-0 sm:pb-0">
-              <span class="block text-[0.9375rem] text-panel-muted group-hover:text-panel-text">{p.data.nama}</span>
-              <span class="price mt-1 block text-xl whitespace-nowrap sm:text-2xl"><span class="font-sans text-sm text-panel-muted">{d.product.from} </span>{rupiah(p.data.hargaMulai)}</span>
-            </a>
-          </li>
+    <div class="relative z-10 border-t border-panel-border bg-panel/85 backdrop-blur-sm">
+      <h2 class="sr-only">{copy.specsLabel}</h2>
+      <dl class="container-site grid grid-cols-2 lg:grid-cols-4">
+        {copy.specs.map((sp, i) => (
+          <div class:list={['py-5 sm:py-6', i % 2 === 1 && 'border-l border-panel-border pl-5 sm:pl-8', i >= 2 && 'border-t border-panel-border lg:border-t-0', i === 2 && 'lg:border-l lg:pl-8']}>
+            <dt class="text-sm text-panel-muted">{sp.k}</dt>
+            <dd class="price mt-1 text-lg sm:text-xl">{sp.v}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </div>
+    <div class="tread" aria-hidden="true"></div>
   </section>
 
-  <!-- Collection -->
-  <section id="koleksi" aria-labelledby="koleksi-title" class="scroll-mt-20">
+  <!-- Products -->
+  <section id="produk" aria-labelledby="produk-title" class="scroll-mt-20">
     <div class="container-site py-20 sm:py-28">
-      <SectionHeading id="koleksi-title" title={copy.collectionTitle} lead={copy.collectionLead} />
-      <ul class="mt-16 grid gap-20 sm:gap-28">
-        {produk.map((p, i) => (
-          <li class="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-            <a href={productPath(p.data.slug, locale)} tabindex="-1" aria-hidden="true" class:list={['seam-frame block overflow-hidden rounded-(--radius-card) bg-surface-2 lg:col-span-7', i % 2 === 1 && 'lg:order-2']}>
+      <SectionHeading id="produk-title" title={copy.collectionTitle} lead={copy.collectionLead} />
+      <ul class="mt-12 grid gap-6 lg:grid-cols-2">
+        {produk.map((p) => (
+          <li class="card group relative flex flex-col overflow-hidden">
+            <div class="bg-surface-2">
               <Img
                 src={p.data.gambar[0]!.src}
                 alt=""
                 widths={[480, 800, 1200]}
-                sizes="(min-width: 1024px) 42rem, 100vw"
-                class="aspect-[4/3] w-full object-cover"
+                sizes="(min-width: 1024px) 38rem, 100vw"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
               />
-            </a>
-            <div class="lg:col-span-5">
-              <p class="kicker">{p.data.namaAlternatif}</p>
-              <h3 class="mt-2 text-[2rem] leading-[1.1] sm:text-[2.5rem]">
-                <a href={productPath(p.data.slug, locale)} class="hover:underline hover:decoration-brass hover:decoration-1 hover:underline-offset-8">{p.data.nama}</a>
+            </div>
+            <div class="flex flex-1 flex-col p-6 sm:p-8">
+              <h3 class="text-[1.75rem] leading-tight sm:text-[2rem]">
+                <a href={productPath(p.data.slug, locale)} class="after:absolute after:inset-0 after:content-['']">{p.data.nama}</a>
               </h3>
-              <p class="mt-5 leading-relaxed text-muted">{p.data.ringkasan}</p>
-              <p class="mt-6 text-sm text-muted">{d.product.from} <span class="price text-[1.75rem] text-text">{rupiah(p.data.hargaMulai)}</span></p>
-              <a href={productPath(p.data.slug, locale)} class="link mt-6 inline-block">{d.buttons.readMore}<span class="sr-only">: {p.data.nama}</span></a>
+              <p class="mt-3 line-clamp-3 leading-relaxed text-muted">{p.data.ringkasan}</p>
+              <span class="min-h-6 flex-1" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-end justify-between gap-4 border-t border-border pt-5">
+                <p class="text-sm text-muted">{d.product.from}{" "}<span class="price mt-0.5 block text-3xl text-text">{rupiah(p.data.hargaMulai)}</span></p>
+                <span class="btn btn-primary pointer-events-none" aria-hidden="true">{d.buttons.readMore}</span>
+              </div>
             </div>
           </li>
         ))}
@@ -177,14 +213,40 @@ const demoMessage = waOrderText(locale, {
     </div>
   </section>
 
+  <!-- Reading the size code -->
+  <section aria-labelledby="ukuran-title" class="panel">
+    <div class="tread" aria-hidden="true"></div>
+    <div class="container-site grid gap-12 py-20 sm:py-24 lg:grid-cols-[1fr_1.25fr] lg:items-center">
+      <div>
+        <h2 id="ukuran-title" class="text-[2rem] leading-[1.08] sm:text-[2.75rem]">{copy.sizeTitle}</h2>
+        <p class="mt-5 text-lg leading-relaxed text-panel-muted">{copy.sizeLead}</p>
+        {sizePost && <a href={blogPath(postSlug(sizePost), locale)} class="link mt-7 inline-block">{copy.sizeLink}</a>}
+      </div>
+      <div>
+        <p class="wide text-[2.9rem] leading-none font-[800] min-[400px]:text-[3.4rem] tracking-[-0.03em] whitespace-nowrap sm:text-[5.5rem] lg:text-[6rem]" aria-hidden="true">
+          {copy.sizeParts.map((sp, i) => <><span class="border-b-4 border-accent pb-1">{sp.part}</span>{i === 0 ? '/' : i === 1 ? ' ' : ''}</>)}
+        </p>
+        <dl class="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-3">
+          {copy.sizeParts.map((sp) => (
+            <div class="border-t border-panel-border pt-4">
+              <dt class="price text-xl text-accent-text">{sp.part}</dt>
+              <dd class="mt-1.5 text-[0.9375rem] leading-relaxed text-panel-muted">{sp.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-8 text-[0.9375rem] font-semibold">{copy.sizeResult}</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Details -->
-  <section aria-labelledby="detail-title" class="border-y border-border bg-surface">
+  <section aria-labelledby="detail-title">
     <div class="container-site grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
       <SectionHeading id="detail-title" title={copy.detailsTitle} />
       <dl class="grid gap-x-12 sm:grid-cols-2">
         {copy.details.map((w) => (
           <div class="border-t border-border py-7">
-            <dt class="font-serif text-[1.375rem] leading-snug">{w.title}</dt>
+            <dt class="text-xl font-bold [font-stretch:112%]">{w.title}</dt>
             <dd class="mt-3 leading-relaxed text-muted">{w.text}</dd>
           </div>
         ))}
@@ -193,24 +255,24 @@ const demoMessage = waOrderText(locale, {
   </section>
 
   <!-- How to order -->
-  <section aria-labelledby="flow-title">
+  <section aria-labelledby="flow-title" class="border-t border-border bg-surface">
     <div class="container-site grid items-start gap-14 py-20 sm:py-28 lg:grid-cols-[1.15fr_1fr]">
       <div>
         <SectionHeading id="flow-title" title={copy.flowTitle} lead={copy.flowLead} />
         <ol class="mt-12 grid gap-x-10 sm:grid-cols-2">
           {copy.flow.map((s, i) => (
             <li class="border-t border-border py-6">
-              <span class="price text-lg text-brass-text" aria-hidden="true">{i + 1}.</span>
+              <span class="price text-lg text-accent-text" aria-hidden="true">{i + 1}</span>
               <h3 class="mt-1 text-xl">{s.title}</h3>
               <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
             </li>
           ))}
         </ol>
       </div>
-      <figure class="rounded-(--radius-card) bg-[#e6e1d6] p-4 sm:p-6 lg:mt-24 dark:bg-[#15201c]" aria-hidden="true">
-        <div class="flex items-center gap-3 rounded-[4px] bg-[#0f2620] px-4 py-3 text-[#efeadd]">
-          <span class="grid size-9 place-items-center rounded-full border border-[#c9a96a] font-serif text-sm text-[#efeadd]">M</span>
-          <span class="text-sm font-semibold">Multicover</span>
+      <figure class="rounded-(--radius-card) bg-surface-2 p-4 sm:p-6 lg:mt-24" aria-hidden="true">
+        <div class="flex items-center gap-3 rounded-[3px] bg-[#0e1012] px-4 py-3 text-[#eef0f2]">
+          <svg class="size-9" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.2" fill="none" stroke="#eef0f2" stroke-width="5" stroke-dasharray="3.1 1.25" /><circle cx="18" cy="18" r="9.5" fill="none" stroke="#eef0f2" stroke-width="1.7" /><circle cx="18" cy="18" r="5" fill="#2453ff" /></svg>
+          <span class="text-sm font-semibold">coverbanserep.id</span>
         </div>
         <div class="mt-4 ml-auto max-w-[92%] rounded-[6px] rounded-tr-none bg-[#d9fdd3] p-4 text-sm leading-relaxed whitespace-pre-line text-[#111b21] shadow-sm dark:bg-[#005c4b] dark:text-[#e9edef]">
           {demoMessage}

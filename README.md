@@ -1,6 +1,6 @@
-# Multicover
+# coverbanserep.id
 
-Situs Multicover (cover mobil premium, cover ban serep premium, dan custom print cover ban serep),
+Situs coverbanserep.id (cover ban serep premium dan custom print cover ban serep),
 dwibahasa Indonesia (`/`) dan Inggris (`/en/`). Situs hanya menampilkan harga mulai. Pemesanan lewat WhatsApp:
 di setiap halaman produk ada form pesanan (ukuran, warna, jumlah) yang otomatis menyusun pesan WhatsApp;
 harga final dikonfirmasi lewat chat.
@@ -42,7 +42,7 @@ Screenshot untuk ditinjau (beranda, produk, artikel; 360/768/1280 px; terang/gel
 Lighthouse (mobile, target ≥ 95 di semua kategori, LCP < 2 s, CLS < 0,05):
 
 ```bash
-SITE_URL=https://multicover.id npm run build
+SITE_URL=https://coverbanserep.id npm run build
 npx wrangler dev --port 8787 &
 npx lhci autorun     # konfigurasi di lighthouserc.json, laporan di test-results/lhci/
 ```
@@ -53,15 +53,15 @@ Job Lighthouse di GitHub Actions bersifat advisory (`continue-on-error`): kegaga
 ## Menambah foto produk
 
 1. Simpan foto (JPG/PNG/WebP, sebaiknya lebar ≥ 1600 px) di `src/assets/produk/<kunci>/`, misalnya
-   `src/assets/produk/car-cover/cover-mobil-sedan-1.jpg`. `<kunci>` adalah nama folder yang sudah ada
-   (`car-cover`, `spare-tire-cover`, `custom-print-spare-tire-cover`).
+   `src/assets/produk/spare-tire-cover/cover-ban-serep-jimny-1.jpg`. `<kunci>` adalah nama folder yang sudah ada
+   (`spare-tire-cover`, `custom-print-spare-tire-cover`).
 2. Perbarui daftar `gambar` di **kedua** bahasa: `src/content/produk/id/<slug>.md` dan
    `src/content/produk/en/<kunci>.md`. Gambar pertama dipakai sebagai gambar utama.
 
    ```yaml
    gambar:
-     - src: ../../../assets/produk/car-cover/cover-mobil-sedan-1.jpg
-       alt: Cover mobil warna silver terpasang di sedan   # deskripsikan isi foto (bahasa file ini)
+     - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-jimny-1.jpg
+       alt: Cover ban serep hitam terpasang di pintu belakang Jimny   # deskripsikan isi foto (bahasa file ini)
    ```
 
 3. Hapus `utama.svg` (ilustrasi sementara) dari daftar bila sudah ada foto asli. Astro otomatis
@@ -77,7 +77,7 @@ hargaMulai: 1399000          # rupiah, angka bulat tanpa titik
 varian:                      # pilihan ukuran/model di form pesanan, tanpa harga
   - nama: SUV / MPV
     catatan: SUV kompak hingga MPV tujuh penumpang   # opsional
-warna: [Hijau botol, Hitam]
+warna: [Hitam, Grafit]
 customPrint: false           # true = pesan WhatsApp menambahkan catatan "desain dikirim lewat chat"
 ```
 
@@ -88,9 +88,11 @@ Nomor WhatsApp, alamat, dan jam buka ada di `src/data/bisnis.ts`.
 
 ## Desain
 
-Palet hijau botol, porselen, dan kuningan; judul memakai Bodoni Moda, teks memakai Hanken Grotesk (keduanya
-di-host sendiri). Token warna ada di `src/styles/global.css`. Motif utama adalah garis jahitan kuningan
-(`.seam`, `.seam-frame`). Ilustrasi produk dan sampul artikel masih SVG sementara.
+Palet aluminium dan grafit dengan satu aksen biru sinyal (`#2453ff`) untuk aksi. Satu keluarga huruf,
+Archivo variabel (lebar dan tebal), di-host sendiri: judul memakai lebar diperluas (`font-stretch` 118–125%),
+teks memakai lebar normal. Token warna ada di `src/styles/global.css`. Motif utama adalah pola tapak ban
+(`.tread`) dan cover ban di hero (`CoverIllustration.astro`). Logo, favicon, dan gambar OG dibuat dari outline
+glyph Archivo agar tidak bergantung pada font. Ilustrasi produk dan sampul artikel masih SVG sementara.
 
 ## Menulis artikel
 
@@ -107,7 +109,7 @@ di-host sendiri). Token warna ada di `src/styles/global.css`. Motif utama adalah
    sampul: ../../../assets/blog/gambar-sampul.jpg
    sampulAlt: Deskripsi gambar sampul
    tag: [perawatan]
-   produkTerkait: [car-cover]   # opsional, pakai kunci produk
+   produkTerkait: [spare-tire-cover]   # opsional, pakai kunci produk
    draft: false                         # true = tidak ikut build produksi
    ---
    ```
@@ -131,7 +133,7 @@ di file tersebut. Kata kunci pendukung dipakai secara alami di isi halaman, tida
 ## Deploy ke Cloudflare (Workers Builds)
 
 - [ ] Cloudflare Dashboard → **Workers & Pages** → **Create** → **Import a repository**, pilih repo
-      `nusagomail/Multicover` dan pilih branch produksi (misalnya `main`).
+      `nusagomail/coverbanserep.id` dan pilih branch produksi (misalnya `main`).
 - [ ] Build command: `npm run build`
 - [ ] Deploy command: `npx wrangler deploy`
 - [ ] Variabel lingkungan build:
@@ -143,12 +145,12 @@ di file tersebut. Kata kunci pendukung dipakai secara alami di isi halaman, tida
 
 ## Checklist pindah ke domain sendiri
 
-- [ ] Ubah `SITE_URL` menjadi domain final, misalnya `https://multicover.id`. Harus berupa **Build variable**
+- [ ] Ubah `SITE_URL` menjadi domain final, misalnya `https://coverbanserep.id`. Harus berupa **Build variable**
       di Workers Builds (Settings → Build → Variables and secrets); variabel runtime tidak berpengaruh.
 - [ ] Worker → **Settings** → **Domains & Routes** → **Add** → **Custom Domain**, isi domain (dan `www` bila perlu).
 - [ ] Di `wrangler.jsonc` ubah `"workers_dev": true` menjadi `"workers_dev": false`, commit dan push.
       Wajib: build produksi bisa diindeks, jadi bila tetap tersaji di `*.workers.dev` akan muncul konten duplikat.
-- [ ] Buat redirect `www` → apex (mis. Redirect Rule `https://www.multicover.id/*` → `https://multicover.id/${1}`, 301)
+- [ ] Buat redirect `www` → apex (mis. Redirect Rule `https://www.coverbanserep.id/*` → `https://coverbanserep.id/${1}`, 301)
       agar hanya satu host yang dikanonikalkan.
 - [ ] Redeploy (push ke branch produksi atau **Retry deployment**), lalu cek `https://<domain>/robots.txt` berisi
       `Allow: /` dan halaman tidak lagi `noindex`.

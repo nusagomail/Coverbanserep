@@ -4,9 +4,9 @@ kunci: custom-print-spare-tire-cover
 slug: custom-print-spare-tire-cover
 nama: Custom Printed Spare Tire Cover
 namaAlternatif: Custom Print Cover Ban Serep
-urutan: 3
+urutan: 2
 hargaMulai: 999000
-ringkasan: The Multicover custom printed spare tire cover carries your own design, such as a logo, monogram, club name or artwork, on a premium spare tire cover. It is printed in full colour on the same material as our premium spare tire cover, and you approve a mockup before printing.
+ringkasan: A custom printed spare tire cover carries your own design, such as a logo, monogram, club name or artwork, on a premium spare tire cover. It is printed in full colour on the same material as our premium spare tire cover, and you approve a mockup before printing.
 deskripsiMeta: Custom printed spare tire cover with your logo, monogram or design. Mockup before printing, from 1 piece. From Rp 999,000. Order on WhatsApp.
 gambar:
   - src: ../../../assets/produk/custom-print-spare-tire-cover/utama.svg
@@ -48,7 +48,6 @@ faq:
     jawab: We only print designs you own or have permission to use. For company logos, please make sure you are authorised to use them.
 terkait:
   - spare-tire-cover
-  - car-cover
 ---
 
 ## Your design, finished properly

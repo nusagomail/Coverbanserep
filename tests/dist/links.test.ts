@@ -4,7 +4,7 @@ import { join, posix } from 'node:path';
 import { listHtml, loadHtml } from './helpers';
 
 const PROD = 'dist';
-const SITE = 'https://multicover.id';
+const SITE = 'https://coverbanserep.id';
 
 function resolves(target: string): boolean {
   const base = join(process.cwd(), PROD);

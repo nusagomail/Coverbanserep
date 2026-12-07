@@ -7,14 +7,14 @@ import WaIcon from './WaIcon.astro';
 interface Props {
   locale: Locale;
   productName?: string;
-  variant?: 'primary' | 'ghost' | 'brass';
+  variant?: 'primary' | 'ghost' | 'light';
   class?: string;
   label?: string;
   /** Overrides the generated wa.me link (e.g. a pre-filled order message). */
   href?: string;
 }
 const { locale, productName, variant = 'primary', class: className = '', label, href } = Astro.props;
-const variants = { primary: 'btn-primary', ghost: 'btn-ghost', brass: 'btn-brass' };
+const variants = { primary: 'btn-primary', ghost: 'btn-ghost', light: 'btn-light' };
 ---
 <a
   href={href ?? waLink(locale, productName)}

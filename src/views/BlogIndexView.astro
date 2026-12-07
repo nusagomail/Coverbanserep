@@ -16,24 +16,24 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Blog: Panduan Cover Mobil | Multicover',
+    title: 'Blog: Panduan Cover Ban Serep | coverbanserep.id',
     description:
-      'Panduan cover mobil dari Multicover: memilih ukuran cover mobil, mengenal bahan cover premium, merawat cover, dan menyiapkan desain custom print.',
-    h1: 'Panduan cover mobil',
-    lead: 'Panduan cover mobil dari tim Multicover, mulai dari memilih ukuran dan bahan yang tepat hingga menyiapkan desain custom print cover ban serep.',
+      'Panduan cover ban serep dari coverbanserep.id: membaca ukuran ban serep, merawat cover, dan menyiapkan desain custom print.',
+    h1: 'Panduan cover ban serep',
+    lead: 'Panduan cover ban serep dari tim coverbanserep.id, mulai dari membaca kode ukuran ban hingga merawat cover dan menyiapkan desain custom print.',
     empty: 'Belum ada artikel. Silakan kunjungi kembali nanti.',
-    pageTitle: (n: number) => `Blog: Panduan Cover Mobil, Halaman ${n} | Multicover`,
-    pageDescription: (n: number) => `Panduan cover mobil dari Multicover, halaman ${n}: memilih, merawat, dan mendesain cover mobil dan cover ban serep.`,
+    pageTitle: (n: number) => `Blog: Panduan Cover Ban Serep, Halaman ${n} | coverbanserep.id`,
+    pageDescription: (n: number) => `Panduan cover ban serep dari coverbanserep.id, halaman ${n}: ukuran, perawatan, dan desain cover ban serep.`,
   },
   en: {
-    title: 'Blog: Car Cover Guides | Multicover',
+    title: 'Blog: Spare Tire Cover Guides | coverbanserep.id',
     description:
-      'Car cover guides from Multicover: choosing a car cover size, premium cover materials, cover care, and preparing custom print designs.',
-    h1: 'Car cover guides',
-    lead: 'Car cover guides from the Multicover team, from choosing the right size and material to preparing a custom printed spare tire cover design.',
+      'Spare tire cover guides from coverbanserep.id: reading your spare tire size, caring for your cover, and preparing custom print designs.',
+    h1: 'Spare tire cover guides',
+    lead: 'Spare tire cover guides from the coverbanserep.id team, from reading your tire size code to caring for your cover and preparing a custom print design.',
     empty: 'No articles yet. Please check back soon.',
-    pageTitle: (n: number) => `Blog: Car Cover Guides, Page ${n} | Multicover`,
-    pageDescription: (n: number) => `Car cover guides from Multicover, page ${n}: choosing, caring for and designing car covers and spare tire covers.`,
+    pageTitle: (n: number) => `Blog: Spare Tire Cover Guides, Page ${n} | coverbanserep.id`,
+    pageDescription: (n: number) => `Spare tire cover guides from coverbanserep.id, page ${n}: sizing, care and design for spare tire covers.`,
   },
 }[locale];
 
@@ -71,7 +71,7 @@ const crumbs = [
       <Breadcrumb items={crumbs} locale={locale} />
       <h1 class="mt-10 max-w-4xl text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl">{copy.h1}</h1>
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{copy.lead}</p>
-      <div class="seam mt-12 sm:mt-14" aria-hidden="true"></div>
+      <div class="tread mt-12 sm:mt-14" aria-hidden="true"></div>
     </div>
   </section>
 

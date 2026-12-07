@@ -68,9 +68,9 @@ function walkHtml(dir: string): string[] {
   });
 }
 
-export function multicoverHeaders(): AstroIntegration {
+export function coverbanserepHeaders(): AstroIntegration {
   return {
-    name: 'multicover-headers',
+    name: 'coverbanserep-headers',
     hooks: {
       'astro:build:done': ({ dir }) => {
         const root = fileURLToPath(dir);

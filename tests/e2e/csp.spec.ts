@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const pages = ['/', '/produk/cover-mobil/', '/blog/cara-memilih-ukuran-cover-mobil/', '/en/'];
+const pages = ['/', '/produk/cover-ban-serep-premium/', '/blog/cara-membaca-ukuran-ban-serep/', '/en/'];
 
 for (const path of pages) {
   test(`no CSP violations on ${path}`, async ({ page }) => {

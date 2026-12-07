@@ -18,32 +18,28 @@ type PerBahasa = Record<Locale, KataKunci>;
 
 export const kataKunciHalaman: Record<'home' | 'products' | 'about' | 'contact' | 'blog', PerBahasa> = {
   home: {
-    id: { utama: 'cover mobil premium', pendukung: ['cover ban serep premium', 'custom print cover ban serep', 'sarung mobil'] },
-    en: { utama: 'premium car covers', pendukung: ['premium spare tire cover', 'custom printed spare tire cover'] },
+    id: { utama: 'cover ban serep premium', pendukung: ['custom print cover ban serep', 'sarung ban serep', 'cover ban serep SUV'] },
+    en: { utama: 'premium spare tire covers', pendukung: ['custom printed spare tire cover', 'spare wheel cover'] },
   },
   products: {
-    id: { utama: 'koleksi cover premium', pendukung: ['harga cover mobil premium', 'harga cover ban serep'] },
-    en: { utama: 'premium cover collection', pendukung: ['premium car cover price', 'spare tire cover price'] },
+    id: { utama: 'koleksi cover ban serep', pendukung: ['harga cover ban serep', 'cover ban serep custom'] },
+    en: { utama: 'spare tire cover collection', pendukung: ['spare tire cover price', 'custom spare tire cover'] },
   },
   about: {
-    id: { utama: 'atelier cover mobil', pendukung: ['cover mobil premium', 'cover ban serep custom'] },
-    en: { utama: 'car cover atelier', pendukung: ['Indonesia', 'custom spare tire covers'] },
+    id: { utama: 'spesialis cover ban serep', pendukung: ['cover ban serep premium', 'custom print'] },
+    en: { utama: 'spare tire cover specialist', pendukung: ['premium spare tire cover', 'Indonesia'] },
   },
   contact: {
-    id: { utama: 'order cover via WhatsApp', pendukung: ['pesan cover mobil premium', 'kontak Multicover'] },
-    en: { utama: 'order covers on WhatsApp', pendukung: ['buy a car cover', 'contact Multicover'] },
+    id: { utama: 'order cover ban serep via WhatsApp', pendukung: ['pesan cover ban serep', 'kontak coverbanserep.id'] },
+    en: { utama: 'order spare tire covers on WhatsApp', pendukung: ['buy a spare tire cover', 'contact coverbanserep.id'] },
   },
   blog: {
-    id: { utama: 'panduan cover mobil', pendukung: ['ukuran cover mobil', 'bahan cover mobil'] },
-    en: { utama: 'car cover guides', pendukung: ['car cover size', 'car cover material'] },
+    id: { utama: 'panduan cover ban serep', pendukung: ['ukuran ban serep', 'merawat cover ban serep'] },
+    en: { utama: 'spare tire cover guides', pendukung: ['spare tire size', 'spare tire cover care'] },
   },
 };
 
 export const kataKunciProduk: Record<ProdukKey, PerBahasa> = {
-  'car-cover': {
-    id: { utama: 'cover mobil premium', pendukung: ['sarung mobil', 'cover mobil mewah', 'harga cover mobil premium'] },
-    en: { utama: 'premium car cover', pendukung: ['fitted car cover', 'luxury car cover'] },
-  },
   'spare-tire-cover': {
     id: { utama: 'cover ban serep premium', pendukung: ['sarung ban serep', 'cover ban serep kulit'] },
     en: { utama: 'premium spare tire cover', pendukung: ['spare wheel cover', 'leather spare tire cover'] },
@@ -56,13 +52,13 @@ export const kataKunciProduk: Record<ProdukKey, PerBahasa> = {
 
 /** Kunci terjemahan artikel → kata kunci. */
 export const kataKunciArtikel: Record<string, PerBahasa> = {
-  'ukuran-cover-mobil': {
-    id: { utama: 'ukuran cover mobil', pendukung: ['kelas kendaraan', 'cover mobil pas'] },
-    en: { utama: 'car cover size', pendukung: ['vehicle class', 'car cover fit'] },
+  'ukuran-ban-serep': {
+    id: { utama: 'ukuran ban serep', pendukung: ['diameter ban', 'kode ukuran ban'] },
+    en: { utama: 'spare tire size', pendukung: ['tire diameter', 'tire size code'] },
   },
-  'bahan-cover-mobil': {
-    id: { utama: 'bahan cover mobil premium', pendukung: ['lapisan dalam', 'merawat cover mobil'] },
-    en: { utama: 'premium car cover material', pendukung: ['inner lining', 'car cover care'] },
+  'merawat-cover-ban-serep': {
+    id: { utama: 'merawat cover ban serep', pendukung: ['kulit sintetis', 'custom print'] },
+    en: { utama: 'care for a spare tire cover', pendukung: ['synthetic leather', 'custom print'] },
   },
   'desain-cover-ban-serep': {
     id: { utama: 'desain cover ban serep', pendukung: ['custom print', 'resolusi file'] },

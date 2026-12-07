@@ -15,26 +15,26 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Koleksi Cover Premium dan Harga Mulai | Multicover',
+    title: 'Koleksi Cover Ban Serep dan Harga Mulai | coverbanserep.id',
     description:
-      'Koleksi cover premium Multicover: cover mobil premium, cover ban serep premium, dan custom print cover ban serep, lengkap dengan harga mulai.',
-    h1: 'Koleksi cover premium',
-    lead: 'Koleksi cover premium Multicover terdiri dari tiga produk yang dijahit dengan standar yang sama. Pilih produk untuk melihat ukuran, bahan, dan warna, lalu pesan lewat WhatsApp.',
+      'Koleksi cover ban serep coverbanserep.id: cover ban serep premium mulai Rp 799.000 dan custom print cover ban serep mulai Rp 999.000.',
+    h1: 'Koleksi cover ban serep',
+    lead: 'Koleksi cover ban serep coverbanserep.id terdiri dari dua produk dengan bahan dan jahitan yang sama: cover polos premium dan cover dengan cetakan desain Anda sendiri. Pilih produk untuk melihat ukuran dan warna, lalu pesan lewat WhatsApp.',
     summary: 'Harga mulai',
     product: 'Produk',
     from: 'Harga mulai',
-    other: 'Harga final menyesuaikan ukuran dan model mobil Anda, dan kami konfirmasi lewat WhatsApp sebelum pembayaran. Butuh ukuran yang tidak tercantum? Tanyakan saja.',
+    other: 'Harga final menyesuaikan ukuran ban serep Anda dan kami konfirmasi lewat WhatsApp sebelum pembayaran. Ukuran ban Anda di luar ring 15 sampai 20? Tanyakan saja.',
   },
   en: {
-    title: 'Premium Cover Collection and Starting Prices | Multicover',
+    title: 'Spare Tire Cover Collection and Starting Prices | coverbanserep.id',
     description:
-      'The Multicover premium cover collection: premium car covers, premium spare tire covers and custom printed spare tire covers, with starting prices.',
-    h1: 'The premium cover collection',
-    lead: 'The Multicover premium cover collection is three products sewn to the same standard. Choose one to see sizes, materials and colours, then order on WhatsApp.',
+      'The coverbanserep.id spare tire cover collection: premium spare tire covers from Rp 799,000 and custom printed spare tire covers from Rp 999,000.',
+    h1: 'The spare tire cover collection',
+    lead: 'The coverbanserep.id spare tire cover collection is two products with the same material and stitching: a premium plain cover and a cover printed with your own design. Choose one to see sizes and colours, then order on WhatsApp.',
     summary: 'Starting prices',
     product: 'Product',
     from: 'Starting price',
-    other: 'The final price depends on your car’s size and model, and we confirm it on WhatsApp before payment. Need a size that is not listed? Just ask.',
+    other: 'The final price depends on your spare tire size, and we confirm it on WhatsApp before payment. Is your tire outside the 15 to 20 inch range? Just ask.',
   },
 }[locale];
 
@@ -76,7 +76,7 @@ const crumbs = [
           {produk.map((p) => (
             <tr>
               <th scope="row" class="py-5 pr-4 font-normal">
-                <a href={productPath(p.data.slug, locale)} class="font-serif text-xl hover:underline hover:decoration-brass hover:decoration-1 hover:underline-offset-4">{p.data.nama}</a>
+                <a href={productPath(p.data.slug, locale)} class="wide text-xl hover:underline hover:decoration-accent hover:decoration-1 hover:underline-offset-4">{p.data.nama}</a>
               </th>
               <td class="price py-5 text-right text-xl whitespace-nowrap">{rupiah(p.data.hargaMulai)}</td>
             </tr>

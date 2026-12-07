@@ -21,10 +21,10 @@ const date = new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', { date
     />
   </div>
   <p class="mt-5 text-sm text-muted">
-    {data.tag[0] && <span class="text-brass-text">{data.tag[0]}</span>}
+    {data.tag[0] && <span class="text-accent-text">{data.tag[0]}</span>}
     {data.tag[0] && <span aria-hidden="true">, </span>}
     <time datetime={data.terbit.toISOString()}>{date}</time>
   </p>
-  <Heading class="mt-2 text-[1.375rem] leading-snug"><a href={href} class="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-brass group-hover:decoration-1 group-hover:underline-offset-4">{data.judul}</a></Heading>
+  <Heading class="mt-2 text-[1.375rem] leading-snug"><a href={href} class="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-accent group-hover:decoration-1 group-hover:underline-offset-4">{data.judul}</a></Heading>
   <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{data.deskripsi}</p>
 </article>

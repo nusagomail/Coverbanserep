@@ -26,9 +26,9 @@ const homeHref = pagePath('home', locale);
 ---
 <header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-bg">
   <div class="container-site relative flex h-16 items-center justify-between gap-3 sm:h-20 sm:gap-6">
-    <a href={homeHref} class="-m-1 shrink-0 p-1 text-text" aria-label={`Multicover — ${d.nav.home}`}>
-      <Logo class="hidden h-8 w-auto min-[375px]:block sm:h-9" />
-      <Logo mark={false} class="h-6 w-auto min-[375px]:hidden" />
+    <a href={homeHref} class="-m-1 shrink-0 p-1 text-text" aria-label={`coverbanserep.id — ${d.nav.home}`}>
+      <Logo class="hidden h-7 w-auto sm:block sm:h-8" />
+      <Logo mark={false} class="h-5 w-auto sm:hidden" />
     </a>
 
     <nav aria-label={d.nav.main} class="hidden lg:block">
@@ -40,7 +40,7 @@ const homeHref = pagePath('home', locale);
               aria-current={l.exact ? 'page' : undefined}
               class:list={[
                 'px-3 py-2 text-[0.9375rem] font-medium underline-offset-[10px] transition-colors',
-                l.current ? 'text-text underline decoration-brass decoration-1' : 'text-muted hover:text-text',
+                l.current ? 'text-text underline decoration-accent decoration-1' : 'text-muted hover:text-text',
               ]}
             >{l.label}</a>
           </li>
@@ -72,18 +72,18 @@ const homeHref = pagePath('home', locale);
                     href={l.href}
                     aria-current={l.exact ? 'page' : undefined}
                     class:list={[
-                      'flex items-center justify-between py-4 font-serif text-2xl',
+                      'flex items-center justify-between py-4 wide text-2xl font-bold',
                       l.current ? 'text-text' : 'text-muted hover:text-text',
                     ]}
                   >
                     <span>{l.label}</span>
-                    {l.current && <span class="size-1.5 rounded-full bg-brass" aria-hidden="true"></span>}
+                    {l.current && <span class="h-1 w-5 bg-accent" aria-hidden="true"></span>}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
-          <div class="seam mt-2" aria-hidden="true"></div>
+          <div class="tread mt-2" aria-hidden="true"></div>
           <div class="flex flex-wrap items-center justify-between gap-3 py-5">
             <span class="text-sm text-muted">{d.footer.contact}</span>
             <a href={bisnis.teleponHref} class="text-sm font-semibold text-text tabular-nums">{bisnis.teleponTampil}</a>

@@ -34,7 +34,7 @@ test.describe('no horizontal overflow at 360px', () => {
 });
 
 test.describe('screenshots for review', () => {
-  const pages = { home: '/', produk: '/produk/cover-mobil/', artikel: '/blog/cara-memilih-ukuran-cover-mobil/' };
+  const pages = { home: '/', produk: '/produk/cover-ban-serep-premium/', artikel: '/blog/cara-membaca-ukuran-ban-serep/' };
   for (const width of [360, 768, 1280]) {
     test.describe(`${width}px`, () => {
       test.use({ viewport: { width, height: width === 360 ? 740 : 900 }, deviceScaleFactor: 1 });

@@ -10,8 +10,8 @@ function run(cmd, args, env = {}) {
 }
 
 for (const [url, outDir] of [
-  ['https://multicover.abc.workers.dev', 'dist-preview'],
-  ['https://multicover.id', 'dist'],
+  ['https://coverbanserep.abc.workers.dev', 'dist-preview'],
+  ['https://coverbanserep.id', 'dist'],
 ]) {
   rmSync(outDir, { recursive: true, force: true });
   run('npx', ['astro', 'build', '--outDir', outDir], { SITE_URL: url });

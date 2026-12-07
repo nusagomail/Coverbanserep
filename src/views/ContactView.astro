@@ -14,10 +14,10 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Kontak: Order Cover via WhatsApp | Multicover',
-    description: `Order cover via WhatsApp atau telepon ${bisnis.teleponTampil}. Buka ${bisnis.jam.id}, pengiriman ke seluruh Indonesia.`,
-    h1: 'Kontak dan order cover via WhatsApp',
-    lead: 'Cara tercepat untuk order cover via WhatsApp: kirim pesan berisi produk, ukuran, serta merek, tipe, dan tahun mobil Anda. Tim kami membalas pada jam operasional.',
+    title: 'Kontak: Order Cover Ban Serep via WhatsApp | coverbanserep.id',
+    description: `Order cover ban serep via WhatsApp atau telepon ${bisnis.teleponTampil}. Buka ${bisnis.jam.id}, pengiriman ke seluruh Indonesia.`,
+    h1: 'Kontak dan order cover ban serep via WhatsApp',
+    lead: 'Cara tercepat untuk order cover ban serep via WhatsApp: kirim pesan berisi produk, tipe mobil, dan kode ukuran di dinding ban serep Anda. Tim kami membalas pada jam operasional.',
     waTitle: 'Chat WhatsApp',
     waText: 'Kirim pesan kapan saja. Kami membalas pada jam operasional.',
     phoneTitle: 'Telepon',
@@ -27,13 +27,13 @@ const copy = {
     areaTitle: 'Pengiriman',
     areaText: 'Pesanan dikirim ke alamat Anda di seluruh Indonesia lewat ekspedisi pilihan.',
     prepTitle: 'Sertakan info ini saat chat',
-    prep: ['Produk dan ukuran yang diinginkan', 'Merek, tipe, dan tahun mobil', 'Warna dan jumlah pesanan', 'Alamat pengiriman lengkap'],
+    prep: ['Produk dan warna yang diinginkan', 'Merek, tipe, dan tahun mobil', 'Kode ukuran ban serep, misalnya 265/70 R17', 'Alamat pengiriman lengkap'],
   },
   en: {
-    title: 'Contact: Order Covers on WhatsApp | Multicover',
-    description: `Order covers on WhatsApp or by phone at ${bisnis.teleponTampil}. Open ${bisnis.jam.en}, shipping across Indonesia.`,
-    h1: 'Contact us and order covers on WhatsApp',
-    lead: 'The fastest way to order covers on WhatsApp: send a message with the product, size and your car’s make, model and year. Our team replies during business hours.',
+    title: 'Contact: Order Spare Tire Covers on WhatsApp | coverbanserep.id',
+    description: `Order spare tire covers on WhatsApp or by phone at ${bisnis.teleponTampil}. Open ${bisnis.jam.en}, shipping across Indonesia.`,
+    h1: 'Contact us and order spare tire covers on WhatsApp',
+    lead: 'The fastest way to order spare tire covers on WhatsApp: send a message with the product, your car and the size code on your spare tire’s sidewall. Our team replies during business hours.',
     waTitle: 'WhatsApp chat',
     waText: 'Send a message at any time. We reply during business hours.',
     phoneTitle: 'Phone',
@@ -43,7 +43,7 @@ const copy = {
     areaTitle: 'Shipping',
     areaText: 'Orders are delivered to your address anywhere in Indonesia with your preferred courier.',
     prepTitle: 'Include this in your chat',
-    prep: ['The product and size you want', 'Your car’s make, model and year', 'Colour and quantity', 'Full delivery address'],
+    prep: ['The product and colour you want', 'Your car’s make, model and year', 'Your spare tire size code, e.g. 265/70 R17', 'Full delivery address'],
   },
 }[locale];
 
@@ -66,23 +66,23 @@ const label = 'text-sm font-medium text-muted';
 
   <div class="container-site grid gap-14 pb-20 sm:pb-28 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
     <div>
-      <section class="panel seam-frame rounded-(--radius-card) p-8 sm:p-12">
+      <section class="panel rounded-(--radius-card) p-8 sm:p-12">
         <h2 class="text-[2rem] leading-tight sm:text-[2.5rem]">{copy.waTitle}</h2>
         <p class="mt-3 text-panel-muted">{copy.waText}</p>
-        <WaButton locale={locale} variant="brass" class="mt-8" />
+        <WaButton locale={locale} variant="primary" class="mt-8" />
       </section>
 
       <dl class="mt-6 grid gap-x-10 sm:grid-cols-2">
         <div class="border-b border-border py-6">
           <dt class={label}>{copy.phoneTitle}</dt>
           <dd class="mt-2">
-            <a href={bisnis.teleponHref} class="price text-2xl underline decoration-border decoration-1 underline-offset-4 hover:decoration-brass">{bisnis.teleponTampil}</a>
+            <a href={bisnis.teleponHref} class="price text-2xl underline decoration-border decoration-1 underline-offset-4 hover:decoration-accent">{bisnis.teleponTampil}</a>
             <p class="mt-1 text-sm text-muted">{copy.phoneText}</p>
           </dd>
         </div>
         <div class="border-b border-border py-6">
           <dt class={label}>{copy.hoursTitle}</dt>
-          <dd class="mt-2 font-serif text-xl">{bisnis.jam[locale]}</dd>
+          <dd class="mt-2 wide text-xl">{bisnis.jam[locale]}</dd>
         </div>
         <div class="border-b border-border py-6">
           <dt class={label}>{copy.addressTitle}</dt>
@@ -90,7 +90,7 @@ const label = 'text-sm font-medium text-muted';
         </div>
         <div class="border-b border-border py-6">
           <dt class={label}>{copy.areaTitle}</dt>
-          <dd class="mt-2 font-serif text-xl">{d.footer.serviceAreaValue}</dd>
+          <dd class="mt-2 wide text-xl">{d.footer.serviceAreaValue}</dd>
           <dd class="mt-1 text-sm text-muted">{copy.areaText}</dd>
         </div>
       </dl>
@@ -101,7 +101,7 @@ const label = 'text-sm font-medium text-muted';
       <ol class="mt-6 border-t border-border">
         {copy.prep.map((p, i) => (
           <li class="flex gap-4 border-b border-border py-4 leading-relaxed">
-            <span class="price w-5 shrink-0 text-brass-text">{i + 1}.</span>
+            <span class="price w-5 shrink-0 text-accent-text">{i + 1}.</span>
             <span>{p}</span>
           </li>
         ))}

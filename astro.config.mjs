@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { getSiteUrl } from './src/lib/site.ts';
-import { multicoverHeaders } from './integrations/headers.ts';
+import { coverbanserepHeaders } from './integrations/headers.ts';
 import { alternateGroups, gitLastCommit, lastmodFor, productFileFor, readBlogMeta, sitemapLinks } from './src/lib/sitemap-alternates.ts';
 
 const site = getSiteUrl();
@@ -35,7 +35,7 @@ export default defineConfig({
         return { ...item, ...(links ? { links } : {}), ...(lastmod ? { lastmod } : {}) };
       },
     }),
-    multicoverHeaders(),
+    coverbanserepHeaders(),
   ],
   vite: { plugins: [tailwindcss()] },
 });

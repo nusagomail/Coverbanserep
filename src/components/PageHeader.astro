@@ -18,6 +18,6 @@ const { crumbs, locale, eyebrow, title, lead } = Astro.props;
     <h1 class:list={['max-w-4xl text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl', eyebrow ? 'mt-3' : 'mt-10']}>{title}</h1>
     {lead && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{lead}</p>}
     <slot />
-    <div class="seam mt-12 sm:mt-14" aria-hidden="true"></div>
+    <div class="tread mt-12 sm:mt-14" aria-hidden="true"></div>
   </div>
 </section>

@@ -3,7 +3,7 @@
  * Nomor WhatsApp, alamat dan jam operasional masih perlu dikonfirmasi pemilik: lihat docs/konfirmasi-pemilik.md.
  */
 export const bisnis = {
-  nama: 'Multicover',
+  nama: 'coverbanserep.id',
   waNumber: '6285186800193',
   teleponTampil: '+62 851-8680-0193',
   teleponHref: 'tel:+6285186800193',

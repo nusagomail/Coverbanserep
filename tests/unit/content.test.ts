@@ -3,8 +3,8 @@ import { checkPairs, localeOf, produkKeys, rupiah, slugId } from '../../src/lib/
 
 describe('localeOf', () => {
   it('derives locale from entry id prefix', () => {
-    expect(localeOf('id/cover-mobil')).toBe('id');
-    expect(localeOf('en/car-cover')).toBe('en');
+    expect(localeOf('id/cover-ban-serep-premium')).toBe('id');
+    expect(localeOf('en/spare-tire-cover')).toBe('en');
   });
   it('throws on unknown prefix', () => {
     expect(() => localeOf('fr/x')).toThrow();
@@ -22,15 +22,15 @@ describe('checkPairs', () => {
     expect(
       checkPairs(
         [
-          { kunci: 'car-cover', locale: 'id', slug: 'cover-mobil' },
-          { kunci: 'car-cover', locale: 'en', slug: 'car-cover' },
+          { kunci: 'spare-tire-cover', locale: 'id', slug: 'cover-ban-serep-premium' },
+          { kunci: 'spare-tire-cover', locale: 'en', slug: 'spare-tire-cover' },
         ],
         true,
       ),
     ).toEqual([]);
   });
   it('reports missing translation when required', () => {
-    expect(checkPairs([{ kunci: 'car-cover', locale: 'id', slug: 'cover-mobil' }], true)[0]).toMatch(/car-cover.*en/);
+    expect(checkPairs([{ kunci: 'spare-tire-cover', locale: 'id', slug: 'cover-ban-serep-premium' }], true)[0]).toMatch(/spare-tire-cover.*en/);
   });
   it('allows single-language when not required', () => {
     expect(checkPairs([{ kunci: 'x', locale: 'id', slug: 'a' }], false)).toEqual([]);
@@ -48,8 +48,8 @@ describe('checkPairs', () => {
   it('enforces product slug rules', () => {
     const errs = checkPairs(
       [
-        { kunci: 'car-cover', locale: 'id', slug: 'salah' },
-        { kunci: 'car-cover', locale: 'en', slug: 'salah-en' },
+        { kunci: 'spare-tire-cover', locale: 'id', slug: 'salah' },
+        { kunci: 'spare-tire-cover', locale: 'en', slug: 'salah-en' },
       ],
       true,
       true,
