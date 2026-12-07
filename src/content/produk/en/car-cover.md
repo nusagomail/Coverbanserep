@@ -1,82 +1,70 @@
 ---
-# TODO-KONFIRMASI: prices, material names and colour options are examples; to be checked by the owner.
+# TODO-KONFIRMASI: starting price, material names, size options and colours are examples; to be checked by the owner.
 kunci: car-cover
 slug: car-cover
-nama: Car Cover
-namaAlternatif: Cover Mobil
+nama: Premium Car Cover
+namaAlternatif: Cover Mobil Premium
 urutan: 1
-ringkasan: A car cover protects your paintwork from dust, bird droppings, tree sap, water splashes and the heat of the sun. Multicover offers covers for city cars, sedans, MPVs, SUVs and double cabs, in standard or premium waterproof material.
-deskripsiMeta: Car cover for city cars, sedans, MPVs, SUVs and double cabs. Standard or premium waterproof material, from Rp 185,000. Order on WhatsApp.
+hargaMulai: 1399000
+ringkasan: A Multicover premium car cover is cut to the pattern of your car's body, with a layered outer fabric that keeps out rain and heat and a soft inner lining that will not scratch the paint. For sedans, SUVs, MPVs, sports cars and luxury cars.
+deskripsiMeta: Premium car cover cut to your car's body, with a layered water-resistant outer and soft inner lining. From Rp 1,399,000. Order on WhatsApp.
 gambar:
   - src: ../../../assets/produk/car-cover/utama.svg
-    alt: Illustration of a car under a purple car cover with an elastic stitched hem
+    alt: Illustration of a sedan fully wrapped in a dark green premium car cover with a gold seam line
 aplikasi:
-  - Cars parked in a carport or an open yard
-  - Cars that are rarely driven and stored for long periods
-  - Parking under trees with sap and bird droppings
-  - Collector cars or freshly repainted vehicles
+  - Luxury and sports cars kept in a garage
+  - Cars parked in a carport or open driveway
+  - Collector and classic cars that are rarely driven
+  - Freshly repainted or ceramic-coated cars
 fitur:
-  - Sized by vehicle class (city car, sedan, MPV, SUV, double cab)
-  - Standard polyester material for garages and carports
-  - Premium coated waterproof material for outdoor parking
-  - Elastic hem all around the bottom for a snug fit
-  - Underbody strap to hold the cover in strong wind
-  - Storage bag for easy folding and carrying
+  - Cut to the car's body, including mirror pockets
+  - Layered outer fabric that keeps out rain and sun heat
+  - Soft inner lining that leaves no fine scratches
+  - Breathable, so moisture is not trapped underneath
+  - Double stitching and an elastic hem all around
+  - Underbody locking strap and storage bag
 varian:
-  - nama: City car / Hatchback – Standard
-    harga: 185000
-    catatan: Polyester, for garage/carport use
-  - nama: Sedan / Small MPV – Standard
-    harga: 215000
-    catatan: Polyester, for garage/carport use
-  - nama: MPV / SUV – Standard
-    harga: 245000
-    catatan: Polyester, for garage/carport use
-  - nama: City car / Hatchback – Premium Waterproof
-    harga: 295000
-    catatan: Coated material, for outdoor parking
-  - nama: Sedan / Small MPV – Premium Waterproof
-    harga: 335000
-    catatan: Coated material, for outdoor parking
-  - nama: MPV / SUV – Premium Waterproof
-    harga: 375000
-    catatan: Coated material, for outdoor parking
-  - nama: Double cab / Large vehicle – Premium Waterproof
-    harga: 425000
-    catatan: For double-cab pickups and large SUVs
+  - nama: Sedan / Hatchback
+    catatan: Including executive sedans and premium hatchbacks
+  - nama: SUV / MPV
+    catatan: Compact SUVs to seven-seat MPVs
+  - nama: Large SUV / Double cab
+    catatan: Including double-cab pick-ups and ladder-frame SUVs
+  - nama: Sports & classic cars
+    catatan: Pattern made to the car's exact model
 warna:
-  - Silver grey
+  - Bottle green
+  - Graphite grey
   - Black
-  - Navy blue
-  - Maroon
+  - Silver
 infoPesanan:
   - Your car's make, model and year
-  - The material variant and colour you chose
-  - Whether the car has a roof rack, spoiler or tall antenna
+  - Where it is usually parked (garage, carport or outdoors)
+  - Protruding accessories such as a roof rack, spoiler or tall antenna
   - Full delivery address
 faq:
-  - tanya: How do I make sure the car cover fits my car?
-    jawab: Tell us your car's make, model and year in the WhatsApp chat. We match it to the right vehicle class before your order is processed.
-  - tanya: What is the difference between standard and premium waterproof?
-    jawab: Standard material suits cars parked in a garage or covered carport, mainly to keep dust off. Premium waterproof material is thicker and coated, so it is better for cars parked outdoors in rain and sun.
-  - tanya: Can I put the cover on while the car is still hot?
-    jawab: It is best to wait until the engine and exhaust have cooled down before fitting the cover, so the material lasts longer.
-  - tanya: Do prices include shipping?
-    jawab: No. Shipping is calculated for your address and preferred courier and confirmed together with the total.
+  - tanya: How do you make sure the premium car cover fits my car?
+    jawab: Send us your car's make, model and year on WhatsApp. We match the pattern to that model, then confirm the size and final price before the cover is made.
+  - tanya: Why is the listed price a starting price?
+    jawab: The final price depends on your car's size and model. Rp 1,399,000 is the price for the smallest size; we send the price for your car on WhatsApp before payment.
+  - tanya: Is the cover safe on ceramic-coated paint?
+    jawab: The inner lining is soft and made not to scratch paint. Make sure the car is clean and dry before fitting the cover so dust is not rubbed into the surface.
+  - tanya: Does the price include shipping?
+    jawab: No. Shipping is calculated for your address and preferred courier and confirmed together with the final price.
 terkait:
   - spare-tire-cover
-  - motorcycle-cover
+  - custom-print-spare-tire-cover
 ---
 
-## Why does a car need a cover?
+## Cut to your car's pattern
 
-Your car's paint is constantly exposed to dust, sunlight, rain, tree sap and bird droppings. A car cover is the first layer of protection, keeping the car clean for longer so you do not have to wash it as often.
+A loose cover shifts in the wind and rubs the paint. That is why the Multicover premium car cover is cut to the pattern of your car's body, mirror pockets included, so it sits neatly from bonnet to boot.
 
-## Choose the material for where you park
+## Two layers, two jobs
 
-- **Standard** – for cars parked in a garage or covered carport. Light, easy to fold and effective against dust.
-- **Premium Waterproof** – for cars parked in a yard or on the street. The material is thicker and coated, so it stands up better to rain and heat.
+- **The outer fabric** keeps out rain, dust, tree sap and sun heat while staying breathable, so moisture is not trapped under the cover.
+- **The inner lining** has a soft touch on paint, glass and chrome trim, leaving no fine scratches.
 
 ## How to order
 
-Choose the variant, colour and quantity in the order form on this page, then press the order button. WhatsApp opens with your order message pre-filled. Add your car model and address, and we will confirm the size and shipping cost.
+Choose the size, colour and quantity in the order form and press the order button. WhatsApp opens with the message pre-filled. Add your car's make, model and year, and we confirm the pattern, final price and shipping before the cover is made.

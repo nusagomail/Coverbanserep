@@ -22,10 +22,10 @@ const produk = defineCollection({
       gambar: z.array(z.object({ src: image(), alt: z.string().min(5) })).min(1),
       aplikasi: z.array(z.string()).min(3),
       fitur: z.array(z.string()).min(4),
-      /** Harga per varian dalam Rupiah. Varian pertama tampil terpilih di form pesanan. */
-      varian: z
-        .array(z.object({ nama: z.string(), harga: z.number().int().positive(), catatan: z.string().optional() }))
-        .min(1),
+      /** Harga mulai (Rupiah). Situs hanya menampilkan harga "mulai"; harga final dikonfirmasi via WhatsApp. */
+      hargaMulai: z.number().int().positive(),
+      /** Pilihan ukuran/model. Varian pertama tampil terpilih di form pesanan. */
+      varian: z.array(z.object({ nama: z.string(), catatan: z.string().optional() })).min(1),
       warna: z.array(z.string()).min(1),
       /** Printed with the customer's own design: the order message asks them to send it. */
       customPrint: z.boolean().default(false),

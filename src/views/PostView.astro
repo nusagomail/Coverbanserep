@@ -66,7 +66,7 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
     <header>
       <div class="container-site pt-8 pb-4 sm:pt-12">
         <Breadcrumb items={crumbs} locale={locale} />
-        <h1 class="mt-8 max-w-4xl text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">{data.judul}</h1>
+        <h1 class="mt-10 max-w-4xl text-[2.4rem] leading-[1.06] sm:text-5xl lg:text-6xl">{data.judul}</h1>
         <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{data.deskripsi}</p>
         <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
           <span>{copy.by} <span class="font-semibold text-text">{copy.author}</span></span>
@@ -104,8 +104,8 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
   <div class="container-site grid gap-14 pb-16 sm:pb-20">
     {related.length > 0 && (
       <section aria-labelledby="terkait">
-        <h2 id="terkait" class="text-2xl font-extrabold leading-tight">{d.product.relatedProducts}</h2>
-        <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 id="terkait" class="text-[2rem] leading-tight">{d.product.relatedProducts}</h2>
+        <ul class="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {related.map((p) => <li class="grid"><ProductCard entry={p} locale={locale} /></li>)}
         </ul>
       </section>

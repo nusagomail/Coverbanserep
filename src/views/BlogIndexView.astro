@@ -16,24 +16,24 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Blog: Tips Cover Kendaraan | Multicover',
+    title: 'Blog: Panduan Cover Mobil | Multicover',
     description:
-      'Tips cover kendaraan dari Multicover: cara memilih ukuran cover mobil, bahan cover motor, merawat cover, dan menyiapkan desain custom print.',
-    h1: 'Blog: Tips Cover Kendaraan',
-    lead: 'Kumpulan tips cover kendaraan dari tim Multicover, mulai dari memilih ukuran dan bahan yang tepat hingga menyiapkan desain cover ban serep custom.',
+      'Panduan cover mobil dari Multicover: memilih ukuran cover mobil, mengenal bahan cover premium, merawat cover, dan menyiapkan desain custom print.',
+    h1: 'Panduan cover mobil',
+    lead: 'Panduan cover mobil dari tim Multicover, mulai dari memilih ukuran dan bahan yang tepat hingga menyiapkan desain custom print cover ban serep.',
     empty: 'Belum ada artikel. Silakan kunjungi kembali nanti.',
-    pageTitle: (n: number) => `Blog: Tips Cover Kendaraan, Halaman ${n} | Multicover`,
-    pageDescription: (n: number) => `Tips cover kendaraan dari Multicover, halaman ${n}: cara memilih, merawat, dan mendesain cover mobil, motor, dan ban serep.`,
+    pageTitle: (n: number) => `Blog: Panduan Cover Mobil, Halaman ${n} | Multicover`,
+    pageDescription: (n: number) => `Panduan cover mobil dari Multicover, halaman ${n}: memilih, merawat, dan mendesain cover mobil dan cover ban serep.`,
   },
   en: {
-    title: 'Blog: Vehicle Cover Tips | Multicover',
+    title: 'Blog: Car Cover Guides | Multicover',
     description:
-      'Vehicle cover tips from Multicover: choosing a car cover size, motorcycle cover materials, cover care, and preparing custom print designs.',
-    h1: 'Blog: Vehicle Cover Tips',
-    lead: 'Vehicle cover tips from the Multicover team, from choosing the right size and material to preparing a custom spare tire cover design.',
+      'Car cover guides from Multicover: choosing a car cover size, premium cover materials, cover care, and preparing custom print designs.',
+    h1: 'Car cover guides',
+    lead: 'Car cover guides from the Multicover team, from choosing the right size and material to preparing a custom printed spare tire cover design.',
     empty: 'No articles yet. Please check back soon.',
-    pageTitle: (n: number) => `Blog: Vehicle Cover Tips, Page ${n} | Multicover`,
-    pageDescription: (n: number) => `Vehicle cover tips from Multicover, page ${n}: choosing, caring for and designing car, motorcycle and spare tire covers.`,
+    pageTitle: (n: number) => `Blog: Car Cover Guides, Page ${n} | Multicover`,
+    pageDescription: (n: number) => `Car cover guides from Multicover, page ${n}: choosing, caring for and designing car covers and spare tire covers.`,
   },
 }[locale];
 
@@ -67,16 +67,17 @@ const crumbs = [
   jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
 >
   <section>
-    <div class="container-site pt-8 pb-10 sm:pt-12 sm:pb-14">
+    <div class="container-site pt-8 pb-12 sm:pt-12 sm:pb-16">
       <Breadcrumb items={crumbs} locale={locale} />
-      <h1 class="mt-8 max-w-4xl text-4xl font-extrabold leading-[1.05] sm:text-6xl">{copy.h1}</h1>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{copy.lead}</p>
+      <h1 class="mt-10 max-w-4xl text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl">{copy.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{copy.lead}</p>
+      <div class="seam mt-12 sm:mt-14" aria-hidden="true"></div>
     </div>
   </section>
 
   <div class="container-site pb-12 sm:pb-16">
     {posts.length > 0 ? (
-      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="grid gap-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
         {posts.map((p) => <li class="grid"><PostCard post={p} locale={locale} headingLevel="h2" /></li>)}
       </ul>
     ) : (

@@ -18,7 +18,7 @@ describe('jsonld', () => {
     expect(o).not.toHaveProperty('geo');
     expect(o).not.toHaveProperty('sameAs');
     expect(rt(o)).toEqual(o);
-    expect((orgJsonLd(site, 'en') as any).description).toContain('car covers, motorcycle covers and spare tire covers');
+    expect((orgJsonLd(site, 'en') as any).description).toContain('premium car covers, premium spare tire covers');
   });
   it('website', () => {
     const w: any = websiteJsonLd(site, 'en');
@@ -38,22 +38,21 @@ describe('jsonld', () => {
     expect(rt(f)).toEqual(f);
   });
   it('product', () => {
-    const p: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id', harga: [185000, 95000, 425000] });
+    const p: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id', hargaMulai: 1399000 });
     expect(p.offers).toMatchObject({
       '@type': 'AggregateOffer',
       priceCurrency: 'IDR',
-      lowPrice: 95000,
-      highPrice: 425000,
-      offerCount: 3,
+      lowPrice: 1399000,
       url: 'https://x.com/produk/n/',
     });
+    expect(p.offers).not.toHaveProperty('highPrice');
     expect(p.brand['@id']).toBe('https://x.com/#organization');
     expect(p.url).toBe('https://x.com/produk/n/');
     expect(p.image[0]).toBe('https://x.com/a.png');
     expect(rt(p)).toEqual(p);
   });
   it('product and blog images fall back to og-default.png for SVG', () => {
-    const p: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/_astro/p.abc.svg', '/a.png'], locale: 'id', harga: [1] });
+    const p: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/_astro/p.abc.svg', '/a.png'], locale: 'id', hargaMulai: 1 });
     expect(p.image).toEqual(['https://x.com/og-default.png', 'https://x.com/a.png']);
     const b: any = blogPostingJsonLd(site, { judul: 'J', deskripsi: 'D', path: '/blog/j/', terbit: new Date(), gambar: '/_astro/c.def.svg', locale: 'id' });
     expect(b.image).toBe('https://x.com/og-default.png');

@@ -16,9 +16,8 @@ const copy = {
   id: {
     title: 'Kontak: Order Cover via WhatsApp | Multicover',
     description: `Order cover via WhatsApp atau telepon ${bisnis.teleponTampil}. Buka ${bisnis.jam.id}, pengiriman ke seluruh Indonesia.`,
-    eyebrow: 'Kontak',
-    h1: 'Kontak dan Order Cover via WhatsApp',
-    lead: 'Cara tercepat untuk order cover via WhatsApp: kirim pesan berisi produk, varian, dan tipe kendaraan Anda. Tim kami membalas pada jam operasional.',
+    h1: 'Kontak dan order cover via WhatsApp',
+    lead: 'Cara tercepat untuk order cover via WhatsApp: kirim pesan berisi produk, ukuran, serta merek, tipe, dan tahun mobil Anda. Tim kami membalas pada jam operasional.',
     waTitle: 'Chat WhatsApp',
     waText: 'Kirim pesan kapan saja. Kami membalas pada jam operasional.',
     phoneTitle: 'Telepon',
@@ -28,14 +27,13 @@ const copy = {
     areaTitle: 'Pengiriman',
     areaText: 'Pesanan dikirim ke alamat Anda di seluruh Indonesia lewat ekspedisi pilihan.',
     prepTitle: 'Sertakan info ini saat chat',
-    prep: ['Produk dan varian yang diinginkan', 'Merek, tipe, dan tahun kendaraan', 'Warna dan jumlah pesanan', 'Alamat pengiriman lengkap'],
+    prep: ['Produk dan ukuran yang diinginkan', 'Merek, tipe, dan tahun mobil', 'Warna dan jumlah pesanan', 'Alamat pengiriman lengkap'],
   },
   en: {
     title: 'Contact: Order Covers on WhatsApp | Multicover',
     description: `Order covers on WhatsApp or by phone at ${bisnis.teleponTampil}. Open ${bisnis.jam.en}, shipping across Indonesia.`,
-    eyebrow: 'Contact',
-    h1: 'Contact Us and Order Covers on WhatsApp',
-    lead: 'The fastest way to order covers on WhatsApp: send a message with the product, variant and your vehicle model. Our team replies during business hours.',
+    h1: 'Contact us and order covers on WhatsApp',
+    lead: 'The fastest way to order covers on WhatsApp: send a message with the product, size and your car’s make, model and year. Our team replies during business hours.',
     waTitle: 'WhatsApp chat',
     waText: 'Send a message at any time. We reply during business hours.',
     phoneTitle: 'Phone',
@@ -45,7 +43,7 @@ const copy = {
     areaTitle: 'Shipping',
     areaText: 'Orders are delivered to your address anywhere in Indonesia with your preferred courier.',
     prepTitle: 'Include this in your chat',
-    prep: ['The product and variant you want', 'Your vehicle’s make, model and year', 'Colour and quantity', 'Full delivery address'],
+    prep: ['The product and size you want', 'Your car’s make, model and year', 'Colour and quantity', 'Full delivery address'],
   },
 }[locale];
 
@@ -54,7 +52,7 @@ const crumbs = [
   { name: d.nav.home, path: pagePath('home', locale) },
   { name: d.nav.contact, path },
 ];
-const label = 'text-sm font-bold text-muted';
+const label = 'text-sm font-medium text-muted';
 ---
 <BaseLayout
   title={copy.title}
@@ -64,47 +62,47 @@ const label = 'text-sm font-bold text-muted';
   alternates={{ id: pagePath('contact', 'id'), en: pagePath('contact', 'en') }}
   jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
 >
-  <PageHeader crumbs={crumbs} locale={locale} eyebrow={copy.eyebrow} title={copy.h1} lead={copy.lead} />
+  <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead} />
 
-  <div class="container-site grid gap-5 pb-16 sm:pb-20 lg:grid-cols-[1.25fr_1fr]">
-    <div class="grid gap-5 sm:grid-cols-2">
-      <section class="weave relative overflow-hidden rounded-(--radius-card) bg-panel p-7 text-panel-text sm:col-span-2 sm:p-9">
-        <div class="pointer-events-none absolute -right-20 -bottom-24 size-64 rounded-full bg-accent/50 blur-2xl" aria-hidden="true"></div>
-        <h2 class="relative text-3xl font-extrabold">{copy.waTitle}</h2>
-        <p class="relative mt-2 text-panel-muted">{copy.waText}</p>
-        <WaButton locale={locale} variant="lime" class="relative mt-7" />
+  <div class="container-site grid gap-14 pb-20 sm:pb-28 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+    <div>
+      <section class="panel seam-frame rounded-(--radius-card) p-8 sm:p-12">
+        <h2 class="text-[2rem] leading-tight sm:text-[2.5rem]">{copy.waTitle}</h2>
+        <p class="mt-3 text-panel-muted">{copy.waText}</p>
+        <WaButton locale={locale} variant="brass" class="mt-8" />
       </section>
 
-      <section class="card p-7">
-        <h2 class={label}>{copy.phoneTitle}</h2>
-        <a href={bisnis.teleponHref} class="mt-3 inline-block text-xl font-extrabold tabular-nums underline decoration-border underline-offset-4 hover:text-accent-text hover:decoration-accent-text">{bisnis.teleponTampil}</a>
-        <p class="mt-2 text-sm text-muted">{copy.phoneText}</p>
-      </section>
-
-      <section class="card p-7">
-        <h2 class={label}>{copy.hoursTitle}</h2>
-        <p class="mt-3 text-lg font-extrabold">{bisnis.jam[locale]}</p>
-      </section>
-
-      <section class="card p-7">
-        <h2 class={label}>{copy.addressTitle}</h2>
-        <address class="mt-3 leading-relaxed not-italic">{bisnis.alamatSatuBaris}</address>
-      </section>
-
-      <section class="card p-7">
-        <h2 class={label}>{copy.areaTitle}</h2>
-        <p class="mt-3 text-lg font-extrabold">{d.footer.serviceAreaValue}</p>
-        <p class="mt-1 text-sm text-muted">{copy.areaText}</p>
-      </section>
+      <dl class="mt-6 grid gap-x-10 sm:grid-cols-2">
+        <div class="border-b border-border py-6">
+          <dt class={label}>{copy.phoneTitle}</dt>
+          <dd class="mt-2">
+            <a href={bisnis.teleponHref} class="price text-2xl underline decoration-border decoration-1 underline-offset-4 hover:decoration-brass">{bisnis.teleponTampil}</a>
+            <p class="mt-1 text-sm text-muted">{copy.phoneText}</p>
+          </dd>
+        </div>
+        <div class="border-b border-border py-6">
+          <dt class={label}>{copy.hoursTitle}</dt>
+          <dd class="mt-2 font-serif text-xl">{bisnis.jam[locale]}</dd>
+        </div>
+        <div class="border-b border-border py-6">
+          <dt class={label}>{copy.addressTitle}</dt>
+          <dd class="mt-2"><address class="leading-relaxed not-italic">{bisnis.alamatSatuBaris}</address></dd>
+        </div>
+        <div class="border-b border-border py-6">
+          <dt class={label}>{copy.areaTitle}</dt>
+          <dd class="mt-2 font-serif text-xl">{d.footer.serviceAreaValue}</dd>
+          <dd class="mt-1 text-sm text-muted">{copy.areaText}</dd>
+        </div>
+      </dl>
     </div>
 
-    <aside aria-labelledby="persiapan" class="stitch self-start rounded-(--radius-card) bg-lime p-7 text-on-lime sm:p-9">
-      <h2 id="persiapan" class="text-2xl font-extrabold">{copy.prepTitle}</h2>
-      <ol class="mt-6 space-y-4">
+    <aside aria-labelledby="persiapan" class="self-start">
+      <h2 id="persiapan" class="text-[1.75rem] leading-tight">{copy.prepTitle}</h2>
+      <ol class="mt-6 border-t border-border">
         {copy.prep.map((p, i) => (
-          <li class="flex gap-3 leading-relaxed">
-            <span class="grid size-7 shrink-0 place-items-center rounded-full bg-on-lime text-xs font-extrabold text-lime">{i + 1}</span>
-            <span class="font-semibold">{p}</span>
+          <li class="flex gap-4 border-b border-border py-4 leading-relaxed">
+            <span class="price w-5 shrink-0 text-brass-text">{i + 1}.</span>
+            <span>{p}</span>
           </li>
         ))}
       </ol>

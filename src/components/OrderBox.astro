@@ -8,42 +8,45 @@ import WaIcon from './WaIcon.astro';
 interface Props {
   locale: Locale;
   product: string;
-  varian: { nama: string; harga: number; catatan?: string }[];
+  /** Starting price in IDR. */
+  from: number;
+  varian: { nama: string; catatan?: string }[];
   warna: string[];
   custom?: boolean;
   id?: string;
 }
-const { locale, product, varian, warna, custom = false, id = 'pesan' } = Astro.props;
+const { locale, product, from, varian, warna, custom = false, id = 'pesan' } = Astro.props;
 const d = t(locale).product;
 const first = varian[0]!;
-const href = waOrderLink(locale, { product, variant: first.nama, price: first.harga, color: warna[0], qty: 1, custom });
+const href = waOrderLink(locale, { product, variant: first.nama, from, color: warna[0], qty: 1, custom });
 const showColors = warna.length > 1;
 ---
 <section
   id={id}
   aria-labelledby={`${id}-title`}
-  class="card p-5 sm:p-7"
+  class="card seam-frame p-6 sm:p-8"
   data-order
   data-locale={locale}
   data-product={product}
+  data-from={from}
   data-custom={custom ? '1' : undefined}
 >
-  <div class="flex items-start justify-between gap-4">
-    <h2 id={`${id}-title`} class="text-xl font-extrabold">{d.orderTitle}</h2>
-    <p class="price-tag shrink-0 text-sm" aria-live="polite"><span data-order-price>{rupiah(first.harga)}</span></p>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <h2 id={`${id}-title`} class="text-2xl">{d.orderTitle}</h2>
+    <p class="text-sm text-muted">{d.from} <span class="price text-xl text-text">{rupiah(from)}</span></p>
   </div>
-  <p class="mt-1.5 text-sm text-muted">{d.orderNote}</p>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{d.orderNote}</p>
 
-  <div data-order-controls class="mt-6 grid gap-6">
+  <div data-order-controls class="mt-7 grid gap-7">
     <fieldset>
-      <legend class="mb-3 text-sm font-bold">{d.variant}</legend>
+      <legend class="mb-3 text-sm font-semibold">{d.variant}</legend>
       <div class="grid gap-2 sm:grid-cols-2">
         {varian.map((v, i) => (
           <label class="chip chip-block">
-            <input type="radio" name={`${id}-varian`} value={v.nama} data-price={v.harga} checked={i === 0} />
+            <input type="radio" name={`${id}-varian`} value={v.nama} checked={i === 0} />
             <span>
               {v.nama}
-              <small class="font-bold text-accent-text tabular-nums">{rupiah(v.harga)}</small>
+              {v.catatan && <small class="text-[0.8125rem] font-normal text-muted">{v.catatan}</small>}
             </span>
           </label>
         ))}
@@ -52,7 +55,7 @@ const showColors = warna.length > 1;
 
     {showColors && (
       <fieldset>
-        <legend class="mb-3 text-sm font-bold">{d.color}</legend>
+        <legend class="mb-3 text-sm font-semibold">{d.color}</legend>
         <div class="flex flex-wrap gap-2">
           {warna.map((w, i) => (
             <label class="chip">
@@ -64,19 +67,13 @@ const showColors = warna.length > 1;
       </fieldset>
     )}
 
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <label for={`${id}-qty`} class="mb-3 block text-sm font-bold">{d.qty}</label>
-        <div class="inline-flex items-center rounded-full border-[1.5px] border-border p-1">
-          <button type="button" data-qty-step="-1" class="grid size-9 place-items-center rounded-full text-lg font-bold hover:bg-surface-2" aria-label={locale === 'id' ? 'Kurangi jumlah' : 'Decrease quantity'}>−</button>
-          <input id={`${id}-qty`} type="number" inputmode="numeric" min="1" max="99" value="1" data-order-qty class="w-12 bg-transparent text-center font-bold tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
-          <button type="button" data-qty-step="1" class="grid size-9 place-items-center rounded-full text-lg font-bold hover:bg-surface-2" aria-label={locale === 'id' ? 'Tambah jumlah' : 'Increase quantity'}>+</button>
-        </div>
+    <div>
+      <label for={`${id}-qty`} class="mb-3 block text-sm font-semibold">{d.qty}</label>
+      <div class="inline-flex items-center rounded-[3px] border border-border bg-surface">
+        <button type="button" data-qty-step="-1" class="grid size-11 place-items-center text-lg hover:bg-surface-2" aria-label={locale === 'id' ? 'Kurangi jumlah' : 'Decrease quantity'}>−</button>
+        <input id={`${id}-qty`} type="number" inputmode="numeric" min="1" max="99" value="1" data-order-qty class="w-12 bg-transparent text-center font-semibold tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
+        <button type="button" data-qty-step="1" class="grid size-11 place-items-center text-lg hover:bg-surface-2" aria-label={locale === 'id' ? 'Tambah jumlah' : 'Increase quantity'}>+</button>
       </div>
-      <p class="text-right">
-        <span class="block text-sm text-muted">{d.subtotal}</span>
-        <span class="text-2xl font-extrabold tabular-nums" data-order-subtotal aria-live="polite">{rupiah(first.harga)}</span>
-      </p>
     </div>
   </div>
 
@@ -84,48 +81,42 @@ const showColors = warna.length > 1;
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    class="btn btn-primary mt-6 h-auto w-full whitespace-normal py-3.5 text-base"
+    class="btn btn-primary mt-8 h-auto w-full whitespace-normal py-4 text-base"
     data-wa-button
     data-order-link
   >
     <WaIcon class="size-5 shrink-0" />
-    <span>{d.order}: {product}</span>
+    <span>{d.order}</span>
   </a>
-  <p class="mt-3 text-center text-xs leading-relaxed text-muted">{t(locale).product.shippingNote}</p>
+  <p class="mt-3 text-center text-xs leading-relaxed text-muted">{d.shippingNote}</p>
 </section>
 
 <script>
-  import { rupiah } from '../lib/format';
   import { waOrderLink } from '../lib/whatsapp';
 
   for (const box of document.querySelectorAll<HTMLElement>('[data-order]')) {
     const locale = box.dataset.locale === 'en' ? 'en' : 'id';
     const product = box.dataset.product ?? '';
+    const from = Number(box.dataset.from ?? 0);
     const custom = box.dataset.custom === '1';
     const qtyInput = box.querySelector<HTMLInputElement>('[data-order-qty]')!;
     const link = box.querySelector<HTMLAnchorElement>('[data-order-link]')!;
-    const price = box.querySelector<HTMLElement>('[data-order-price]')!;
-    const subtotal = box.querySelector<HTMLElement>('[data-order-subtotal]')!;
+    const clamp = (n: number) => Math.min(99, Math.max(1, Math.floor(n) || 1));
 
     const update = () => {
       const v = box.querySelector<HTMLInputElement>('input[name$="-varian"]:checked');
       const c = box.querySelector<HTMLInputElement>('input[name$="-warna"]:checked');
-      const qty = Math.min(99, Math.max(1, Math.floor(Number(qtyInput.value)) || 1));
-      const unit = Number(v?.dataset.price ?? 0);
-      price.textContent = rupiah(unit);
-      subtotal.textContent = rupiah(unit * qty);
-      link.href = waOrderLink(locale, { product, variant: v?.value ?? '', price: unit, color: c?.value, qty, custom });
+      link.href = waOrderLink(locale, { product, variant: v?.value ?? '', from, color: c?.value, qty: clamp(Number(qtyInput.value)), custom });
     };
 
     box.addEventListener('change', (e) => {
-      if (e.target === qtyInput) qtyInput.value = String(Math.min(99, Math.max(1, Math.floor(Number(qtyInput.value)) || 1)));
+      if (e.target === qtyInput) qtyInput.value = String(clamp(Number(qtyInput.value)));
       update();
     });
     qtyInput.addEventListener('input', update);
     for (const btn of box.querySelectorAll<HTMLButtonElement>('[data-qty-step]')) {
       btn.addEventListener('click', () => {
-        const next = (Math.floor(Number(qtyInput.value)) || 1) + Number(btn.dataset.qtyStep);
-        qtyInput.value = String(Math.min(99, Math.max(1, next)));
+        qtyInput.value = String(clamp((Math.floor(Number(qtyInput.value)) || 1) + Number(btn.dataset.qtyStep)));
         update();
       });
     }

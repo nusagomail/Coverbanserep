@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import fontUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import serifUrl from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url';
+import sansUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -38,13 +39,14 @@ const ld = [orgJsonLd(site, locale), ...jsonld];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f4f0" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0e13" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef0ec" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1512" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title={`Multicover Blog (${locale.toUpperCase()})`} href={locale === 'id' ? '/rss.xml' : '/en/rss.xml'} />
     <Seo
       title={title}

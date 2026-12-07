@@ -15,28 +15,26 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Katalog Cover Kendaraan dan Daftar Harga | Multicover',
+    title: 'Koleksi Cover Premium dan Harga Mulai | Multicover',
     description:
-      'Katalog cover kendaraan Multicover: cover mobil, cover motor, cover ban serep, dan cover ban serep custom print, lengkap dengan daftar harga.',
-    eyebrow: 'Katalog',
-    h1: 'Katalog Cover Kendaraan',
-    lead: 'Semua cover kendaraan Multicover beserta harganya. Pilih produk untuk melihat varian ukuran, bahan, dan warna, lalu pesan langsung lewat WhatsApp.',
-    summary: 'Ringkasan harga',
+      'Koleksi cover premium Multicover: cover mobil premium, cover ban serep premium, dan custom print cover ban serep, lengkap dengan harga mulai.',
+    h1: 'Koleksi cover premium',
+    lead: 'Koleksi cover premium Multicover terdiri dari tiga produk yang dijahit dengan standar yang sama. Pilih produk untuk melihat ukuran, bahan, dan warna, lalu pesan lewat WhatsApp.',
+    summary: 'Harga mulai',
     product: 'Produk',
-    range: 'Rentang harga',
-    other: 'Butuh ukuran atau bahan yang tidak tercantum? Tanyakan lewat WhatsApp, kami cek apakah bisa dibuatkan.',
+    from: 'Harga mulai',
+    other: 'Harga final menyesuaikan ukuran dan model mobil Anda, dan kami konfirmasi lewat WhatsApp sebelum pembayaran. Butuh ukuran yang tidak tercantum? Tanyakan saja.',
   },
   en: {
-    title: 'Vehicle Covers Catalogue and Price List | Multicover',
+    title: 'Premium Cover Collection and Starting Prices | Multicover',
     description:
-      'Multicover vehicle covers catalogue: car covers, motorcycle covers, spare tire covers and custom-printed spare tire covers, with a full price list.',
-    eyebrow: 'Catalogue',
-    h1: 'Vehicle Covers Catalogue',
-    lead: 'All Multicover vehicle covers and their prices. Choose a product to see size, material and colour options, then order straight on WhatsApp.',
-    summary: 'Price summary',
+      'The Multicover premium cover collection: premium car covers, premium spare tire covers and custom printed spare tire covers, with starting prices.',
+    h1: 'The premium cover collection',
+    lead: 'The Multicover premium cover collection is three products sewn to the same standard. Choose one to see sizes, materials and colours, then order on WhatsApp.',
+    summary: 'Starting prices',
     product: 'Product',
-    range: 'Price range',
-    other: 'Need a size or material that is not listed? Ask us on WhatsApp and we will check whether we can make it.',
+    from: 'Starting price',
+    other: 'The final price depends on your car’s size and model, and we confirm it on WhatsApp before payment. Need a size that is not listed? Just ask.',
   },
 }[locale];
 
@@ -55,43 +53,40 @@ const crumbs = [
   alternates={{ id: pagePath('products', 'id'), en: pagePath('products', 'en') }}
   jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
 >
-  <PageHeader crumbs={crumbs} locale={locale} eyebrow={copy.eyebrow} title={copy.h1} lead={copy.lead} />
+  <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead} />
 
-  <div class="container-site pb-16 sm:pb-20">
-    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="container-site pb-20 sm:pb-28">
+    <ul class="grid gap-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
       {produk.map((p) => <li class="grid"><ProductCard entry={p} locale={locale} headingLevel="h2" /></li>)}
     </ul>
 
-    <section aria-labelledby="ringkasan" class="mt-16">
-      <h2 id="ringkasan" class="text-2xl font-extrabold sm:text-3xl">{copy.summary}</h2>
-      <div class="card mt-6 overflow-hidden">
-        <table class="w-full text-left">
-          <thead>
-            <tr class="border-b border-border text-sm text-muted">
-              <th scope="col" class="px-5 py-4 font-semibold sm:px-7">{copy.product}</th>
-              <th scope="col" class="px-5 py-4 text-right font-semibold sm:px-7">{copy.range}</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-border">
-            {produk.map((p) => {
-              const prices = p.data.varian.map((v) => v.harga);
-              return (
-                <tr>
-                  <th scope="row" class="px-5 py-4 sm:px-7">
-                    <a href={productPath(p.data.slug, locale)} class="font-bold underline decoration-border underline-offset-4 hover:text-accent-text">{p.data.nama}</a>
-                  </th>
-                  <td class="px-5 py-4 text-right font-extrabold tabular-nums sm:px-7"><span class="whitespace-nowrap">{rupiah(Math.min(...prices))} –</span> <span class="whitespace-nowrap">{rupiah(Math.max(...prices))}</span></td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+    <section aria-labelledby="ringkasan" class="mt-24 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <h2 id="ringkasan" class="text-[2rem] leading-[1.1] sm:text-[2.5rem]">{copy.summary}</h2>
+        <p class="mt-5 max-w-md leading-relaxed text-muted">{copy.other}</p>
       </div>
-      <p class="mt-6 max-w-2xl text-muted">{copy.other}</p>
+      <table class="w-full self-start text-left">
+        <thead>
+          <tr class="border-b border-border text-sm text-muted">
+            <th scope="col" class="py-3 font-medium">{copy.product}</th>
+            <th scope="col" class="py-3 text-right font-medium">{copy.from}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border border-b border-border">
+          {produk.map((p) => (
+            <tr>
+              <th scope="row" class="py-5 pr-4 font-normal">
+                <a href={productPath(p.data.slug, locale)} class="font-serif text-xl hover:underline hover:decoration-brass hover:decoration-1 hover:underline-offset-4">{p.data.nama}</a>
+              </th>
+              <td class="price py-5 text-right text-xl whitespace-nowrap">{rupiah(p.data.hargaMulai)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   </div>
 
-  <div class="container-site pb-16 sm:pb-20">
+  <div class="container-site pb-20 sm:pb-28">
     <Cta locale={locale} />
   </div>
 </BaseLayout>

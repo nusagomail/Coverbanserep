@@ -22,36 +22,31 @@ const { data } = entry;
 const d = t(locale);
 const { Content } = await render(entry);
 
-const prices = data.varian.map((v) => v.harga);
-const from = Math.min(...prices);
+const from = data.hargaMulai;
 
 const copy = {
   id: {
     title: `Jual ${data.nama}, Harga Mulai ${rupiah(from)} | Multicover`,
     ask: (p: string) => `Tanya ${p} via WhatsApp`,
-    facts: ['Bantu cek ukuran', 'Pesan via WhatsApp', 'Kirim ke seluruh Indonesia'],
-    variantCol: 'Varian',
-    noteCol: 'Keterangan',
-    prepareNote: 'Sertakan info ini di chat agar ukuran dan pesanan bisa langsung kami proses.',
+    facts: ['Pola mengikuti model mobil', 'Harga final dikonfirmasi via WhatsApp', 'Kirim ke seluruh Indonesia'],
+    prepareNote: 'Sertakan info ini di chat agar ukuran dan harga final bisa langsung kami konfirmasi.',
     order: [
-      { title: 'Pilih varian', text: 'Tentukan varian, warna, dan jumlah di form pesanan.' },
+      { title: 'Pilih ukuran', text: 'Tentukan ukuran, warna, dan jumlah di form pesanan.' },
       { title: 'Kirim pesan', text: 'Tekan tombol pesan, lalu kirim chat WhatsApp yang sudah terisi.' },
-      { title: 'Konfirmasi', text: 'Kami cek ukuran dan kirim total harga termasuk ongkos kirim.' },
-      { title: 'Dikirim', text: 'Setelah pembayaran, pesanan dikemas dan nomor resi dikirim.' },
+      { title: 'Harga final', text: 'Kami cocokkan dengan mobil Anda dan kirim harga final serta ongkos kirim.' },
+      { title: 'Dibuat dan dikirim', text: 'Setelah pembayaran, cover dibuat, diperiksa, dan dikirim dengan nomor resi.' },
     ],
   },
   en: {
     title: `${data.nama}, From ${rupiah(from)} | Multicover`,
-    ask: (p: string) => `Ask about ${p} on WhatsApp`,
-    facts: ['Free size check', 'Order on WhatsApp', 'Shipping across Indonesia'],
-    variantCol: 'Variant',
-    noteCol: 'Notes',
-    prepareNote: 'Include this in your chat so we can confirm the size and process your order straight away.',
+    ask: (p: string) => `Ask about the ${p} on WhatsApp`,
+    facts: ['Cut to your car’s model', 'Final price confirmed on WhatsApp', 'Shipping across Indonesia'],
+    prepareNote: 'Include this in your chat so we can confirm the size and final price straight away.',
     order: [
-      { title: 'Choose a variant', text: 'Pick the variant, colour and quantity in the order form.' },
+      { title: 'Choose a size', text: 'Pick the size, colour and quantity in the order form.' },
       { title: 'Send the message', text: 'Press the order button and send the pre-filled WhatsApp chat.' },
-      { title: 'Confirmation', text: 'We check the size and send the total including shipping.' },
-      { title: 'Shipped', text: 'After payment, your order is packed and the tracking number is sent.' },
+      { title: 'Final price', text: 'We match it to your car and send the final price and shipping.' },
+      { title: 'Made and shipped', text: 'After payment, your cover is made, checked and shipped with tracking.' },
     ],
   },
 }[locale];
@@ -79,13 +74,12 @@ const jsonld = [
     path,
     gambar: data.gambar.map((g) => g.src.src),
     locale,
-    harga: prices,
+    hargaMulai: from,
   }),
   breadcrumbJsonLd(site, crumbs),
   faqJsonLd(data.faq),
 ];
-const h2 = 'text-2xl font-extrabold leading-tight sm:text-3xl';
-const check = 'M5 12.5l4.5 4.5L19 7.5';
+const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
 ---
 <BaseLayout
   title={copy.title}
@@ -97,30 +91,24 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
   jsonld={jsonld}
 >
   <section>
-    <div class="container-site pt-8 pb-12 sm:pt-10 sm:pb-16">
+    <div class="container-site pt-8 pb-16 sm:pt-10 sm:pb-24">
       <Breadcrumb items={crumbs} locale={locale} />
-      <div class="mt-8 grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
-        <div class="lg:sticky lg:top-24 lg:self-start">
+      <div class="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div class="lg:sticky lg:top-28 lg:self-start">
           <Gallery images={data.gambar} priority />
         </div>
         <div>
-          <p class="eyebrow">{data.namaAlternatif}</p>
-          <h1 class="mt-4 text-4xl font-extrabold leading-[1.05] sm:text-5xl">{data.nama}</h1>
-          <p class="mt-5 text-lg leading-relaxed text-muted">{data.ringkasan}</p>
-          <p class="mt-6 flex items-baseline gap-2">
-            <span class="text-sm font-semibold text-muted">{d.product.from}</span>
-            <span class="text-3xl font-extrabold tracking-tight tabular-nums">{rupiah(from)}</span>
-          </p>
-          <ul class="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
+          <p class="kicker">{data.namaAlternatif}</p>
+          <h1 class="mt-2 text-[2.75rem] leading-[1.04] sm:text-6xl">{data.nama}</h1>
+          <p class="mt-6 text-lg leading-relaxed text-muted">{data.ringkasan}</p>
+          <p class="mt-7 text-muted">{d.product.from} <span class="price text-[2.5rem] leading-none text-text">{rupiah(from)}</span></p>
+          <ul class="mt-6 grid gap-2 border-t border-border pt-6 text-[0.9375rem]">
             {copy.facts.map((f) => (
-              <li class="flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5">
-                <svg class="size-4 text-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
-                {f}
-              </li>
+              <li class="flex items-center gap-3"><span class="h-px w-5 bg-brass" aria-hidden="true"></span>{f}</li>
             ))}
           </ul>
-          <div class="mt-8">
-            <OrderBox locale={locale} product={productName} varian={data.varian} warna={data.warna} custom={data.customPrint} />
+          <div class="mt-9">
+            <OrderBox locale={locale} product={productName} from={from} varian={data.varian} warna={data.warna} custom={data.customPrint} />
           </div>
           <WaButton locale={locale} productName={productName} variant="ghost" label={copy.ask(productName)} class="mt-4 h-auto w-full whitespace-normal" />
         </div>
@@ -128,88 +116,49 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
     </div>
   </section>
 
-  <div class="container-site grid gap-16 pb-16 sm:gap-20 sm:pb-24 [&>*]:min-w-0">
-    <section aria-labelledby="harga">
-      <h2 id="harga" class={h2}>{d.product.prices}</h2>
-      <div class="card mt-6 overflow-hidden">
-        <table class="w-full text-left text-[0.9375rem]">
-          <thead>
-            <tr class="border-b border-border text-sm text-muted">
-              <th scope="col" class="px-5 py-4 font-semibold sm:px-7">{copy.variantCol}</th>
-              <th scope="col" class="hidden px-5 py-4 font-semibold sm:table-cell">{copy.noteCol}</th>
-              <th scope="col" class="px-5 py-4 text-right font-semibold sm:px-7">{d.product.price}</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-border">
-            {data.varian.map((v) => (
-              <tr>
-                <th scope="row" class="px-5 py-4 font-bold sm:px-7">
-                  {v.nama}
-                  {v.catatan && <span class="mt-0.5 block text-sm font-normal text-muted sm:hidden">{v.catatan}</span>}
-                </th>
-                <td class="hidden px-5 py-4 text-muted sm:table-cell">{v.catatan ?? '—'}</td>
-                <td class="px-5 py-4 text-right font-extrabold whitespace-nowrap tabular-nums sm:px-7">{rupiah(v.harga)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-3 text-sm text-muted">{d.product.shippingNote}</p>
-    </section>
-
-    <div class="grid gap-5 lg:grid-cols-2">
-      <section aria-labelledby="fitur" class="card stitch p-7 sm:p-9">
+  <div class="container-site grid gap-20 pb-20 sm:gap-28 sm:pb-28 [&>*]:min-w-0">
+    <div class="grid gap-x-16 gap-y-14 border-t border-border pt-16 sm:pt-20 lg:grid-cols-2">
+      <section aria-labelledby="fitur">
         <h2 id="fitur" class={h2}>{d.product.features}</h2>
-        <ul class="mt-6 space-y-3.5">
+        <ul class="mt-8 border-t border-border">
           {data.fitur.map((a) => (
-            <li class="flex gap-3 leading-relaxed">
-              <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-lime text-on-lime">
-                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
-              </span>
-              <span>{a}</span>
-            </li>
+            <li class="flex gap-4 border-b border-border py-4 leading-relaxed"><span class="mt-[0.8rem] h-px w-4 shrink-0 bg-brass" aria-hidden="true"></span><span>{a}</span></li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="kegunaan" class="card stitch p-7 sm:p-9">
+      <section aria-labelledby="kegunaan">
         <h2 id="kegunaan" class={h2}>{d.product.uses}</h2>
-        <ul class="mt-6 space-y-3.5">
+        <ul class="mt-8 border-t border-border">
           {data.aplikasi.map((a) => (
-            <li class="flex gap-3 leading-relaxed">
-              <span class="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-              <span>{a}</span>
-            </li>
+            <li class="flex gap-4 border-b border-border py-4 leading-relaxed"><span class="mt-[0.8rem] h-px w-4 shrink-0 bg-brass" aria-hidden="true"></span><span>{a}</span></li>
           ))}
         </ul>
       </section>
     </div>
 
-    <div class="grid gap-10 lg:grid-cols-[1fr_22rem]">
+    <div class="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
       <div class="prose-mc"><Content /></div>
-      <aside aria-labelledby="siapkan" class="weave self-start rounded-(--radius-card) bg-panel p-7 text-panel-text">
-        <h2 id="siapkan" class="text-xl font-extrabold leading-tight">{d.product.prepare}</h2>
-        <p class="mt-2 text-sm text-panel-muted">{copy.prepareNote}</p>
-        <ol class="mt-5 space-y-3 text-sm">
-          {data.infoPesanan.map((a, i) => (
-            <li class="flex gap-3 leading-relaxed">
-              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-lime text-xs font-extrabold text-on-lime">{i + 1}</span>
-              <span>{a}</span>
-            </li>
+      <aside aria-labelledby="siapkan" class="panel self-start rounded-(--radius-card) p-8">
+        <h2 id="siapkan" class="text-2xl leading-tight">{d.product.prepare}</h2>
+        <p class="mt-3 text-sm leading-relaxed text-panel-muted">{copy.prepareNote}</p>
+        <ul class="mt-6 border-t border-panel-border text-sm">
+          {data.infoPesanan.map((a) => (
+            <li class="border-b border-panel-border py-3 leading-relaxed">{a}</li>
           ))}
-        </ol>
-        <WaButton locale={locale} productName={productName} variant="lime" class="mt-6 w-full" />
+        </ul>
+        <WaButton locale={locale} productName={productName} variant="brass" class="mt-7 w-full" />
       </aside>
     </div>
 
     <section aria-labelledby="alur">
       <h2 id="alur" class={h2}>{d.product.orderFlow}</h2>
-      <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ol class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
         {copy.order.map((s, i) => (
-          <li class="card p-6">
-            <span class="text-4xl font-extrabold text-accent-text" aria-hidden="true">0{i + 1}</span>
-            <h3 class="mt-2 font-extrabold">{s.title}</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-muted">{s.text}</p>
+          <li class="border-t border-border py-6">
+            <span class="price text-lg text-brass-text" aria-hidden="true">{i + 1}.</span>
+            <h3 class="mt-1 text-xl">{s.title}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
           </li>
         ))}
       </ol>
@@ -218,13 +167,13 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
     {data.youtube && (
       <section aria-labelledby="video">
         <h2 id="video" class={h2}>{d.content.videoTitle}</h2>
-        <div class="mt-6 max-w-3xl">
+        <div class="mt-8 max-w-3xl">
           <YouTube id={data.youtube} title={data.nama} locale={locale} />
         </div>
       </section>
     )}
 
-    <section aria-labelledby="faq" class="grid gap-8 lg:grid-cols-[1fr_1.5fr]">
+    <section aria-labelledby="faq" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
       <h2 id="faq" class={h2}>{d.product.faq}</h2>
       <Faq items={data.faq} />
     </section>
@@ -232,7 +181,7 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
     {related.length > 0 && (
       <section aria-labelledby="terkait">
         <h2 id="terkait" class={h2}>{d.product.relatedProducts}</h2>
-        <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-10 grid gap-12 sm:grid-cols-2 lg:gap-10">
           {related.map((p) => <li class="grid"><ProductCard entry={p} locale={locale} /></li>)}
         </ul>
       </section>
@@ -241,7 +190,7 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
     {relatedPosts.length > 0 && (
       <section aria-labelledby="artikel">
         <h2 id="artikel" class={h2}>{d.product.relatedArticles}</h2>
-        <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {relatedPosts.map((p) => <li class="grid"><PostCard post={p} locale={locale} /></li>)}
         </ul>
       </section>

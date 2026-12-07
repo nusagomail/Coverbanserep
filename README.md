@@ -1,8 +1,9 @@
 # Multicover
 
-Situs toko Multicover (cover mobil, cover motor, cover ban serep, dan cover ban serep custom print),
-dwibahasa Indonesia (`/`) dan Inggris (`/en/`). Pemesanan lewat WhatsApp: di setiap halaman produk ada
-form pesanan (varian, warna, jumlah) yang otomatis menyusun pesan WhatsApp beserta estimasi subtotal.
+Situs Multicover (cover mobil premium, cover ban serep premium, dan custom print cover ban serep),
+dwibahasa Indonesia (`/`) dan Inggris (`/en/`). Situs hanya menampilkan harga mulai. Pemesanan lewat WhatsApp:
+di setiap halaman produk ada form pesanan (ukuran, warna, jumlah) yang otomatis menyusun pesan WhatsApp;
+harga final dikonfirmasi lewat chat.
 Dibangun dengan Astro (output statis) dan di-hosting sebagai static assets di Cloudflare Workers.
 
 ## Pengembangan
@@ -53,7 +54,7 @@ Job Lighthouse di GitHub Actions bersifat advisory (`continue-on-error`): kegaga
 
 1. Simpan foto (JPG/PNG/WebP, sebaiknya lebar ≥ 1600 px) di `src/assets/produk/<kunci>/`, misalnya
    `src/assets/produk/car-cover/cover-mobil-sedan-1.jpg`. `<kunci>` adalah nama folder yang sudah ada
-   (`car-cover`, `motorcycle-cover`, `spare-tire-cover`, `custom-print-spare-tire-cover`).
+   (`car-cover`, `spare-tire-cover`, `custom-print-spare-tire-cover`).
 2. Perbarui daftar `gambar` di **kedua** bahasa: `src/content/produk/id/<slug>.md` dan
    `src/content/produk/en/<kunci>.md`. Gambar pertama dipakai sebagai gambar utama.
 
@@ -66,23 +67,30 @@ Job Lighthouse di GitHub Actions bersifat advisory (`continue-on-error`): kegaga
 3. Hapus `utama.svg` (ilustrasi sementara) dari daftar bila sudah ada foto asli. Astro otomatis
    mengompres dan membuat ukuran responsif.
 
-## Mengubah harga, varian, dan warna
+## Mengubah harga mulai, ukuran, dan warna
 
-Harga ada di frontmatter tiap file produk (`src/content/produk/id/*.md` dan `src/content/produk/en/*.md`;
-ubah **keduanya** agar sama):
+Situs sengaja hanya menampilkan **harga mulai**. Nilainya ada di frontmatter tiap file produk
+(`src/content/produk/id/*.md` dan `src/content/produk/en/*.md`; ubah **keduanya** agar sama):
 
 ```yaml
-varian:
-  - nama: Sedan / MPV kecil – Standar
-    harga: 215000            # rupiah, angka bulat tanpa titik
-    catatan: Bahan polyester, untuk garasi/carport   # opsional
-warna: [Abu-abu silver, Hitam]
-customPrint: false           # true = form pesanan menambahkan catatan "kirim desain via WhatsApp"
+hargaMulai: 1399000          # rupiah, angka bulat tanpa titik
+varian:                      # pilihan ukuran/model di form pesanan, tanpa harga
+  - nama: SUV / MPV
+    catatan: SUV kompak hingga MPV tujuh penumpang   # opsional
+warna: [Hijau botol, Hitam]
+customPrint: false           # true = pesan WhatsApp menambahkan catatan "desain dikirim lewat chat"
 ```
 
-Harga terendah otomatis dipakai untuk label "Mulai Rp …" di kartu produk, judul halaman, tabel harga,
-`llms.txt`, dan data terstruktur (`AggregateOffer` IDR). Nomor WhatsApp, alamat, dan jam buka ada di
-`src/data/bisnis.ts`.
+`hargaMulai` dipakai untuk label "Mulai Rp …" di semua halaman, judul halaman produk, deskripsi meta (tulis
+manual di `deskripsiMeta`), `llms.txt`, dan data terstruktur (`AggregateOffer` IDR dengan `lowPrice`).
+`npm run test:dist` gagal bila ada harga lain selain harga mulai yang muncul di halaman produk.
+Nomor WhatsApp, alamat, dan jam buka ada di `src/data/bisnis.ts`.
+
+## Desain
+
+Palet hijau botol, porselen, dan kuningan; judul memakai Bodoni Moda, teks memakai Hanken Grotesk (keduanya
+di-host sendiri). Token warna ada di `src/styles/global.css`. Motif utama adalah garis jahitan kuningan
+(`.seam`, `.seam-frame`). Ilustrasi produk dan sampul artikel masih SVG sementara.
 
 ## Menulis artikel
 
@@ -99,7 +107,7 @@ Harga terendah otomatis dipakai untuk label "Mulai Rp …" di kartu produk, judu
    sampul: ../../../assets/blog/gambar-sampul.jpg
    sampulAlt: Deskripsi gambar sampul
    tag: [perawatan]
-   produkTerkait: [car-cover]         # opsional, pakai kunci produk
+   produkTerkait: [car-cover]   # opsional, pakai kunci produk
    draft: false                         # true = tidak ikut build produksi
    ---
    ```

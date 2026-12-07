@@ -9,8 +9,8 @@ const imageUrl = (site: URL, p: string): string =>
   /\.svg(\?|#|$)/i.test(p) ? abs(site, '/og-default.png') : abs(site, p);
 
 const orgDesc: Record<Locale, string> = {
-  id: `${bisnis.nama} adalah penjual cover mobil, cover motor, dan cover ban serep (termasuk custom print) yang dijahit di ${bisnis.produksi} dan dikirim ke seluruh Indonesia.`,
-  en: `${bisnis.nama} sells car covers, motorcycle covers and spare tire covers (including custom prints), sewn in ${bisnis.produksi} and shipped across Indonesia.`,
+  id: `${bisnis.nama} adalah atelier cover mobil premium, cover ban serep premium, dan cover ban serep custom print yang dijahit di ${bisnis.produksi} dan dikirim ke seluruh Indonesia.`,
+  en: `${bisnis.nama} makes premium car covers, premium spare tire covers and custom-printed spare tire covers, sewn in ${bisnis.produksi} and shipped across Indonesia.`,
 };
 
 export function orgJsonLd(site: URL, locale: Locale): object {
@@ -76,12 +76,10 @@ export function productJsonLd(
   site: URL,
   p: {
     nama: string; ringkasan: string; path: string; gambar: string[]; locale: Locale;
-    /** Variant prices in IDR; emitted as an AggregateOffer. */
-    harga: number[];
+    /** Starting price in IDR; emitted as an AggregateOffer with only lowPrice. */
+    hargaMulai: number;
   },
 ): object {
-  const low = Math.min(...p.harga);
-  const high = Math.max(...p.harga);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -95,9 +93,7 @@ export function productJsonLd(
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: 'IDR',
-      lowPrice: low,
-      highPrice: high,
-      offerCount: p.harga.length,
+      lowPrice: p.hargaMulai,
       availability: 'https://schema.org/InStock',
       url: abs(site, p.path),
       seller: { '@id': orgId(site) },

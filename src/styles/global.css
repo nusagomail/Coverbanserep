@@ -1,24 +1,56 @@
 @import 'tailwindcss';
 
-/* Bricolage Grotesque (variable weight), self-hosted, Latin subset only. */
+/* Bodoni Moda (variable weight + optical size) for display type, self-hosted, Latin subset only. */
 @font-face {
-  font-family: 'Bricolage Grotesque Variable';
+  font-family: 'Bodoni Moda Variable';
   font-style: normal;
   font-display: swap;
-  font-weight: 200 800;
-  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
+  font-weight: 400 900;
+  src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2')
     format('woff2-variations');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Metric-matched fallback to keep layout shift near zero while the web font loads. */
 @font-face {
-  font-family: 'Bricolage Grotesque Fallback';
-  src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Liberation Sans');
-  size-adjust: 102%;
-  ascent-override: 92%;
+  font-family: 'Bodoni Moda Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2')
+    format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Hanken Grotesk (variable weight) for body and interface text. */
+@font-face {
+  font-family: 'Hanken Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched fallbacks keep layout shift near zero while the web fonts load. */
+@font-face {
+  font-family: 'Bodoni Moda Fallback';
+  src: local('Didot'), local('Bodoni 72'), local('Georgia'), local('Times New Roman');
+  size-adjust: 96%;
+  ascent-override: 98%;
   descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Hanken Grotesk Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 98%;
+  ascent-override: 100%;
+  descent-override: 26%;
   line-gap-override: 0%;
 }
 
@@ -27,37 +59,38 @@
 /*
  * Design tokens. Light values live here (Tailwind emits them on :root);
  * dark values override them under [data-theme="dark"] below.
- * Palette: warm paper + graphite ink, electric violet for actions, lime "tag" highlight.
+ * Palette: cool porcelain, bottle-green ink and panels, brass for seams and the panel button.
  */
 @theme {
-  --font-sans: 'Bricolage Grotesque Variable', 'Bricolage Grotesque Fallback', ui-sans-serif,
-    system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Hanken Grotesk Fallback', ui-sans-serif, system-ui,
+    sans-serif;
+  --font-serif: 'Bodoni Moda Variable', 'Bodoni Moda Fallback', Didot, Georgia, serif;
 
-  --color-bg: #f5f4f0;
-  --color-surface: #ffffff;
-  --color-surface-2: #ecebe5;
-  --color-text: #15141a;
-  --color-muted: #55535f;
-  --color-primary: #15141a;
-  --color-accent: #5b3df5;
-  --color-accent-hover: #4a2de0;
-  --color-on-accent: #ffffff;
-  --color-accent-text: #4b2fe0;
-  --color-accent-soft: #ebe7ff;
-  --color-lime: #d4ff3a;
-  --color-on-lime: #15141a;
-  --color-focus: #5b3df5;
-  --color-border: #dcdad2;
-  --color-panel: #17161d;
-  --color-panel-text: #f3f2ee;
-  --color-panel-muted: #aeacb9;
-  --color-panel-border: #2e2c38;
+  --color-bg: #eef0ec;
+  --color-surface: #f9faf7;
+  --color-surface-2: #e3e7e1;
+  --color-text: #13201b;
+  --color-muted: #52605a;
+  --color-primary: #13201b;
+  --color-accent: #173d31;
+  --color-accent-hover: #0e2b22;
+  --color-on-accent: #f4efe2;
+  --color-accent-text: #1c4a3c;
+  --color-brass: #a7843f;
+  --color-brass-text: #765822;
+  --color-brass-bright: #d2b57c;
+  --color-on-brass: #10201a;
+  --color-focus: #173d31;
+  --color-border: #cfd5cd;
+  --color-panel: #0f2620;
+  --color-panel-text: #efeadd;
+  --color-panel-muted: #aab8b0;
+  --color-panel-border: #2a4840;
   --color-wa: #13773b;
-  --color-weave: rgb(21 20 26 / 0.045);
 
-  --radius-card: 1.5rem;
-  --shadow-card: 0 1px 2px rgb(21 20 26 / 0.06), 0 12px 32px -16px rgb(21 20 26 / 0.18);
-  --shadow-float: 0 12px 30px -10px rgb(21 20 26 / 0.5);
+  --radius-card: 6px;
+  --shadow-card: 0 1px 1px rgb(19 32 27 / 0.04), 0 18px 40px -28px rgb(19 32 27 / 0.35);
+  --shadow-float: 0 14px 30px -12px rgb(10 24 19 / 0.55);
 }
 
 :root {
@@ -70,49 +103,49 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --color-bg: #0f0e13;
-  --color-surface: #18171e;
-  --color-surface-2: #201e28;
-  --color-text: #eeedf3;
-  --color-muted: #a8a5b5;
-  --color-primary: #eeedf3;
-  --color-accent: #9a88ff;
-  --color-accent-hover: #b0a2ff;
-  --color-on-accent: #0f0e13;
-  --color-accent-text: #ab9cff;
-  --color-accent-soft: #241f3f;
-  --color-focus: #ab9cff;
-  --color-border: #2d2b36;
-  --color-panel: #0a0a0e;
-  --color-panel-text: #eeedf3;
-  --color-panel-muted: #a8a5b5;
-  --color-panel-border: #26242f;
-  --color-weave: rgb(238 237 243 / 0.035);
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
-  --shadow-float: 0 12px 30px -10px rgb(0 0 0 / 0.8);
+  --color-bg: #0b1512;
+  --color-surface: #111f1a;
+  --color-surface-2: #172a23;
+  --color-text: #e9e8e1;
+  --color-muted: #a2b0a8;
+  --color-primary: #e9e8e1;
+  --color-accent: #d2b57c;
+  --color-accent-hover: #e0c794;
+  --color-on-accent: #10201a;
+  --color-accent-text: #d8bf8a;
+  --color-brass: #b99a5c;
+  --color-brass-text: #d8bf8a;
+  --color-focus: #d8bf8a;
+  --color-border: #253a32;
+  --color-panel: #081210;
+  --color-panel-text: #e9e8e1;
+  --color-panel-muted: #a2b0a8;
+  --color-panel-border: #22362f;
+  --shadow-card: 0 1px 1px rgb(0 0 0 / 0.3), 0 18px 40px -28px rgb(0 0 0 / 0.8);
+  --shadow-float: 0 14px 30px -12px rgb(0 0 0 / 0.8);
 }
 
 /* No-JS fallback: follow the OS setting when the init script never ran. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --color-bg: #0f0e13;
-    --color-surface: #18171e;
-    --color-surface-2: #201e28;
-    --color-text: #eeedf3;
-    --color-muted: #a8a5b5;
-    --color-primary: #eeedf3;
-    --color-accent: #9a88ff;
-    --color-accent-hover: #b0a2ff;
-    --color-on-accent: #0f0e13;
-    --color-accent-text: #ab9cff;
-    --color-accent-soft: #241f3f;
-    --color-focus: #ab9cff;
-    --color-border: #2d2b36;
-    --color-panel: #0a0a0e;
-    --color-panel-text: #eeedf3;
-    --color-panel-muted: #a8a5b5;
-    --color-panel-border: #26242f;
-    --color-weave: rgb(238 237 243 / 0.035);
+    --color-bg: #0b1512;
+    --color-surface: #111f1a;
+    --color-surface-2: #172a23;
+    --color-text: #e9e8e1;
+    --color-muted: #a2b0a8;
+    --color-primary: #e9e8e1;
+    --color-accent: #d2b57c;
+    --color-accent-hover: #e0c794;
+    --color-on-accent: #10201a;
+    --color-accent-text: #d8bf8a;
+    --color-brass: #b99a5c;
+    --color-brass-text: #d8bf8a;
+    --color-focus: #d8bf8a;
+    --color-border: #253a32;
+    --color-panel: #081210;
+    --color-panel-text: #e9e8e1;
+    --color-panel-muted: #a2b0a8;
+    --color-panel-border: #22362f;
   }
 }
 
@@ -124,7 +157,7 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -137,7 +170,10 @@
   h2,
   h3,
   h4 {
-    letter-spacing: -0.035em;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -148,47 +184,50 @@
   :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 2px;
   }
 
   ::selection {
-    background-color: var(--color-lime);
-    color: var(--color-on-lime);
+    background-color: var(--color-brass-bright);
+    color: var(--color-on-brass);
   }
 }
 
 @layer components {
-  /* Woven-fabric texture: two fine diagonal hatchings crossing at 90°. */
-  .weave {
-    background-image:
-      repeating-linear-gradient(45deg, var(--color-weave) 0 1px, transparent 1px 9px),
-      repeating-linear-gradient(-45deg, var(--color-weave) 0 1px, transparent 1px 9px);
+  /* Deep green panels (hero, footer, CTA): the brass focus ring reads best there. */
+  .panel {
+    background-color: var(--color-panel);
+    color: var(--color-panel-text);
+    --color-focus: var(--color-brass-bright);
+    --color-brass-text: var(--color-brass-bright);
   }
 
-  /* Dark graphite panels (hero, footer, CTA): lime focus ring reads best there. */
-  .bg-panel {
-    --color-focus: var(--color-lime);
-    --color-weave: rgb(243 242 238 / 0.04);
+  /*
+   * The tailor's seam: a fine brass running stitch. Used as the one recurring motif
+   * (dividers, the frame around featured images and the order form).
+   */
+  .seam {
+    height: 1px;
+    background-image: repeating-linear-gradient(90deg, var(--color-brass) 0 7px, transparent 7px 12px);
   }
 
-  /* Sewing-seam motif: a dashed "stitch" line inset from the edge of a card. */
-  .stitch {
+  .seam-frame {
     position: relative;
   }
 
-  .stitch::after {
+  .seam-frame::after {
     content: '';
     position: absolute;
-    inset: 0.5rem;
-    border: 1.5px dashed currentColor;
-    border-radius: calc(var(--radius-card) - 0.5rem);
-    opacity: 0.18;
+    inset: 0.625rem;
+    border: 1px dashed var(--color-brass);
+    border-radius: 3px;
+    opacity: 0.75;
     pointer-events: none;
   }
 
   .container-site {
     width: 100%;
-    max-width: 78rem;
+    max-width: 76rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -199,111 +238,86 @@
     }
   }
 
-  /* Small pill label above headings. */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.3rem 0.8rem 0.3rem 0.55rem;
-    border-radius: 999px;
-    background: var(--color-accent-soft);
-    color: var(--color-accent-text);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-  }
-
-  .eyebrow::before {
-    content: '';
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: currentColor;
-  }
-
-  .bg-panel .eyebrow {
-    background: rgb(212 255 58 / 0.12);
-    color: var(--color-lime);
+  /* Small italic serif note above a heading, only where it adds information. */
+  .kicker {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--color-brass-text);
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.875rem;
-    padding: 0.7rem 1.35rem;
-    border-radius: 999px;
-    font-weight: 700;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 2px;
+    font-weight: 600;
     font-size: 0.9375rem;
+    letter-spacing: 0.01em;
     line-height: 1.2;
     white-space: nowrap;
     transition:
       background-color 150ms ease,
       border-color 150ms ease,
-      color 150ms ease,
-      transform 150ms ease,
-      box-shadow 150ms ease;
-  }
-
-  .btn:active {
-    transform: translateY(1px);
+      color 150ms ease;
   }
 
   .btn-primary {
     background-color: var(--color-accent);
     color: var(--color-on-accent);
-    box-shadow: 0 8px 20px -10px var(--color-accent);
   }
 
   .btn-primary:hover {
     background-color: var(--color-accent-hover);
   }
 
-  .btn-lime {
-    background-color: var(--color-lime);
-    color: var(--color-on-lime);
+  .btn-brass {
+    background-color: var(--color-brass-bright);
+    color: var(--color-on-brass);
   }
 
-  .btn-lime:hover {
-    background-color: #e3ff7a;
+  .btn-brass:hover {
+    background-color: #e2c993;
   }
 
   .btn-ghost {
-    border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
     color: inherit;
   }
 
   .btn-ghost:hover {
     border-color: currentColor;
-    background-color: color-mix(in srgb, currentColor 8%, transparent);
   }
 
-  /* Price tag chip. */
-  .price-tag {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.35rem;
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    background: var(--color-lime);
-    color: var(--color-on-lime);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
-  }
-
-  .price-tag small {
-    font-size: 0.7rem;
+  /* Text link with a fine underline that tightens on hover. */
+  .link {
     font-weight: 600;
-    opacity: 0.75;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--color-brass);
+    transition: text-underline-offset 150ms ease;
+  }
+
+  .link:hover {
+    text-underline-offset: 3px;
+  }
+
+  /* Prices are set in the display serif with lining figures. */
+  .price {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.01em;
   }
 
   .card {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
     background: var(--color-surface);
-    box-shadow: var(--shadow-card);
   }
 
   .sr-only-focusable:not(:focus) {
@@ -337,7 +351,7 @@
     display: none;
   }
 
-  /* Radio "chips" used by the order builder. */
+  /* Radio options used by the order builder. */
   .chip {
     display: inline-flex;
     cursor: pointer;
@@ -352,16 +366,17 @@
   .chip span {
     display: inline-flex;
     flex-direction: column;
-    gap: 0.1rem;
-    padding: 0.6rem 0.9rem;
-    border: 1.5px solid var(--color-border);
-    border-radius: 0.9rem;
-    font-size: 0.875rem;
+    gap: 0.15rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-surface);
+    font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.25;
     transition:
       border-color 150ms ease,
-      background-color 150ms ease;
+      box-shadow 150ms ease;
   }
 
   .chip-block,
@@ -379,8 +394,7 @@
 
   .chip input:checked + span {
     border-color: var(--color-accent);
-    background: var(--color-accent-soft);
-    color: var(--color-text);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
   }
 
   .chip input:focus-visible + span {
@@ -414,16 +428,14 @@
   }
 
   .prose-mc h2 {
-    margin-top: 2.5rem;
-    font-size: 1.5rem;
-    font-weight: 800;
-    line-height: 1.25;
+    margin-top: 2.75rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
   }
 
   .prose-mc h3 {
     margin-top: 1.75rem;
-    font-size: 1.1875rem;
-    font-weight: 700;
+    font-size: 1.3125rem;
   }
 
   .prose-mc > :first-child {
@@ -449,7 +461,7 @@
   }
 
   .prose-mc li::marker {
-    color: var(--color-accent);
+    color: var(--color-brass);
   }
 
   .prose-mc li + li {
@@ -460,6 +472,7 @@
     color: var(--color-accent-text);
     font-weight: 600;
     text-decoration: underline;
+    text-decoration-color: var(--color-brass);
     text-underline-offset: 4px;
   }
 
@@ -481,6 +494,6 @@
   }
 
   .prose-mc th {
-    font-weight: 700;
+    font-weight: 600;
   }
 }

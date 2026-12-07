@@ -23,95 +23,74 @@ const links = keys.map((k) => {
   return { href, label: d.nav[k], current, exact: path === href };
 });
 const homeHref = pagePath('home', locale);
-const promo = {
-  id: ['Bantu cek ukuran gratis', 'Kirim ke seluruh Indonesia', 'Custom print mulai 1 pcs'],
-  en: ['Free size check', 'Shipping across Indonesia', 'Custom print from 1 piece'],
-}[locale];
 ---
-<div class="bg-lime text-on-lime">
-  <div class="container-site flex h-9 items-center justify-center gap-6 text-xs font-bold sm:justify-between">
-    <p class="flex items-center gap-5">
-      {promo.map((p, i) => (
-        <span class:list={['items-center gap-2', i === 0 ? 'flex' : 'hidden md:flex']}>
-          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-          {p}
-        </span>
-      ))}
-    </p>
-    <a href={bisnis.teleponHref} class="hidden tabular-nums underline-offset-4 hover:underline sm:inline">{bisnis.teleponTampil}</a>
-  </div>
-</div>
+<header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-bg">
+  <div class="container-site relative flex h-16 items-center justify-between gap-3 sm:h-20 sm:gap-6">
+    <a href={homeHref} class="-m-1 shrink-0 p-1 text-text" aria-label={`Multicover — ${d.nav.home}`}>
+      <Logo class="hidden h-8 w-auto min-[375px]:block sm:h-9" />
+      <Logo mark={false} class="h-6 w-auto min-[375px]:hidden" />
+    </a>
 
-<header class="sticky top-0 z-40 pt-2 sm:pt-3">
-  <div class="container-site">
-    <div class="relative flex h-14 items-center justify-between gap-2 rounded-full border border-border bg-surface/85 pr-1.5 pl-4 shadow-(--shadow-card) backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-surface sm:h-16 sm:gap-4 sm:pr-2 sm:pl-5">
-      <a href={homeHref} class="-m-1 shrink-0 rounded-md p-1 text-text" aria-label={`Multicover — ${d.nav.home}`}>
-        <Logo class="hidden h-6 w-auto min-[375px]:block sm:h-7" />
-        <Logo mark={false} class="h-5 w-auto min-[375px]:hidden" />
-      </a>
+    <nav aria-label={d.nav.main} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={l.exact ? 'page' : undefined}
+              class:list={[
+                'px-3 py-2 text-[0.9375rem] font-medium underline-offset-[10px] transition-colors',
+                l.current ? 'text-text underline decoration-brass decoration-1' : 'text-muted hover:text-text',
+              ]}
+            >{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
-      <nav aria-label={d.nav.main} class="hidden lg:block">
-        <ul class="flex items-center gap-0.5">
-          {links.map((l) => (
-            <li>
-              <a
-                href={l.href}
-                aria-current={l.exact ? 'page' : undefined}
-                class:list={[
-                  'rounded-full px-3.5 py-2 text-[0.9375rem] font-semibold transition-colors',
-                  l.current ? 'bg-text text-bg' : 'text-muted hover:bg-surface-2 hover:text-text',
-                ]}
-              >{l.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <LangSwitcher locale={locale} alternates={alternates} fallback={langFallback} />
+      <ThemeToggle locale={locale} class="size-10" />
+      <WaButton locale={locale} class="hidden lg:inline-flex" label="WhatsApp" />
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <LangSwitcher locale={locale} alternates={alternates} fallback={langFallback} />
-        <ThemeToggle locale={locale} class="size-10" />
-        <WaButton locale={locale} class="hidden lg:inline-flex" label="WhatsApp" />
+      <details class="group lg:hidden">
+        <summary
+          class="inline-grid size-10 cursor-pointer list-none place-items-center rounded-[2px] border border-border text-text transition-colors hover:border-text [&::-webkit-details-marker]:hidden"
+        >
+          <span class="sr-only group-open:hidden">{d.nav.openMenu}</span>
+          <span class="sr-only hidden group-open:inline">{d.nav.closeMenu}</span>
+          <svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16" /></svg>
+          <svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </summary>
 
-        <details class="group lg:hidden">
-          <summary
-            class="inline-grid size-10 cursor-pointer list-none place-items-center rounded-full bg-text text-bg transition-opacity hover:opacity-85 [&::-webkit-details-marker]:hidden"
-          >
-            <span class="sr-only group-open:hidden">{d.nav.openMenu}</span>
-            <span class="sr-only hidden group-open:inline">{d.nav.closeMenu}</span>
-            <svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
-            <svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-          </summary>
-
-          <div class="absolute inset-x-0 top-[calc(100%+0.5rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-(--radius-card) border border-border bg-surface p-2 shadow-(--shadow-card)">
-            <nav aria-label={d.nav.main}>
-              <ul class="grid gap-1">
-                {links.map((l) => (
-                  <li>
-                    <a
-                      href={l.href}
-                      aria-current={l.exact ? 'page' : undefined}
-                      class:list={[
-                        'flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-semibold',
-                        l.current ? 'bg-accent-soft text-text' : 'text-muted hover:bg-surface-2 hover:text-text',
-                      ]}
-                    >
-                      <span>{l.label}</span>
-                      <svg class:list={['size-4', l.current ? 'text-accent-text' : 'text-muted']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-4">
-              <span class="text-sm text-muted">{d.footer.contact}</span>
-              <a href={bisnis.teleponHref} class="text-sm font-semibold text-text tabular-nums">{bisnis.teleponTampil}</a>
-            </div>
-            <div class="px-2 pb-2">
-              <WaButton locale={locale} class="w-full" />
-            </div>
+        <div class="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-border bg-bg px-5 pt-2 pb-6 shadow-(--shadow-card) sm:px-8">
+          <nav aria-label={d.nav.main}>
+            <ul class="divide-y divide-border">
+              {links.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    aria-current={l.exact ? 'page' : undefined}
+                    class:list={[
+                      'flex items-center justify-between py-4 font-serif text-2xl',
+                      l.current ? 'text-text' : 'text-muted hover:text-text',
+                    ]}
+                  >
+                    <span>{l.label}</span>
+                    {l.current && <span class="size-1.5 rounded-full bg-brass" aria-hidden="true"></span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div class="seam mt-2" aria-hidden="true"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 py-5">
+            <span class="text-sm text-muted">{d.footer.contact}</span>
+            <a href={bisnis.teleponHref} class="text-sm font-semibold text-text tabular-nums">{bisnis.teleponTampil}</a>
           </div>
-        </details>
-      </div>
+          <WaButton locale={locale} class="w-full" />
+        </div>
+      </details>
     </div>
   </div>
 </header>

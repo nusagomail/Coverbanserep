@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WaButton from '../components/WaButton.astro';
 import CoverIllustration from '../components/CoverIllustration.astro';
-import ProductCard from '../components/ProductCard.astro';
 import PostCard from '../components/PostCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Faq from '../components/Faq.astro';
@@ -10,7 +9,7 @@ import Cta from '../components/Cta.astro';
 import Img from '../components/Img.astro';
 import { t, type Locale } from '../i18n/ui';
 import { pagePath, productPath } from '../i18n/routes';
-import { getProduk, getPosts, getProdukByKey, rupiah } from '../lib/content';
+import { getProduk, getPosts, rupiah } from '../lib/content';
 import { faqJsonLd, websiteJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { waOrderText } from '../lib/whatsapp';
@@ -21,141 +20,92 @@ const d = t(locale);
 
 const produk = await getProduk(locale);
 const posts = (await getPosts(locale)).slice(0, 3);
-const custom = (await getProdukByKey('custom-print-spare-tire-cover', locale))!;
-const minPrice = Math.min(...produk.flatMap((p) => p.data.varian.map((v) => v.harga)));
 const site = getSiteUrl();
 const path = pagePath('home', locale);
 
 const copy = {
   id: {
-    title: 'Jual Cover Mobil dan Motor, Cover Ban Serep Custom | Multicover',
+    title: 'Cover Mobil Premium dan Cover Ban Serep Premium | Multicover',
     description:
-      'Jual cover mobil dan motor, cover ban serep, dan cover ban serep custom print. Mulai Rp 85.000, order via WhatsApp, kirim ke seluruh Indonesia.',
-    eyebrow: 'Cover mobil · motor · ban serep',
-    h1: 'Jual Cover Mobil dan Motor yang Pas di Kendaraan Anda',
-    lead: 'Multicover jual cover mobil dan motor, cover ban serep, serta cover ban serep custom print dengan desain Anda sendiri. Ukuran disesuaikan dengan tipe kendaraan, pesan cukup lewat WhatsApp, dan dikirim ke seluruh Indonesia.',
-    chips: ['Tahan cipratan air', 'Lindungi dari debu & sinar matahari', 'Karet elastis di bagian bawah'],
-    stats: [
-      { value: 'Mulai ' + rupiah(minPrice), label: 'harga terjangkau' },
-      { value: '4', label: 'kategori cover' },
-      { value: '1 pcs', label: 'minimal custom print' },
-      { value: '2', label: 'pilihan bahan' },
+      'Cover mobil premium mulai Rp 1.399.000, cover ban serep premium mulai Rp 799.000, dan custom print cover ban serep. Order via WhatsApp.',
+    h1: 'Cover mobil premium, dijahit mengikuti pola mobil Anda',
+    lead: 'Multicover membuat cover mobil premium, cover ban serep premium, dan custom print cover ban serep dengan desain Anda sendiri. Setiap cover dipotong mengikuti model mobil, dijahit rapi, lalu dikirim ke seluruh Indonesia.',
+    viewCollection: 'Lihat koleksi',
+    indexLabel: 'Harga mulai',
+    collectionTitle: 'Koleksi',
+    collectionLead: 'Tiga produk, satu standar pengerjaan. Harga yang tertera adalah harga mulai; harga final kami konfirmasi sesuai ukuran mobil Anda.',
+    detailsTitle: 'Detail yang membedakan',
+    details: [
+      { title: 'Pola per model', text: 'Cover dipotong mengikuti lekuk bodi dan posisi spion mobil Anda, bukan ukuran umum S, M, atau L.' },
+      { title: 'Lapisan dalam yang lembut', text: 'Sisi yang menyentuh cat dibuat lembut agar tidak meninggalkan baret halus, termasuk pada cat yang sudah dilapisi coating.' },
+      { title: 'Jahitan ganda', text: 'Sambungan utama dijahit ganda dan pinggiran diberi piping, sehingga bentuk cover tetap tegas setelah lama dipakai.' },
+      { title: 'Mockup sebelum cetak', text: 'Untuk custom print, Anda menyetujui mockup desain terlebih dahulu. Cover baru dicetak setelah Anda puas.' },
     ],
-    productsEyebrow: 'Produk',
-    productsTitle: 'Pilih cover untuk kendaraan Anda',
-    productsLead: 'Harga sudah tercantum di setiap produk. Klik untuk melihat varian ukuran, bahan, dan warna, lalu pesan langsung lewat WhatsApp.',
-    allProducts: 'Lihat katalog lengkap',
-    customEyebrow: 'Custom print',
-    customTitle: 'Cover ban serep dengan desain Anda sendiri',
-    customLead: 'Logo usaha, nama komunitas, foto, atau motif favorit: kirim desainnya lewat WhatsApp, kami cetak full color di cover ban serep Anda.',
-    customSteps: [
-      { title: 'Kirim desain', text: 'File gambar, logo, atau sekadar ide dan teks yang diinginkan.' },
-      { title: 'Cek mockup', text: 'Kami kirim pratinjau desain di cover sebelum dicetak.' },
-      { title: 'Cetak & kirim', text: 'Setelah Anda setuju, cover dicetak, dijahit, lalu dikirim.' },
-    ],
-    customCta: 'Lihat cover custom print',
-    whyEyebrow: 'Kenapa Multicover',
-    whyTitle: 'Detail kecil yang bikin cover awet dan pas',
-    why: [
-      { title: 'Ukuran sesuai tipe kendaraan', text: 'Sebutkan merek dan tipe kendaraan Anda. Kami bantu pilihkan ukuran agar cover tidak kedodoran atau kekecilan.' },
-      { title: 'Dua pilihan bahan', text: 'Bahan standar untuk pemakaian di garasi atau carport, dan bahan premium waterproof untuk parkir di luar.' },
-      { title: 'Karet elastis & jahitan rapi', text: 'Bagian bawah cover diberi karet elastis agar tetap rapat dan tidak mudah terbang tertiup angin.' },
-      { title: 'Kirim ke seluruh Indonesia', text: 'Cover dikemas ringkas dan dikirim lewat ekspedisi pilihan ke alamat Anda.' },
-    ],
-    flowEyebrow: 'Cara order',
-    flowTitle: 'Pesan dalam hitungan menit',
+    flowTitle: 'Cara pesan',
+    flowLead: 'Seluruh pemesanan berlangsung lewat WhatsApp, dengan satu orang dari tim kami yang menemani dari ukuran sampai pengiriman.',
     flow: [
-      { title: 'Pilih produk', text: 'Buka halaman produk, pilih varian, warna, dan jumlah.' },
-      { title: 'Kirim via WhatsApp', text: 'Pesan pesanan sudah terisi otomatis. Tambahkan tipe kendaraan dan alamat.' },
-      { title: 'Konfirmasi & bayar', text: 'Kami cek ukuran, hitung ongkos kirim, lalu kirim total pembayaran.' },
-      { title: 'Cover dikirim', text: 'Pesanan dikemas dan dikirim. Nomor resi kami kirim lewat chat.' },
+      { title: 'Pilih produk', text: 'Tentukan ukuran, warna, dan jumlah di halaman produk.' },
+      { title: 'Kirim via WhatsApp', text: 'Pesan sudah terisi. Tambahkan merek, tipe, dan tahun mobil Anda.' },
+      { title: 'Konfirmasi harga final', text: 'Kami cocokkan pola, lalu kirim harga final dan ongkos kirim.' },
+      { title: 'Dibuat dan dikirim', text: 'Cover dijahit, diperiksa, dikemas, dan nomor resi dikirim lewat chat.' },
     ],
     chatTime: '10.24',
-    postsEyebrow: 'Blog',
-    postsTitle: 'Tips & panduan',
-    allPosts: 'Lihat semua artikel',
-    faqEyebrow: 'FAQ',
-    faqTitle: 'Pertanyaan yang sering ditanyakan',
+    postsTitle: 'Panduan',
+    allPosts: 'Semua artikel',
+    faqTitle: 'Pertanyaan umum',
     faq: [
-      { tanya: 'Bagaimana cara memesan cover di Multicover?', jawab: 'Pilih produk di situs ini, tentukan varian, warna, dan jumlah, lalu tekan tombol pesan. WhatsApp akan terbuka dengan pesan pesanan yang sudah terisi. Kirim pesan tersebut beserta tipe kendaraan dan alamat Anda.' },
-      { tanya: 'Apakah harga sudah termasuk ongkos kirim?', jawab: 'Belum. Harga di situs adalah harga produk. Ongkos kirim dihitung sesuai alamat dan ekspedisi pilihan Anda, lalu kami informasikan sebelum pembayaran.' },
-      { tanya: 'Bagaimana jika saya tidak yakin ukuran cover yang cocok?', jawab: 'Cukup sebutkan merek, tipe, dan tahun kendaraan Anda saat chat. Tim kami akan membantu memilihkan ukuran yang sesuai sebelum pesanan diproses.' },
-      { tanya: 'Apakah bisa pesan cover ban serep dengan desain sendiri?', jawab: 'Bisa. Kirim logo, foto, atau ide desain Anda lewat WhatsApp. Kami kirim mockup terlebih dahulu, dan cover baru dicetak setelah Anda setuju. Pemesanan mulai dari 1 pcs.' },
+      { tanya: 'Bagaimana cara memesan cover di Multicover?', jawab: 'Pilih produk, tentukan ukuran, warna, dan jumlah, lalu tekan tombol pesan. WhatsApp terbuka dengan pesan yang sudah terisi. Tambahkan merek, tipe, dan tahun mobil Anda, lalu kirim.' },
+      { tanya: 'Kenapa harga ditulis sebagai harga mulai?', jawab: 'Karena setiap cover dibuat mengikuti ukuran dan model mobil. Harga mulai adalah harga untuk ukuran terkecil; harga final untuk mobil Anda kami kirim lewat WhatsApp sebelum pembayaran.' },
+      { tanya: 'Apakah harga sudah termasuk ongkos kirim?', jawab: 'Belum. Ongkos kirim dihitung sesuai alamat dan ekspedisi pilihan Anda, lalu kami informasikan bersama harga final.' },
+      { tanya: 'Apakah bisa pesan cover ban serep dengan desain sendiri?', jawab: 'Bisa, lewat Custom Print Cover Ban Serep. Kirim logo, monogram, atau ide desain Anda; kami kirim mockup terlebih dahulu, dan cover baru dicetak setelah Anda setuju.' },
     ],
   },
   en: {
-    title: 'Car and Motorcycle Covers, Custom Spare Tire Covers | Multicover',
+    title: 'Premium Car Covers and Premium Spare Tire Covers | Multicover',
     description:
-      'Car and motorcycle covers, spare tire covers and custom-printed spare tire covers. From Rp 85,000, order on WhatsApp, shipped across Indonesia.',
-    eyebrow: 'Car · motorcycle · spare tire covers',
-    h1: 'Car and Motorcycle Covers That Fit Your Vehicle',
-    lead: 'Multicover sells car and motorcycle covers, spare tire covers, and spare tire covers custom printed with your own design. Sizes match your vehicle model, ordering takes a WhatsApp message, and we ship anywhere in Indonesia.',
-    chips: ['Splash resistant', 'Shields from dust & sun', 'Elastic hem underneath'],
-    stats: [
-      { value: 'From ' + rupiah(minPrice), label: 'affordable prices' },
-      { value: '4', label: 'cover categories' },
-      { value: '1 pc', label: 'minimum custom print' },
-      { value: '2', label: 'material options' },
+      'Premium car covers from Rp 1,399,000, premium spare tire covers from Rp 799,000, and custom printed spare tire covers. Order on WhatsApp.',
+    h1: 'Premium car covers, tailored to the pattern of your car',
+    lead: 'Multicover makes premium car covers, premium spare tire covers, and custom printed spare tire covers carrying your own design. Every cover is cut to your car’s model, neatly sewn and shipped anywhere in Indonesia.',
+    viewCollection: 'View the collection',
+    indexLabel: 'Starting prices',
+    collectionTitle: 'The collection',
+    collectionLead: 'Three products, one standard of workmanship. Listed prices are starting prices; we confirm the final price for your car’s size.',
+    detailsTitle: 'The details that matter',
+    details: [
+      { title: 'Cut per model', text: 'Each cover follows your car’s body lines and mirror positions instead of a generic S, M or L size.' },
+      { title: 'A soft inner lining', text: 'The side that touches the paint is soft so it leaves no fine scratches, including on ceramic-coated paint.' },
+      { title: 'Double stitching', text: 'Main seams are double stitched and edges are piped, so the cover keeps its shape after long use.' },
+      { title: 'A mockup before printing', text: 'For custom prints you approve a design mockup first. The cover is only printed once you are happy.' },
     ],
-    productsEyebrow: 'Products',
-    productsTitle: 'Choose a cover for your vehicle',
-    productsLead: 'Every product lists its price. Open one to see size, material and colour options, then order straight on WhatsApp.',
-    allProducts: 'View full catalogue',
-    customEyebrow: 'Custom print',
-    customTitle: 'A spare tire cover with your own design',
-    customLead: 'A business logo, club name, photo or favourite pattern: send the design on WhatsApp and we print it in full colour on your spare tire cover.',
-    customSteps: [
-      { title: 'Send your design', text: 'An image file, a logo, or just the idea and text you want.' },
-      { title: 'Check the mockup', text: 'We send a preview of the design on the cover before printing.' },
-      { title: 'Print & ship', text: 'Once you approve, the cover is printed, sewn and shipped.' },
-    ],
-    customCta: 'See custom-printed covers',
-    whyEyebrow: 'Why Multicover',
-    whyTitle: 'Small details that make a cover fit and last',
-    why: [
-      { title: 'Sized to your vehicle model', text: 'Tell us your vehicle’s make and model. We help you choose a size that is neither baggy nor too tight.' },
-      { title: 'Two material options', text: 'Standard material for garages and carports, and premium waterproof material for outdoor parking.' },
-      { title: 'Elastic hem & neat stitching', text: 'The hem has an elastic band so the cover stays snug and does not blow away in the wind.' },
-      { title: 'Shipping across Indonesia', text: 'Covers are packed compactly and sent with your preferred courier to your address.' },
-    ],
-    flowEyebrow: 'How to order',
-    flowTitle: 'Order in a few minutes',
+    flowTitle: 'How to order',
+    flowLead: 'Ordering happens entirely on WhatsApp, with one person from our team looking after you from sizing to delivery.',
     flow: [
-      { title: 'Choose a product', text: 'Open a product page and pick the variant, colour and quantity.' },
-      { title: 'Send on WhatsApp', text: 'The order message is pre-filled. Add your vehicle model and address.' },
-      { title: 'Confirm & pay', text: 'We check the size, calculate shipping and send you the total.' },
-      { title: 'Your cover ships', text: 'We pack and ship your order and send the tracking number in the chat.' },
+      { title: 'Choose a product', text: 'Pick the size, colour and quantity on the product page.' },
+      { title: 'Send on WhatsApp', text: 'The message is pre-filled. Add your car’s make, model and year.' },
+      { title: 'Confirm the final price', text: 'We match the pattern, then send the final price and shipping.' },
+      { title: 'Made and shipped', text: 'Your cover is sewn, checked, packed, and the tracking number sent in the chat.' },
     ],
     chatTime: '10:24',
-    postsEyebrow: 'Blog',
-    postsTitle: 'Tips & guides',
-    allPosts: 'View all articles',
-    faqEyebrow: 'FAQ',
+    postsTitle: 'Guides',
+    allPosts: 'All articles',
     faqTitle: 'Frequently asked questions',
     faq: [
-      { tanya: 'How do I order from Multicover?', jawab: 'Choose a product on this site, pick the variant, colour and quantity, then press the order button. WhatsApp opens with your order message pre-filled. Send it along with your vehicle model and address.' },
-      { tanya: 'Do prices include shipping?', jawab: 'No. Prices on the site are product prices. Shipping is calculated for your address and preferred courier and confirmed before payment.' },
-      { tanya: 'What if I am not sure which size fits?', jawab: 'Just tell us your vehicle’s make, model and year in the chat. Our team will help you choose the right size before your order is processed.' },
-      { tanya: 'Can I order a spare tire cover with my own design?', jawab: 'Yes. Send your logo, photo or design idea on WhatsApp. We send a mockup first and only print once you approve it. Orders start from 1 piece.' },
+      { tanya: 'How do I order from Multicover?', jawab: 'Choose a product, pick the size, colour and quantity, then press the order button. WhatsApp opens with the message pre-filled. Add your car’s make, model and year, then send it.' },
+      { tanya: 'Why are prices shown as starting prices?', jawab: 'Because every cover is made to your car’s size and model. The starting price is for the smallest size; we send the final price for your car on WhatsApp before payment.' },
+      { tanya: 'Do prices include shipping?', jawab: 'No. Shipping is calculated for your address and preferred courier and confirmed together with the final price.' },
+      { tanya: 'Can I order a spare tire cover with my own design?', jawab: 'Yes, with the Custom Printed Spare Tire Cover. Send your logo, monogram or design idea; we send a mockup first and only print once you approve.' },
     ],
   },
 }[locale];
 
-const demoProduct = produk[0]!;
-const demoVariant = demoProduct.data.varian[0]!;
+const demo = produk[0]!;
 const demoMessage = waOrderText(locale, {
-  product: demoProduct.data.nama,
-  variant: demoVariant.nama,
-  price: demoVariant.harga,
-  color: demoProduct.data.warna[0],
+  product: demo.data.nama,
+  variant: demo.data.varian[1]?.nama ?? demo.data.varian[0]!.nama,
+  from: demo.data.hargaMulai,
+  color: demo.data.warna[0],
   qty: 1,
-});
-const icons = [
-  'M4 7h16M4 7v10M20 7v10M8 7v3M12 7v4M16 7v3M4 17h16',
-  'M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z',
-  'M3 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M3 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0',
-  'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
-];
+}).replace(/: $/m, ': Range Rover Sport 2023');
 ---
 <BaseLayout
   title={copy.title}
@@ -166,132 +116,103 @@ const icons = [
   jsonld={[websiteJsonLd(site, locale), faqJsonLd(copy.faq)]}
 >
   <!-- Hero -->
-  <section class="px-2 pt-3 sm:px-3">
-    <div class="weave relative overflow-hidden rounded-[2rem] bg-panel text-panel-text">
-      <div class="pointer-events-none absolute -top-40 -right-40 size-[34rem] rounded-full bg-accent/45 blur-3xl" aria-hidden="true"></div>
-      <div class="container-site relative grid items-center gap-10 pt-14 pb-12 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:pt-24 lg:pb-16">
-        <div>
-          <p class="eyebrow">{copy.eyebrow}</p>
-          <h1 class="mt-6 text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">{copy.h1}</h1>
-          <p class="mt-6 max-w-xl text-lg leading-relaxed text-panel-muted">{copy.lead}</p>
-          <div class="mt-9 flex flex-wrap gap-3">
-            <WaButton locale={locale} variant="lime" />
-            <a href={pagePath('products', locale)} class="btn btn-ghost">{d.buttons.viewProducts}</a>
+  <section class="panel overflow-hidden">
+    <div class="container-site pt-14 sm:pt-20 lg:pt-24">
+      <div class="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-end">
+        <h1 class="text-[2.75rem] leading-[1.02] sm:text-7xl lg:text-[5.25rem]">{copy.h1}</h1>
+        <div class="lg:pb-3">
+          <p class="max-w-md text-lg leading-relaxed text-panel-muted">{copy.lead}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <WaButton locale={locale} variant="brass" />
+            <a href="#koleksi" class="btn btn-ghost">{copy.viewCollection}</a>
           </div>
         </div>
-        <div class="relative">
-          <div class="relative rounded-[1.75rem] border border-panel-border bg-white/[0.03] p-4 sm:p-6">
-            <CoverIllustration class="w-full text-panel-text" />
-          </div>
-          <ul class="mt-4 flex flex-wrap gap-2 text-sm font-semibold lg:absolute lg:-bottom-5 lg:left-6 lg:mt-0">
-            {copy.chips.map((c) => (
-              <li class="flex items-center gap-2 rounded-full border border-panel-border bg-panel px-3.5 py-2 shadow-lg shadow-black/20">
-                <span class="size-2 rounded-full bg-lime" aria-hidden="true"></span>{c}
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
-      <div class="container-site relative pb-8 sm:pb-10">
-        <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-panel-border bg-panel-border md:grid-cols-4">
-          {copy.stats.map((s) => (
-            <div class="bg-panel px-5 py-5 sm:px-6">
-              <dt class="text-sm text-panel-muted">{s.label}</dt>
-              <dd class="mt-1 text-xl font-extrabold tracking-tight sm:text-3xl">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <CoverIllustration class="relative z-0 mx-auto mt-10 -mb-2 w-full max-w-5xl sm:mt-14" />
     </div>
-  </section>
-
-  <!-- Products -->
-  <section aria-labelledby="produk-title">
-    <div class="container-site py-16 sm:py-24">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading id="produk-title" eyebrow={copy.productsEyebrow} title={copy.productsTitle} lead={copy.productsLead} />
-        <a href={pagePath('products', locale)} class="btn btn-ghost">{copy.allProducts}</a>
-      </div>
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {produk.map((p) => <li class="grid"><ProductCard entry={p} locale={locale} /></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- Custom print feature -->
-  <section aria-labelledby="custom-title" class="container-site">
-    <div class="grid overflow-hidden rounded-[2rem] bg-accent-soft lg:grid-cols-2">
-      <div class="p-8 sm:p-12">
-        <p class="eyebrow bg-surface">{copy.customEyebrow}</p>
-        <h2 id="custom-title" class="mt-4 text-3xl font-extrabold leading-[1.1] sm:text-4xl">{copy.customTitle}</h2>
-        <p class="mt-4 text-lg leading-relaxed text-muted">{copy.customLead}</p>
-        <ol class="mt-8 grid gap-4">
-          {copy.customSteps.map((s, i) => (
-            <li class="flex gap-4">
-              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-text text-sm font-extrabold text-bg">{i + 1}</span>
-              <div>
-                <h3 class="font-bold">{s.title}</h3>
-                <p class="mt-0.5 text-sm leading-relaxed text-muted">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div class="mt-9 flex flex-wrap items-center gap-4">
-          <a href={productPath(custom.data.slug, locale)} class="btn btn-primary">{copy.customCta}</a>
-          <p class="price-tag"><small>{d.product.from}</small>{rupiah(Math.min(...custom.data.varian.map((v) => v.harga)))}</p>
-        </div>
-      </div>
-      <div class="relative min-h-72 bg-surface-2">
-        <Img
-          src={custom.data.gambar[0]!.src}
-          alt={custom.data.gambar[0]!.alt}
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 1024px) 40rem, 100vw"
-          class="absolute inset-0 size-full object-cover"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- Why -->
-  <section aria-labelledby="why-title">
-    <div class="container-site py-16 sm:py-24">
-      <SectionHeading id="why-title" eyebrow={copy.whyEyebrow} title={copy.whyTitle} />
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {copy.why.map((w, i) => (
-          <li class="card stitch p-7">
-            <span class:list={['grid size-12 place-items-center rounded-2xl', i % 2 === 0 ? 'bg-lime text-on-lime' : 'bg-accent text-on-accent']}>
-              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]} /></svg>
-            </span>
-            <h3 class="mt-6 text-lg font-extrabold">{w.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">{w.text}</p>
+    <div class="seam" aria-hidden="true"></div>
+    <div class="container-site py-8 sm:py-10">
+      <h2 class="sr-only">{copy.indexLabel}</h2>
+      <ul class="grid gap-x-10 gap-y-5 sm:grid-cols-3">
+        {produk.map((p) => (
+          <li>
+            <a href={productPath(p.data.slug, locale)} class="group flex items-baseline justify-between gap-4 border-b border-panel-border pb-4 sm:block sm:border-0 sm:pb-0">
+              <span class="block text-[0.9375rem] text-panel-muted group-hover:text-panel-text">{p.data.nama}</span>
+              <span class="price mt-1 block text-xl whitespace-nowrap sm:text-2xl"><span class="font-sans text-sm text-panel-muted">{d.product.from} </span>{rupiah(p.data.hargaMulai)}</span>
+            </a>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
+  <!-- Collection -->
+  <section id="koleksi" aria-labelledby="koleksi-title" class="scroll-mt-20">
+    <div class="container-site py-20 sm:py-28">
+      <SectionHeading id="koleksi-title" title={copy.collectionTitle} lead={copy.collectionLead} />
+      <ul class="mt-16 grid gap-20 sm:gap-28">
+        {produk.map((p, i) => (
+          <li class="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+            <a href={productPath(p.data.slug, locale)} tabindex="-1" aria-hidden="true" class:list={['seam-frame block overflow-hidden rounded-(--radius-card) bg-surface-2 lg:col-span-7', i % 2 === 1 && 'lg:order-2']}>
+              <Img
+                src={p.data.gambar[0]!.src}
+                alt=""
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 1024px) 42rem, 100vw"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </a>
+            <div class="lg:col-span-5">
+              <p class="kicker">{p.data.namaAlternatif}</p>
+              <h3 class="mt-2 text-[2rem] leading-[1.1] sm:text-[2.5rem]">
+                <a href={productPath(p.data.slug, locale)} class="hover:underline hover:decoration-brass hover:decoration-1 hover:underline-offset-8">{p.data.nama}</a>
+              </h3>
+              <p class="mt-5 leading-relaxed text-muted">{p.data.ringkasan}</p>
+              <p class="mt-6 text-sm text-muted">{d.product.from} <span class="price text-[1.75rem] text-text">{rupiah(p.data.hargaMulai)}</span></p>
+              <a href={productPath(p.data.slug, locale)} class="link mt-6 inline-block">{d.buttons.readMore}<span class="sr-only">: {p.data.nama}</span></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Details -->
+  <section aria-labelledby="detail-title" class="border-y border-border bg-surface">
+    <div class="container-site grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
+      <SectionHeading id="detail-title" title={copy.detailsTitle} />
+      <dl class="grid gap-x-12 sm:grid-cols-2">
+        {copy.details.map((w) => (
+          <div class="border-t border-border py-7">
+            <dt class="font-serif text-[1.375rem] leading-snug">{w.title}</dt>
+            <dd class="mt-3 leading-relaxed text-muted">{w.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
   <!-- How to order -->
-  <section aria-labelledby="flow-title" class="border-y border-border bg-surface">
-    <div class="container-site grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
+  <section aria-labelledby="flow-title">
+    <div class="container-site grid items-start gap-14 py-20 sm:py-28 lg:grid-cols-[1.15fr_1fr]">
       <div>
-        <SectionHeading id="flow-title" eyebrow={copy.flowEyebrow} title={copy.flowTitle} />
-        <ol class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        <SectionHeading id="flow-title" title={copy.flowTitle} lead={copy.flowLead} />
+        <ol class="mt-12 grid gap-x-10 sm:grid-cols-2">
           {copy.flow.map((s, i) => (
-            <li>
-              <span class="text-5xl font-extrabold text-accent-text" aria-hidden="true">0{i + 1}</span>
-              <h3 class="mt-1 text-lg font-extrabold">{s.title}</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-muted">{s.text}</p>
+            <li class="border-t border-border py-6">
+              <span class="price text-lg text-brass-text" aria-hidden="true">{i + 1}.</span>
+              <h3 class="mt-1 text-xl">{s.title}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
             </li>
           ))}
         </ol>
       </div>
-      <figure class="rounded-[2rem] bg-[#e7ddd3] p-4 sm:p-6 dark:bg-[#1c1a22]" aria-hidden="true">
-        <div class="flex items-center gap-3 rounded-2xl bg-wa px-4 py-3 text-white">
-          <span class="grid size-9 place-items-center rounded-full bg-white text-sm font-extrabold text-wa">MC</span>
-          <span class="text-sm font-bold">Multicover</span>
+      <figure class="rounded-(--radius-card) bg-[#e6e1d6] p-4 sm:p-6 lg:mt-24 dark:bg-[#15201c]" aria-hidden="true">
+        <div class="flex items-center gap-3 rounded-[4px] bg-[#0f2620] px-4 py-3 text-[#efeadd]">
+          <span class="grid size-9 place-items-center rounded-full border border-[#c9a96a] font-serif text-sm text-[#efeadd]">M</span>
+          <span class="text-sm font-semibold">Multicover</span>
         </div>
-        <div class="mt-4 ml-auto max-w-[88%] rounded-2xl rounded-tr-sm bg-[#d9fdd3] p-4 text-sm leading-relaxed whitespace-pre-line text-[#111b21] shadow-sm dark:bg-[#005c4b] dark:text-[#e9edef]">
+        <div class="mt-4 ml-auto max-w-[92%] rounded-[6px] rounded-tr-none bg-[#d9fdd3] p-4 text-sm leading-relaxed whitespace-pre-line text-[#111b21] shadow-sm dark:bg-[#005c4b] dark:text-[#e9edef]">
           {demoMessage}
           <span class="mt-1 block text-right text-[0.7rem] text-[#3b4a42] dark:text-[#c3d6d1]">{copy.chatTime} ✓✓</span>
         </div>
@@ -300,27 +221,27 @@ const icons = [
   </section>
 
   {posts.length > 0 && (
-    <section aria-labelledby="posts-title">
-      <div class="container-site py-16 sm:py-24">
+    <section aria-labelledby="posts-title" class="border-t border-border">
+      <div class="container-site py-20 sm:py-28">
         <div class="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading id="posts-title" eyebrow={copy.postsEyebrow} title={copy.postsTitle} />
-          <a href={pagePath('blog', locale)} class="btn btn-ghost">{copy.allPosts}</a>
+          <SectionHeading id="posts-title" title={copy.postsTitle} />
+          <a href={pagePath('blog', locale)} class="link">{copy.allPosts}</a>
         </div>
-        <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-12 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {posts.map((p) => <li class="grid"><PostCard post={p} locale={locale} /></li>)}
         </ul>
       </div>
     </section>
   )}
 
-  <section aria-labelledby="faq-title" class:list={[posts.length === 0 && 'pt-16 sm:pt-24']}>
-    <div class="container-site grid gap-10 pb-16 sm:pb-24 lg:grid-cols-[1fr_1.5fr]">
-      <SectionHeading id="faq-title" eyebrow={copy.faqEyebrow} title={copy.faqTitle} />
+  <section aria-labelledby="faq-title" class="border-t border-border">
+    <div class="container-site grid gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
+      <SectionHeading id="faq-title" title={copy.faqTitle} />
       <Faq items={copy.faq} />
     </div>
   </section>
 
-  <div class="container-site pb-16 sm:pb-20">
+  <div class="container-site pb-20 sm:pb-28">
     <Cta locale={locale} />
   </div>
 </BaseLayout>

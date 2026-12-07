@@ -8,7 +8,7 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 {items.length >= 3 && (
   <nav aria-label={t(locale).content.toc} class="card p-5 text-sm">
-    <p class="mb-3 font-bold">{t(locale).content.toc}</p>
+    <p class="mb-3 font-serif text-lg">{t(locale).content.toc}</p>
     <ul class="space-y-2">
       {items.map((h) => (
         <li class:list={[h.depth === 3 && 'ml-4']}>

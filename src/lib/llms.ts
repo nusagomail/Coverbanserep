@@ -9,21 +9,21 @@ export interface LlmsProduct {
   path: string;
   aplikasi: string[];
   fitur: string[];
-  varian: { nama: string; harga: number }[];
+  hargaMulai: number;
+  varian: { nama: string; catatan?: string }[];
   faq: { tanya: string; jawab: string }[];
   /** Markdown body text of the product page. */
   body?: string;
 }
 
 const abs = (site: URL, path: string) => new URL(path, site).href;
-const minPrice = (p: LlmsProduct) => Math.min(...p.varian.map((v) => v.harga));
 
 export function buildLlmsTxt(site: URL, data: Record<Locale, LlmsProduct[]>): string {
   const list = (items: LlmsProduct[], from: string) =>
-    items.map((p) => `- [${p.nama}](${abs(site, p.path)}): ${p.ringkasan} (${from} ${rupiah(minPrice(p))})`).join('\n');
+    items.map((p) => `- [${p.nama}](${abs(site, p.path)}): ${p.ringkasan} (${from} ${rupiah(p.hargaMulai)})`).join('\n');
   return `# ${bisnis.nama}
 
-> ${bisnis.nama} menjual cover mobil, cover motor, cover ban serep, dan cover ban serep custom print. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia. ${bisnis.nama} sells car covers, motorcycle covers, spare tire covers and custom-printed spare tire covers, ordered on WhatsApp and shipped across Indonesia.
+> ${bisnis.nama} membuat cover mobil premium, cover ban serep premium, dan cover ban serep custom print premium. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia. ${bisnis.nama} makes premium car covers, premium spare tire covers and premium custom-printed spare tire covers, ordered on WhatsApp and shipped across Indonesia.
 
 ## Produk
 
@@ -49,16 +49,16 @@ const labels: Record<Locale, { uses: string; features: string; prices: string; f
   id: {
     uses: 'Cocok untuk',
     features: 'Fitur',
-    prices: 'Harga',
+    prices: 'Pilihan ukuran',
     faq: 'Pertanyaan umum',
-    intro: 'Cover mobil, cover motor, dan cover ban serep (polos maupun custom print). Pesan via WhatsApp, kirim ke seluruh Indonesia.',
+    intro: 'Cover mobil premium dan cover ban serep premium (polos maupun custom print). Pesan via WhatsApp, kirim ke seluruh Indonesia.',
   },
   en: {
     uses: 'Suitable for',
     features: 'Features',
-    prices: 'Prices',
+    prices: 'Size options',
     faq: 'FAQ',
-    intro: 'Car covers, motorcycle covers and spare tire covers (plain or custom printed). Order on WhatsApp, shipped across Indonesia.',
+    intro: 'Premium car covers and premium spare tire covers (plain or custom printed). Order on WhatsApp, shipped across Indonesia.',
   },
 };
 
@@ -75,7 +75,7 @@ ${p.ringkasan}
 ${body}
 ### ${l.prices}
 
-${p.varian.map((v) => `- ${v.nama}: ${rupiah(v.harga)}`).join('\n')}
+${p.varian.map((v) => `- ${v.nama}${v.catatan ? ` (${v.catatan})` : ''}`).join('\n')}
 
 ### ${l.uses}
 

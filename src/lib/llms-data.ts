@@ -12,7 +12,8 @@ export async function loadLlmsProducts(locale: Locale): Promise<LlmsProduct[]> {
     path: productPath(e.data.slug, locale),
     aplikasi: e.data.aplikasi,
     fitur: e.data.fitur,
-    varian: e.data.varian.map((v) => ({ nama: v.nama, harga: v.harga })),
+    hargaMulai: e.data.hargaMulai,
+    varian: e.data.varian.map((v) => ({ nama: v.nama, catatan: v.catatan })),
     body: e.body,
     faq: e.data.faq.map((f) => ({ tanya: f.tanya, jawab: f.jawab })),
   }));

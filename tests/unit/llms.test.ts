@@ -10,10 +10,8 @@ const mk = (locale: 'id' | 'en'): LlmsProduct[] =>
     path: locale === 'id' ? `/produk/${slugId[k]}/` : `/en/products/${k}/`,
     aplikasi: ['A1', 'A2'],
     fitur: ['F1'],
-    varian: [
-      { nama: 'Kecil', harga: 125000 },
-      { nama: 'Besar', harga: 85000 },
-    ],
+    hargaMulai: 799000,
+    varian: [{ nama: 'Kecil', catatan: 'Ring 15' }, { nama: 'Besar' }],
     faq: [{ tanya: 'Q?', jawab: 'J.' }],
     body: `Isi badan ${k}.`,
   }));
@@ -25,11 +23,11 @@ describe('buildLlmsTxt', () => {
     expect(txt).toContain('## Produk');
     expect(txt).toContain('## Products');
   });
-  it('links every ID and EN product with absolute urls and its lowest price', () => {
+  it('links every ID and EN product with absolute urls and its starting price', () => {
     expect(txt.match(/\]\(https:\/\/multicover\.id\/produk\//g)).toHaveLength(produkKeys.length);
     expect(txt.match(/\]\(https:\/\/multicover\.id\/en\/products\//g)).toHaveLength(produkKeys.length);
-    expect(txt).toContain('(mulai Rp 85.000)');
-    expect(txt).toContain('(from Rp 85.000)');
+    expect(txt).toContain('(mulai Rp 799.000)');
+    expect(txt).toContain('(from Rp 799.000)');
   });
   it('contains contact info', () => {
     for (const s of ['+62 851-8680-0193', 'wa.me/6285186800193', 'seluruh Indonesia']) expect(txt).toContain(s);
@@ -37,11 +35,13 @@ describe('buildLlmsTxt', () => {
 });
 
 describe('buildLlmsFull', () => {
-  it('renders each product with prices, features and faq', () => {
+  it('renders each product with size options, features and faq', () => {
     const out = buildLlmsFull(site, 'id', mk('id'));
     expect(out).toContain('# Multicover');
     expect(out.match(/^## /gm)).toHaveLength(produkKeys.length);
-    expect(out).toContain('- Kecil: Rp 125.000');
+    expect(out).toContain('- Kecil (Ring 15)');
+    expect(out).toContain('- Besar\n');
+    expect(out).not.toContain('Rp 799.000\n- ');
     expect(out).toContain('- F1');
     expect(out).toContain('Q?');
     expect(out).toContain('Isi badan car-cover.');

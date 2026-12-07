@@ -1,67 +1,65 @@
 ---
-# TODO-KONFIRMASI: prices, material names and colour options are examples; to be checked by the owner.
+# TODO-KONFIRMASI: starting price, material names, rim options and colours are examples; to be checked by the owner.
 kunci: spare-tire-cover
 slug: spare-tire-cover
-nama: Spare Tire Cover
-namaAlternatif: Cover Ban Serep
-urutan: 3
-ringkasan: A spare tire cover wraps the spare wheel mounted on your car's rear door, protecting the tire and rim from dust, mud and sunlight while making the rear of the car look tidier. Available for 14- to 18-inch rims.
-deskripsiMeta: Plain spare tire cover for SUVs and jeeps, 14 to 18-inch rims. Thick synthetic leather with an elastic band, from Rp 95,000. Order on WhatsApp.
+nama: Premium Spare Tire Cover
+namaAlternatif: Cover Ban Serep Premium
+urutan: 2
+hargaMulai: 799000
+ringkasan: The Multicover premium spare tire cover is made from thick synthetic leather with double stitching and piped edges, wrapping the spare wheel on your car's rear door snugly. It protects against dust, mud and sunlight and gives the rear of the car a tidy finish.
+deskripsiMeta: Premium spare tire cover in thick synthetic leather with double stitching and piped edges, for 15 to 20-inch rims. From Rp 799,000. Order on WhatsApp.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/utama.svg
-    alt: Illustration of the rear of an SUV with the spare wheel wrapped in a black stitched cover
+    alt: Illustration of a cognac brown premium spare tire cover with gold double stitching on the rear door of an SUV
 aplikasi:
   - SUVs and jeeps with the spare wheel on the rear door
-  - Protecting the spare tire from cracking in the sun
-  - Keeping the rim clean from mud and dust
-  - Smartening up the rear of the car
+  - Spare tires that are rarely used, so the rubber does not crack early
+  - Spare rims you want to keep free of mud and dust
+  - A tidier, more refined look at the rear of the car
 fitur:
-  - Rim sizes 14–15, 16 and 17–18 inches
   - Thick, easy-to-clean synthetic leather
-  - Elastic band at the back for a tight fit
-  - Neat edge stitching all around
-  - Add your own design with the custom print product
+  - Double stitching and piped edges all around
+  - Inner lining that keeps the rim free of scratches
+  - Elastic strap and fastener at the back for a snug fit
+  - Rim sizes from 15 to 20 inches
 varian:
-  - nama: 14–15 inch rim
-    harga: 95000
-    catatan: Common on compact SUVs
-  - nama: 16 inch rim
-    harga: 110000
-    catatan: Common on SUVs and jeeps
+  - nama: 15–16 inch rim
+    catatan: Common on compact SUVs and jeeps
   - nama: 17–18 inch rim
-    harga: 125000
-    catatan: For large spare tires
+    catatan: Common on mid-size SUVs and off-roaders
+  - nama: 19–20 inch rim
+    catatan: For large SUVs and full-size spares
 warna:
   - Black
-  - Grey
-  - Cream
+  - Cognac brown
+  - Graphite grey
 infoPesanan:
-  - Your car's make and model
-  - Spare tire size (printed on the sidewall, e.g. 215/65 R16)
-  - The colour you chose
+  - Your car's make, model and year
+  - Spare tire size (printed on the sidewall, e.g. 265/65 R17)
+  - Your chosen cover colour
   - Full delivery address
 faq:
-  - tanya: How do I find the right spare tire cover size?
-    jawab: Check the size code on your spare tire's sidewall, for example 215/65 R16. The number after the letter R is the rim size. If unsure, send a photo of the code on WhatsApp and we will confirm it.
-  - tanya: Does the spare tire cover fit every car?
-    jawab: It is for cars whose spare wheel is mounted outside, usually on the rear door of an SUV or jeep. Cars that keep the spare under the boot floor or underneath the car do not need one.
-  - tanya: Can the spare tire cover have a logo or picture?
-    jawab: Yes, with the Custom Printed Spare Tire Cover. Just send your design or logo and we print it in full colour.
-  - tanya: Do prices include shipping?
-    jawab: No. Shipping is calculated for your address and preferred courier and confirmed together with the total.
+  - tanya: How do I find the right premium spare tire cover size?
+    jawab: Check the code on the spare tire's sidewall, for example 265/65 R17. Send it with your car model on WhatsApp and we match it to the right cover size.
+  - tanya: Why is the listed price a starting price?
+    jawab: The final price depends on the rim size and tire diameter. Rp 799,000 is the price for the smallest rim; we send the price for your car on WhatsApp before payment.
+  - tanya: Can the spare tire cover carry my own logo or design?
+    jawab: Yes, with the Custom Printed Spare Tire Cover. Your design is printed in full colour and you receive a mockup before printing.
+  - tanya: How do I care for a synthetic leather spare tire cover?
+    jawab: Wipe it with a damp cloth and mild soap, then let it dry. Avoid harsh solvents to keep the surface in good condition.
 terkait:
   - custom-print-spare-tire-cover
   - car-cover
 ---
 
-## What a spare tire cover does
+## A detail seen from behind
 
-A spare wheel on the rear door is exposed to heat, rain and dust all the time. The rubber can crack early even though the spare is rarely used. A spare tire cover protects it and keeps the rear of the car looking clean.
+The spare wheel on the rear door is the part of a car people see most on the road. The Multicover premium spare tire cover is made from thick synthetic leather with double stitching and piped edges, so it keeps a crisp, tidy shape.
 
-## How to measure
+## Protecting rubber and rim
 
-Find the size code on the tire sidewall, for example **215/65 R16**. The number after **R** is the rim size, which is what you use to choose the cover variant. If your spare tire is unusually wide, send the full code when ordering.
+Sunlight makes spare tire rubber brittle sooner, while mud and dust dirty the rim. The cover wraps both snugly, and its inner lining keeps the rim free of scratches.
 
 ## How to order
 
-Choose the rim size and colour in the order form, then press the order button. WhatsApp opens with the message pre-filled. Include the tire size code and your address.
+Choose the rim size, colour and quantity in the order form, then send the pre-filled WhatsApp message. Include your car model and the spare tire size code; we confirm the size and final price before the cover is made.

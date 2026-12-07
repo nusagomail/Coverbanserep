@@ -1,75 +1,64 @@
 ---
-# TODO-KONFIRMASI: prices, print method, community-pack minimum and design help are examples; to be checked by the owner.
+# TODO-KONFIRMASI: starting price, print method, rim options and design help are examples; to be checked by the owner.
 kunci: custom-print-spare-tire-cover
 slug: custom-print-spare-tire-cover
 nama: Custom Printed Spare Tire Cover
-namaAlternatif: Cover Ban Serep Custom Print
-urutan: 4
-ringkasan: A custom printed spare tire cover is a spare tire cover printed in full colour with your own design, such as a business logo, club name, photo or favourite pattern. Order from 1 piece; we send a design mockup before printing.
-deskripsiMeta: Custom printed spare tire cover in full colour with your logo, photo or design. From 1 piece, free mockup before printing, from Rp 165,000. Order on WhatsApp.
+namaAlternatif: Custom Print Cover Ban Serep
+urutan: 3
+hargaMulai: 999000
+ringkasan: The Multicover custom printed spare tire cover carries your own design, such as a logo, monogram, club name or artwork, on a premium spare tire cover. It is printed in full colour on the same material as our premium spare tire cover, and you approve a mockup before printing.
+deskripsiMeta: Custom printed spare tire cover with your logo, monogram or design. Mockup before printing, from 1 piece. From Rp 999,000. Order on WhatsApp.
 gambar:
   - src: ../../../assets/produk/custom-print-spare-tire-cover/utama.svg
-    alt: Illustration of a spare tire cover printed in full colour with a sun and mountains, next to the design artwork
+    alt: Illustration of a spare tire cover printed with a monogram and mountain scene, next to its design mockup sheet
 aplikasi:
-  - Personal cars with your own design or name
-  - Business branding on company vehicles
-  - Matching covers for SUV or jeep clubs
-  - Personal gifts and souvenirs
+  - An owner's monogram or name
+  - Car club and off-road community identity
+  - Company logos for executive cars or fleets
+  - A personal gift for SUV and jeep owners
 customPrint: true
 fitur:
   - Full-colour print of the design you send
-  - Design mockup sent for approval before printing
-  - Order from 1 piece
-  - Special community pack price for bulk orders
-  - Same base material and elastic band as the plain spare tire cover
-  - Help tidying up simple logos or text
+  - Design mockup sent for your approval before printing
+  - Help tidying up logos, monograms and text layout
+  - Thick synthetic leather base with double stitching
+  - Orders from 1 piece
 varian:
-  - nama: 14–15 inch rim
-    harga: 165000
-    catatan: Full-colour print, one side
-  - nama: 16 inch rim
-    harga: 185000
+  - nama: 15–16 inch rim
     catatan: Full-colour print, one side
   - nama: 17–18 inch rim
-    harga: 205000
     catatan: Full-colour print, one side
-  - nama: Community pack (min. 10 pcs, 14–16 inch)
-    harga: 145000
-    catatan: Price per piece, same design
+  - nama: 19–20 inch rim
+    catatan: Full-colour print, one side
 warna:
   - Full colour to your design
 infoPesanan:
-  - Design file, logo or photo (highest resolution possible)
-  - Text to print and where it goes
-  - Spare tire size (e.g. 215/65 R16)
-  - Quantity and delivery address
+  - Your design or logo file (high-resolution PNG, PDF or AI)
+  - Any text you want printed
+  - Spare tire size (printed on the sidewall, e.g. 265/65 R17)
+  - Full delivery address
 faq:
-  - tanya: Which design file formats do you accept?
-    jawab: We accept image files such as JPG and PNG, and design files such as PDF, AI or CDR. The higher the resolution, the sharper the print.
-  - tanya: I do not have a design yet. Can you help?
-    jawab: Yes. Send the logo, text or idea you have in mind. We help tidy it into a simple design and send a mockup for your approval.
-  - tanya: Can I order just one piece?
-    jawab: Yes. Custom printed spare tire covers can be ordered from 1 piece. For 10 or more pieces with the same design, the community pack price applies.
-  - tanya: When does printing start?
-    jawab: Printing starts once you approve the design mockup and payment is confirmed. We give you the estimated production time when confirming your order.
-  - tanya: Do prices include shipping?
-    jawab: No. Shipping is calculated for your address and preferred courier and confirmed together with the total.
+  - tanya: What files do you need for a custom printed spare tire cover?
+    jawab: High-resolution files work best, such as a PNG of at least 2000 pixels, a PDF, or a vector file (AI/SVG). If you only have an idea or sketch, send it anyway; we help turn it into a print-ready design.
+  - tanya: Can I see the result before it is printed?
+    jawab: Yes. We send a mockup of the design on the cover via WhatsApp. The cover is only printed once you approve the mockup.
+  - tanya: Why is the listed price a starting price?
+    jawab: The final price depends on the rim size and design complexity. Rp 999,000 is the price for the smallest rim; we send the price for your order on WhatsApp before payment.
+  - tanya: Can you print another brand's logo or characters?
+    jawab: We only print designs you own or have permission to use. For company logos, please make sure you are authorised to use them.
 terkait:
   - spare-tire-cover
   - car-cover
 ---
 
-## What designs can be printed?
+## Your design, finished properly
 
-Almost anything: a business logo, a club name and badge, a family or pet photo, an illustration or your favourite pattern. The design is printed in full colour on the front of the spare tire cover.
+An owner's monogram, a club crest or a company logo: whatever the design, we print it in full colour on a premium spare tire cover made from thick synthetic leather with double stitching.
 
-## How custom print orders work
+## A mockup before printing
 
-1. **Send your design** on WhatsApp, with the spare tire size and quantity.
-2. **Check the mockup**: we send a preview of the design on the cover.
-3. **Approve and pay**: the cover is printed once the mockup is approved.
-4. **Shipped**: the cover is sewn, packed and sent to your address.
+Every order starts with a mockup. You see the position, size and colours of the design on the cover via WhatsApp, and the cover is only printed once you approve. Small revisions at this stage are free of charge.
 
-## Tips for a sharp print
+## How to order
 
-Use a high-resolution file, avoid very small text, and leave space at the edges because that area curves around the tire. See also our blog guide on preparing a spare tire cover design.
+Choose the rim size and quantity in the order form, send the pre-filled WhatsApp message, then attach your design file or idea. We send the mockup and final price before production.

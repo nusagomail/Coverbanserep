@@ -1,75 +1,64 @@
 ---
-# TODO-KONFIRMASI: harga, metode cetak, minimum order paket komunitas, dan bantuan desain masih contoh; mohon dicek pemilik.
+# TODO-KONFIRMASI: harga mulai, metode cetak, pilihan ring, dan layanan bantuan desain masih contoh; mohon dicek pemilik.
 kunci: custom-print-spare-tire-cover
 slug: cover-ban-serep-custom-print
-nama: Cover Ban Serep Custom Print
+nama: Custom Print Cover Ban Serep
 namaAlternatif: Custom Printed Spare Tire Cover
-urutan: 4
-ringkasan: Cover ban serep custom print adalah cover ban serep yang dicetak full color dengan desain Anda sendiri, seperti logo usaha, nama komunitas, foto, atau motif favorit. Bisa dipesan mulai 1 pcs, dan mockup desain dikirim dulu sebelum dicetak.
-deskripsiMeta: Cover ban serep custom print full color dengan logo, foto, atau desain Anda. Bisa 1 pcs, mockup gratis sebelum cetak, mulai Rp 165.000. Order via WhatsApp.
+urutan: 3
+hargaMulai: 999000
+ringkasan: Custom print cover ban serep Multicover membawa desain Anda sendiri, seperti logo, monogram, nama klub, atau karya seni, ke cover ban serep premium. Dicetak full color di atas bahan yang sama dengan cover ban serep premium, dan mockup dikirim untuk disetujui sebelum dicetak.
+deskripsiMeta: Custom print cover ban serep premium dengan logo, monogram, atau desain Anda. Mockup sebelum cetak, bisa 1 pcs. Mulai Rp 999.000. Order via WhatsApp.
 gambar:
   - src: ../../../assets/produk/custom-print-spare-tire-cover/utama.svg
-    alt: Ilustrasi cover ban serep dengan cetakan full color bergambar matahari dan gunung, di samping contoh desainnya
+    alt: Ilustrasi cover ban serep dengan cetakan monogram dan pemandangan pegunungan, di samping lembar mockup desainnya
 aplikasi:
-  - Mobil pribadi dengan desain atau nama sendiri
-  - Branding usaha untuk mobil operasional
-  - Seragam komunitas mobil SUV atau jip
-  - Hadiah atau suvenir yang personal
+  - Monogram atau nama pemilik mobil
+  - Identitas klub mobil dan komunitas off-road
+  - Logo perusahaan untuk mobil eksekutif atau armada
+  - Hadiah personal untuk pemilik SUV dan jip
 customPrint: true
 fitur:
-  - Cetak full color sesuai desain yang Anda kirim
+  - Cetak full color mengikuti desain yang Anda kirim
   - Mockup desain dikirim untuk disetujui sebelum dicetak
+  - Bantuan merapikan logo, monogram, dan tata letak teks
+  - Bahan dasar kulit sintetis tebal dengan jahitan ganda
   - Bisa dipesan mulai 1 pcs
-  - Harga khusus paket komunitas untuk pemesanan banyak
-  - Bahan dasar dan karet elastis sama dengan cover ban serep polos
-  - Bantu merapikan logo atau teks sederhana
 varian:
-  - nama: Ring 14–15
-    harga: 165000
-    catatan: Cetak full color satu sisi
-  - nama: Ring 16
-    harga: 185000
+  - nama: Ring 15–16
     catatan: Cetak full color satu sisi
   - nama: Ring 17–18
-    harga: 205000
     catatan: Cetak full color satu sisi
-  - nama: Paket komunitas (min. 10 pcs, ring 14–16)
-    harga: 145000
-    catatan: Harga per pcs, desain yang sama
+  - nama: Ring 19–20
+    catatan: Cetak full color satu sisi
 warna:
   - Full color sesuai desain
 infoPesanan:
-  - File desain, logo, atau foto (resolusi setinggi mungkin)
-  - Teks yang ingin dicetak dan posisinya
-  - Ukuran ban serep (misalnya 215/65 R16)
-  - Jumlah pesanan dan alamat pengiriman
+  - File desain atau logo (PNG, PDF, atau AI dengan resolusi tinggi)
+  - Teks yang ingin dicetak, bila ada
+  - Ukuran ban serep (tertulis di dinding ban, misalnya 265/65 R17)
+  - Alamat pengiriman lengkap
 faq:
-  - tanya: Format file desain apa yang diterima?
-    jawab: Kami menerima file gambar seperti JPG dan PNG, serta file desain seperti PDF, AI, atau CDR. Semakin tinggi resolusinya, semakin tajam hasil cetaknya.
-  - tanya: Saya belum punya desain, apakah bisa dibantu?
-    jawab: Bisa. Kirimkan logo, teks, atau ide yang Anda inginkan. Kami bantu merapikannya menjadi desain sederhana dan mengirim mockup untuk Anda setujui.
-  - tanya: Apakah bisa pesan hanya 1 pcs?
-    jawab: Bisa. Cover ban serep custom print bisa dipesan mulai 1 pcs. Untuk pesanan 10 pcs atau lebih dengan desain yang sama, tersedia harga paket komunitas.
-  - tanya: Kapan cover mulai dicetak?
-    jawab: Cover dicetak setelah Anda menyetujui mockup desain dan pembayaran dikonfirmasi. Perkiraan waktu pengerjaan kami informasikan saat konfirmasi pesanan.
-  - tanya: Apakah harga sudah termasuk ongkos kirim?
-    jawab: Belum. Ongkos kirim dihitung sesuai alamat dan ekspedisi pilihan Anda, lalu kami informasikan bersama total pembayaran.
+  - tanya: File seperti apa yang dibutuhkan untuk custom print cover ban serep?
+    jawab: File beresolusi tinggi lebih baik, misalnya PNG minimal 2000 piksel, PDF, atau file vektor (AI/SVG). Bila Anda hanya punya ide atau sketsa, kirim saja; kami bantu merapikannya menjadi desain siap cetak.
+  - tanya: Apakah saya bisa melihat hasilnya sebelum dicetak?
+    jawab: Bisa. Kami mengirim mockup desain di atas cover lewat WhatsApp. Cover baru dicetak setelah Anda menyetujui mockup tersebut.
+  - tanya: Kenapa harga yang tertulis adalah harga mulai?
+    jawab: Harga final bergantung pada ukuran ring dan kerumitan desain. Rp 999.000 adalah harga untuk ring terkecil; harga untuk pesanan Anda kami kirim lewat WhatsApp sebelum pembayaran.
+  - tanya: Apakah boleh mencetak logo merek atau karakter milik pihak lain?
+    jawab: Kami hanya mencetak desain milik Anda sendiri atau yang sudah Anda kantongi izinnya. Untuk logo perusahaan, pastikan Anda berwenang menggunakannya.
 terkait:
   - spare-tire-cover
   - car-cover
 ---
 
-## Desain apa saja yang bisa dicetak?
+## Desain Anda, dibuat dengan rapi
 
-Hampir semua desain bisa dicetak: logo usaha, nama dan logo komunitas, foto keluarga atau hewan peliharaan, ilustrasi, maupun motif favorit Anda. Desain dicetak full color pada permukaan depan cover ban serep.
+Monogram pemilik, lambang klub, atau logo perusahaan: apa pun desainnya, kami cetak full color di atas cover ban serep premium dengan bahan kulit sintetis tebal dan jahitan ganda.
 
-## Alur pemesanan custom print
+## Mockup sebelum dicetak
 
-1. **Kirim desain** lewat WhatsApp, beserta ukuran ban serep dan jumlah pesanan.
-2. **Cek mockup**: kami kirim pratinjau desain di atas cover.
-3. **Setujui dan bayar**: cover dicetak setelah mockup disetujui.
-4. **Dikirim**: cover dijahit, dikemas, lalu dikirim ke alamat Anda.
+Setiap pesanan dimulai dengan mockup. Anda melihat posisi, ukuran, dan warna desain di atas cover lewat WhatsApp, dan cover baru dicetak setelah Anda setuju. Revisi kecil pada tahap ini tidak dikenakan biaya.
 
-## Tips agar hasil cetak tajam
+## Cara memesan
 
-Gunakan file dengan resolusi tinggi, hindari teks yang terlalu kecil, dan sisakan ruang di bagian tepi karena area tersebut melengkung mengikuti bentuk ban. Baca juga panduan kami tentang menyiapkan desain cover ban serep di blog.
+Pilih ukuran ring dan jumlah pada form pesanan, kirim pesan WhatsApp yang sudah terisi, lalu lampirkan file desain atau ide Anda. Kami kirim mockup dan harga final sebelum produksi.

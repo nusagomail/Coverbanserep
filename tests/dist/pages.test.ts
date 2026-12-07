@@ -8,7 +8,6 @@ const WA = 'a[href*="wa.me/6285186800193"]';
 
 const slugs: Record<string, string> = {
   'car-cover': 'cover-mobil',
-  'motorcycle-cover': 'cover-motor',
   'spare-tire-cover': 'cover-ban-serep',
   'custom-print-spare-tire-cover': 'cover-ban-serep-custom-print',
 };
@@ -58,8 +57,8 @@ function singleLanguagePost(rel: string): boolean {
 }
 
 describe('pages', () => {
-  it('builds all 19 core pages', () => {
-    expect(expected).toHaveLength(19);
+  it('builds all 17 core pages', () => {
+    expect(expected).toHaveLength(17);
     const all = html();
     for (const f of expected) expect(all, f).toContain(f);
   });
@@ -172,23 +171,37 @@ describe('pages', () => {
     }
   });
 
-  it('product pages show a price list and a pre-filled WhatsApp order link', () => {
+  it('product pages show only starting prices and a pre-filled WhatsApp order link', () => {
+    const fromPrices: Record<string, number> = {
+      'cover-mobil': 1399000,
+      'car-cover': 1399000,
+      'cover-ban-serep': 799000,
+      'spare-tire-cover': 799000,
+      'cover-ban-serep-custom-print': 999000,
+      'custom-print-spare-tire-cover': 999000,
+    };
+    const allowed = new Set(['Rp 1.399.000', 'Rp 799.000', 'Rp 999.000']);
     for (const f of productFiles) {
       const doc = loadHtml(f);
-      const rows = doc.querySelectorAll('main table tbody tr');
-      expect(rows.length, f).toBeGreaterThan(0);
-      for (const r of rows) expect(r.text, f).toMatch(/Rp \d{1,3}(\.\d{3})+/);
+      const slug = f.split('/').at(-2)!;
+      const own = `Rp ${fromPrices[slug]!.toLocaleString('id-ID')}`;
+      const main = doc.querySelector('main')!.text;
+      expect(main, f).toContain(own);
+      // Only "from" prices appear: no per-size price list.
+      for (const m of main.matchAll(/Rp \d{1,3}(?:\.\d{3})+/g)) expect(allowed.has(m[0]), `${f}: ${m[0]}`).toBe(true);
+      expect(doc.querySelector('main table'), f).toBeNull();
       const order = doc.querySelector('a[data-order-link]');
       expect(order, f).toBeTruthy();
       const text = new URL(order!.getAttribute('href')!).searchParams.get('text') ?? '';
-      expect(text, f).toMatch(f.startsWith('en/') ? /I would like to order \*.+\*/ : /saya ingin memesan \*.+\*/);
-      expect(text, f).toMatch(/Rp \d/);
+      expect(text, f).toMatch(f.startsWith('en/') ? /I would like to order \*.+\* \(from Rp / : /saya ingin memesan \*.+\* \(mulai Rp /);
+      expect(text, f).toContain(own);
       const offers = doc
         .querySelectorAll('script[type="application/ld+json"]')
         .map((b) => JSON.parse(b.text))
         .find((d) => d['@type'] === 'Product')?.offers;
       expect(offers?.priceCurrency, f).toBe('IDR');
-      expect(offers?.lowPrice, f).toBeGreaterThan(0);
+      expect(offers?.lowPrice, f).toBe(fromPrices[slug]);
+      expect(offers, f).not.toHaveProperty('highPrice');
     }
   });
 

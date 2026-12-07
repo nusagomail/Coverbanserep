@@ -5,8 +5,8 @@ import { getPosts, postSlug } from './content';
 import { getSiteUrl } from './site';
 
 const feed = {
-  id: { title: 'Blog Multicover', description: 'Tips memilih dan merawat cover mobil, cover motor, dan cover ban serep dari Multicover.' },
-  en: { title: 'Multicover Blog', description: 'Tips on choosing and caring for car, motorcycle and spare tire covers from Multicover.' },
+  id: { title: 'Blog Multicover', description: 'Panduan memilih dan merawat cover mobil premium dan cover ban serep dari Multicover.' },
+  en: { title: 'Multicover Blog', description: 'Guides to choosing and caring for premium car covers and spare tire covers from Multicover.' },
 };
 
 /** RSS feed of published posts for a locale, with absolute links. */

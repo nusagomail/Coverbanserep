@@ -6,13 +6,13 @@ const waText = async (loc: import('@playwright/test').Locator) =>
 
 test('product page asks about the product on WhatsApp', async ({ page }) => {
   await page.goto('/produk/cover-mobil/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cover Mobil');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cover Mobil Premium');
 
-  const ask = page.locator(`main ${WA}`, { hasText: 'Tanya Cover Mobil' }).first();
+  const ask = page.locator(`main ${WA}`, { hasText: 'Tanya Cover Mobil Premium' }).first();
   await expect(ask).toBeVisible();
   await expect(ask).toHaveAttribute('target', '_blank');
   await expect(ask).toHaveAttribute('rel', 'noopener noreferrer');
-  expect(await waText(ask)).toContain('*Cover Mobil*');
+  expect(await waText(ask)).toContain('*Cover Mobil Premium*');
 
   // Hero image is the LCP candidate: eager + high priority.
   const hero = page.locator('main figure img').first();
@@ -20,25 +20,25 @@ test('product page asks about the product on WhatsApp', async ({ page }) => {
   await expect(hero).toHaveAttribute('fetchpriority', 'high');
 });
 
-test('order builder updates price, subtotal and the WhatsApp message', async ({ page }) => {
+test('order builder updates the WhatsApp message and shows only the starting price', async ({ page }) => {
   await page.goto('/produk/cover-mobil/');
   const box = page.locator('[data-order]');
   const link = box.locator('[data-order-link]');
 
-  expect(await waText(link)).toContain('City car / Hatchback – Standar (Rp 185.000)');
+  await expect(box).toContainText('Mulai Rp 1.399.000');
+  expect(await waText(link)).toContain('- Ukuran: Sedan / Hatchback');
 
-  await box.locator('label', { hasText: 'MPV / SUV – Premium Waterproof' }).click();
+  await box.locator('label', { hasText: 'SUV besar / Double cabin' }).click();
   await box.locator('label', { hasText: 'Hitam' }).click();
   await box.getByRole('button', { name: 'Tambah jumlah' }).click();
 
-  await expect(box.locator('[data-order-price]')).toHaveText('Rp 375.000');
-  await expect(box.locator('[data-order-subtotal]')).toHaveText('Rp 750.000');
   const msg = await waText(link);
-  expect(msg).toContain('saya ingin memesan *Cover Mobil*');
-  expect(msg).toContain('- Varian: MPV / SUV – Premium Waterproof (Rp 375.000)');
+  expect(msg).toContain('saya ingin memesan *Cover Mobil Premium* (mulai Rp 1.399.000)');
+  expect(msg).toContain('- Ukuran: SUV besar / Double cabin');
   expect(msg).toContain('- Warna: Hitam');
   expect(msg).toContain('- Jumlah: 2');
-  expect(msg).toContain('- Estimasi subtotal: Rp 750.000');
+  expect(msg).toContain('- Mobil saya (merek, tipe, tahun):');
+  expect(msg).toContain('Mohon info harga final');
 
   await box.getByRole('spinbutton', { name: 'Jumlah' }).fill('0');
   await box.getByRole('spinbutton', { name: 'Jumlah' }).blur();
@@ -48,58 +48,64 @@ test('order builder updates price, subtotal and the WhatsApp message', async ({ 
 test('custom print order asks the customer to send a design', async ({ page }) => {
   await page.goto('/en/products/custom-print-spare-tire-cover/');
   const msg = await waText(page.locator('[data-order-link]'));
-  expect(msg).toContain('I would like to order *Custom Printed Spare Tire Cover*');
+  expect(msg).toContain('I would like to order *Custom Printed Spare Tire Cover* (from Rp 999.000)');
   expect(msg).toContain('I will send my design/logo in this chat.');
 });
 
 test('english product page uses the english name in WhatsApp text', async ({ page }) => {
   await page.goto('/en/products/car-cover/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Car Cover');
-  const ask = page.locator(`main ${WA}`, { hasText: 'Ask about Car Cover' }).first();
-  expect(await waText(ask)).toContain("I'm interested in *Car Cover*");
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Premium Car Cover');
+  const ask = page.locator(`main ${WA}`, { hasText: 'Ask about the Premium Car Cover' }).first();
+  expect(await waText(ask)).toContain("I'm interested in *Premium Car Cover*");
 });
 
 test('breadcrumb and related products navigate', async ({ page }) => {
   await page.goto('/produk/cover-mobil/');
   const crumb = page.getByRole('navigation', { name: 'Jejak halaman' });
-  await expect(crumb.locator('[aria-current="page"]')).toHaveText('Cover Mobil');
+  await expect(crumb.locator('[aria-current="page"]')).toHaveText('Cover Mobil Premium');
   await crumb.getByRole('link', { name: 'Produk' }).click();
   await expect(page).toHaveURL(/\/produk\/$/);
 
   await page.goto('/produk/cover-mobil/');
-  await page.locator('main').getByRole('link', { name: 'Cover Ban Serep', exact: true }).click();
+  await page.locator('main').getByRole('link', { name: 'Cover Ban Serep Premium', exact: true }).click();
   await expect(page).toHaveURL(/\/produk\/cover-ban-serep\/$/);
 });
 
 test('language switcher keeps the same product', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/produk/cover-motor/');
+  await page.goto('/produk/cover-ban-serep/');
   await page.locator('header nav[aria-label="Bahasa"] a[hreflang="en"]:visible').click();
-  await expect(page).toHaveURL(/\/en\/products\/motorcycle-cover\/$/);
+  await expect(page).toHaveURL(/\/en\/products\/spare-tire-cover\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('home lists all products with prices and cards are fully clickable', async ({ page }) => {
+test('home lists the collection with starting prices', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jual Cover Mobil dan Motor yang Pas di Kendaraan Anda');
-  const cards = page.locator('main article').filter({ has: page.locator('a[href^="/produk/"]') });
-  await expect(cards).toHaveCount(4);
-  for (const c of await cards.all()) await expect(c).toContainText(/Mulai\s*Rp \d/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cover mobil premium, dijahit mengikuti pola mobil Anda');
+  const rows = page.locator('#koleksi li');
+  await expect(rows).toHaveCount(3);
+  for (const [i, price] of ['Rp 1.399.000', 'Rp 799.000', 'Rp 999.000'].entries()) {
+    await expect(rows.nth(i)).toContainText(`Mulai ${price}`);
+  }
+  await rows.nth(1).getByRole('link', { name: 'Cover Ban Serep Premium', exact: true }).click();
+  await expect(page).toHaveURL(/\/produk\/cover-ban-serep\/$/);
+});
 
-  // Clicking the card's image area (not the title) still opens the product.
-  const card = cards.filter({ hasText: 'Cover Motor' });
+test('collection page cards are fully clickable', async ({ page }) => {
+  await page.goto('/produk/');
+  const card = page.locator('main article').filter({ hasText: 'Custom Print Cover Ban Serep' });
   await card.scrollIntoViewIfNeeded();
   const box = (await card.locator('img').boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 3);
-  await expect(page).toHaveURL(/\/produk\/cover-motor\/$/);
+  await expect(page).toHaveURL(/\/produk\/cover-ban-serep-custom-print\/$/);
 });
 
 test('home lists the latest articles', async ({ page }) => {
   await page.goto('/en/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Car and Motorcycle Covers That Fit Your Vehicle');
-  await expect(page.getByRole('heading', { name: 'Tips & guides' })).toHaveCount(1);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Premium car covers, tailored to the pattern of your car');
+  await expect(page.getByRole('heading', { name: 'Guides', exact: true })).toHaveCount(1);
   await expect(
-    page.getByRole('link', { name: 'How to choose the right car cover size for a snug fit' }),
+    page.getByRole('link', { name: 'How to choose a car cover size that sits neatly on the body' }),
   ).toHaveAttribute('href', '/en/blog/how-to-choose-car-cover-size/');
   await expect(page.locator('.yt')).toHaveCount(0);
 });

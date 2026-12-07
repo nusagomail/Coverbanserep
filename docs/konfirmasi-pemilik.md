@@ -14,24 +14,23 @@ Nilai berikut **masih disalin dari Multitangki** sebagai pengisi sementara dan w
 - [ ] Kota produksi: teks "dijahit di Bogor" muncul di beranda, halaman Tentang, dan data terstruktur. Benar?
 - [ ] Domain final (contoh di dokumentasi: `multicover.id`).
 
-## Harga dan varian (semua produk)
+## Harga dan produk
 
-Semua harga adalah **contoh yang dianggap wajar**, belum harga resmi:
+Situs hanya menampilkan harga mulai, sesuai arahan pemilik:
 
-- [ ] Cover mobil: standar Rp 185.000 / 215.000 / 245.000; premium waterproof Rp 295.000 / 335.000 / 375.000 / 425.000.
-- [ ] Cover motor: Rp 85.000 – Rp 175.000 (6 varian, dari matic kecil sampai motor besar/touring).
-- [ ] Cover ban serep: Rp 95.000 (ring 14–15) / 110.000 (ring 16) / 125.000 (ring 17–18).
-- [ ] Cover ban serep custom print: Rp 165.000 / 185.000 / 205.000; paket komunitas Rp 145.000/pcs.
-- [ ] Nama bahan (polyester, premium waterproof berlapis, dll.) dan pilihan warna tiap produk.
-- [ ] Apakah ukuran custom (di luar varian) dilayani? Saat ini teks menyarankan bertanya via WhatsApp.
+- [x] Cover Mobil Premium mulai Rp 1.399.000; Cover Ban Serep Premium mulai Rp 799.000; Custom Print Cover Ban Serep mulai Rp 999.000.
+- [ ] Pilihan ukuran cover mobil (Sedan / Hatchback, SUV / MPV, SUV besar / Double cabin, Mobil sport & klasik): sesuai?
+- [ ] Pilihan ring cover ban serep (15–16, 17–18, 19–20): sesuai?
+- [ ] Nama dan klaim bahan: cover mobil "bahan luar berlapis, bernapas, lapisan dalam lembut", cover ban serep "kulit sintetis tebal, jahitan ganda, piping". Benar?
+- [ ] Pilihan warna: cover mobil (Hijau botol, Abu graphite, Hitam, Silver); cover ban serep (Hitam, Cokelat cognac, Abu graphite).
+- [ ] "Pola mengikuti model mobil": apakah setiap cover benar-benar dibuat per model, atau per kelompok ukuran?
 
 ## Custom print
 
 - [ ] Metode cetak (saat ini disebut "cetak full color", tanpa menyebut teknik tertentu).
-- [ ] Minimum order paket komunitas (saat ini min. 10 pcs, desain sama).
-- [ ] Mockup desain gratis dan dikirim sebelum cetak: benar?
-- [ ] Bantuan merapikan logo/teks sederhana: benar, dan gratis?
-- [ ] Estimasi waktu produksi custom print (belum disebut angka pasti).
+- [ ] Mockup sebelum cetak, dan "revisi kecil pada tahap ini tidak dikenakan biaya": benar?
+- [ ] Bantuan merapikan logo, monogram, dan tata letak teks: benar, dan gratis?
+- [ ] Bisa dipesan mulai 1 pcs: benar?
 
 ## Lain-lain
 

@@ -13,19 +13,20 @@ const d = t(locale);
 const keys: PageKey[] = ['home', 'products', 'about', 'blog', 'contact'];
 const produk = await getProduk(locale);
 const year = new Date().getFullYear();
-const heading = 'mb-4 text-sm font-bold text-panel-muted';
+const heading = 'mb-4 text-sm font-semibold text-panel-muted';
 const big = {
-  id: 'Lindungi kendaraan Anda, dari atap sampai ban serep.',
-  en: 'Protect your vehicle, from the roof to the spare tire.',
+  id: 'Dijahit untuk mobil Anda, dari kap mesin sampai ban serep.',
+  en: 'Tailored to your car, from the bonnet to the spare wheel.',
 }[locale];
 ---
-<footer class="mt-auto px-2 pb-2 sm:px-3 sm:pb-3">
-  <div class="weave overflow-hidden rounded-[2rem] bg-panel text-panel-text">
-    <div class="container-site border-b border-panel-border pt-14 pb-10">
-      <p class="max-w-3xl text-3xl font-extrabold leading-[1.1] sm:text-5xl">{big}</p>
-      <WaButton locale={locale} variant="lime" class="mt-8" />
+<footer class="panel mt-auto">
+  <div>
+    <div class="container-site pt-16 pb-12 sm:pt-20">
+      <p class="max-w-3xl font-serif text-[2rem] leading-[1.1] sm:text-5xl">{big}</p>
+      <WaButton locale={locale} variant="brass" class="mt-9" />
+      <div class="seam mt-14" aria-hidden="true"></div>
     </div>
-    <div class="container-site grid gap-10 pt-12 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+    <div class="container-site grid gap-10 pt-2 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
       <div class="sm:col-span-2 lg:col-span-4">
         <a href={pagePath('home', locale)} class="inline-block text-panel-text" aria-label={`Multicover — ${d.nav.home}`}>
           <Logo class="h-8 w-auto" />
@@ -37,7 +38,7 @@ const big = {
         <h2 class={heading}>{d.nav.products}</h2>
         <ul class="space-y-2.5 text-sm">
           {produk.map((p) => (
-            <li><a href={productPath(p.data.slug, locale)} class="hover:text-lime">{p.data.nama}</a></li>
+            <li><a href={productPath(p.data.slug, locale)} class="hover:text-brass-bright">{p.data.nama}</a></li>
           ))}
         </ul>
       </nav>
@@ -47,7 +48,7 @@ const big = {
         <dl class="space-y-4 text-sm">
           <div>
             <dt class="sr-only">{d.buttons.call}</dt>
-            <dd><a href={bisnis.teleponHref} class="text-base font-bold tabular-nums underline decoration-panel-border underline-offset-4 hover:text-lime hover:decoration-lime">{bisnis.teleponTampil}</a></dd>
+            <dd><a href={bisnis.teleponHref} class="text-base font-semibold tabular-nums underline decoration-panel-border underline-offset-4 hover:decoration-brass-bright">{bisnis.teleponTampil}</a></dd>
           </div>
           <div>
             <dt class="sr-only">{d.footer.address}</dt>
@@ -68,7 +69,7 @@ const big = {
         <h2 class={heading}>{d.footer.pages}</h2>
         <ul class="space-y-2.5 text-sm">
           {keys.map((k) => (
-            <li><a href={pagePath(k, locale)} class="hover:text-lime">{d.nav[k]}</a></li>
+            <li><a href={pagePath(k, locale)} class="hover:text-brass-bright">{d.nav[k]}</a></li>
           ))}
         </ul>
       </nav>
