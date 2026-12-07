@@ -133,11 +133,11 @@ di file tersebut. Kata kunci pendukung dipakai secara alami di isi halaman, tida
 ## Deploy ke Cloudflare (Workers Builds)
 
 - [ ] Cloudflare Dashboard → **Workers & Pages** → **Create** → **Import a repository**, pilih repo
-      `nusagomail/coverbanserep.id` dan pilih branch produksi (misalnya `main`).
+      `nusagomail/Coverbanserep` dan pilih branch produksi (misalnya `main`).
 - [ ] Build command: `npm run build`
 - [ ] Deploy command: `npx wrangler deploy`
 - [ ] Variabel lingkungan build:
-  - `SITE_URL=https://multicover.<subdomain>.workers.dev` (setel sebagai **Build variable** di Workers Builds;
+  - `SITE_URL=https://coverbanserep.<subdomain>.workers.dev` (setel sebagai **Build variable** di Workers Builds;
     variabel runtime tidak berpengaruh karena nilainya dibaca saat build)
   - (opsional) `CF_ANALYTICS_TOKEN=<token Cloudflare Web Analytics>`
 - [ ] Simpan dan jalankan deploy. Buka URL `workers.dev`, cek beberapa halaman dan tombol WhatsApp.
