@@ -1,0 +1,34 @@
+---
+import Img from './Img.astro';
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { productPath } from '../i18n/routes';
+import { rupiah, type ProdukEntry } from '../lib/content';
+
+interface Props { entry: ProdukEntry; locale: Locale; headingLevel?: 'h2' | 'h3' }
+const { entry, locale, headingLevel: Heading = 'h3' } = Astro.props;
+const { data } = entry;
+const d = t(locale);
+const img = data.gambar[0];
+const href = productPath(data.slug, locale);
+---
+<article class="group relative flex flex-col">
+  <div class="aspect-[4/3] overflow-hidden rounded-(--radius-card) bg-surface-2">
+    <Img
+      src={img.src}
+      alt=""
+      widths={[320, 480, 640]}
+      sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+      class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+    />
+  </div>
+  <Heading class="mt-5 text-2xl leading-tight">
+    <a href={href} class="after:absolute after:inset-0 after:content-['']">{data.nama}</a>
+  </Heading>
+  <p class="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-muted">{data.ringkasan}</p>
+  <span class="min-h-4 flex-1" aria-hidden="true"></span>
+  <p class="mt-auto flex items-baseline justify-between gap-4 border-t border-border pt-4">
+    <span class="text-sm text-muted">{d.product.from} <span class="price text-xl text-text">{rupiah(data.hargaMulai)}</span></span>
+    <span class="text-sm font-semibold underline decoration-accent underline-offset-[6px] transition-[text-underline-offset] group-hover:underline-offset-[3px]" aria-hidden="true">{d.buttons.readMore}</span>
+  </p>
+</article>

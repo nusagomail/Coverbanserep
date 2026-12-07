@@ -1,0 +1,83 @@
+import { bisnis } from '../data/bisnis';
+
+export const id = {
+  meta: { skipToContent: 'Lewati ke konten utama' },
+  nav: {
+    home: 'Beranda',
+    products: 'Produk',
+    about: 'Tentang Kami',
+    contact: 'Kontak',
+    blog: 'Blog',
+    privacy: 'Kebijakan Privasi',
+    main: 'Navigasi utama',
+    openMenu: 'Buka menu',
+    closeMenu: 'Tutup menu',
+    breadcrumb: 'Jejak halaman',
+  },
+  buttons: {
+    whatsapp: 'Order via WhatsApp',
+    viewProducts: 'Lihat Produk',
+    readMore: 'Lihat Detail',
+    call: 'Telepon',
+  },
+  content: {
+    playVideo: 'Putar video',
+    videoTitle: 'Video',
+    toc: 'Daftar Isi',
+    pagination: 'Navigasi halaman',
+    prev: 'Sebelumnya',
+    next: 'Berikutnya',
+    page: 'Halaman',
+    ctaTitle: 'Kirim ukuran ban Anda',
+    ctaText: 'Kirim kode ukuran di dinding ban serep Anda lewat WhatsApp. Kami pastikan ukuran dan harga final sebelum cover dibuat.',
+    ctaTextProduct: 'Pesan {product} lewat WhatsApp. Kirim tipe mobil dan kode ukuran ban, kami pastikan ukuran dan harga finalnya.',
+  },
+  theme: {
+    light: 'Mode terang',
+    dark: 'Mode gelap',
+    toggle: 'Ganti tema',
+  },
+  language: {
+    label: 'Bahasa',
+    id: 'Bahasa Indonesia',
+    en: 'English',
+  },
+  product: {
+    from: 'Mulai',
+    uses: 'Cocok untuk',
+    features: 'Bahan dan detail',
+    sizes: 'Pilihan ukuran',
+    variant: 'Ukuran',
+    color: 'Warna',
+    qty: 'Jumlah',
+    order: 'Pesan via WhatsApp',
+    orderTitle: 'Buat pesanan',
+    orderNote: 'Pilih ukuran, warna, dan jumlah. Pesan terisi otomatis di WhatsApp, lalu kami konfirmasi harga final sesuai ukuran ban Anda.',
+    shippingNote: 'Harga mulai, belum termasuk ongkos kirim. Harga final dikonfirmasi lewat WhatsApp sesuai ukuran ban.',
+    prepare: 'Info yang perlu dikirim',
+    orderFlow: 'Cara pesan',
+    faq: 'Pertanyaan umum',
+    relatedProducts: 'Koleksi lainnya',
+    relatedArticles: 'Artikel terkait',
+  },
+  footer: {
+    tagline: `Cover ban serep premium dan custom print untuk SUV dan jip. Dibuat di ${bisnis.produksi}, dikirim ke seluruh Indonesia.`,
+    pages: 'Halaman',
+    hours: 'Jam Operasional',
+    serviceArea: 'Pengiriman',
+    serviceAreaValue: 'Seluruh Indonesia',
+    workshop: 'Produksi',
+    workshopValue: bisnis.produksi,
+    address: 'Alamat',
+    contact: 'Kontak',
+    rights: 'Hak cipta dilindungi.',
+  },
+  notFound: {
+    title: 'Halaman Tidak Ditemukan',
+    text: 'Maaf, halaman yang Anda cari tidak ada atau sudah dipindahkan.',
+    backHome: 'Kembali ke Beranda',
+  },
+} as const;
+
+type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };
+export type Dict = Widen<typeof id>;

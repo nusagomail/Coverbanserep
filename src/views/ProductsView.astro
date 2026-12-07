@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Cta from '../components/Cta.astro';
+import { t, type Locale } from '../i18n/ui';
+import { pagePath, productPath } from '../i18n/routes';
+import { getProduk, rupiah } from '../lib/content';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+
+const copy = {
+  id: {
+    title: 'Koleksi Cover Ban Serep dan Harga Mulai | coverbanserep.id',
+    description:
+      'Koleksi cover ban serep coverbanserep.id: cover ban serep premium mulai Rp 799.000 dan custom print cover ban serep mulai Rp 999.000.',
+    h1: 'Koleksi cover ban serep',
+    lead: 'Koleksi cover ban serep coverbanserep.id terdiri dari dua produk dengan bahan dan jahitan yang sama: cover polos premium dan cover dengan cetakan desain Anda sendiri. Pilih produk untuk melihat ukuran dan warna, lalu pesan lewat WhatsApp.',
+    summary: 'Harga mulai',
+    product: 'Produk',
+    from: 'Harga mulai',
+    other: 'Harga final menyesuaikan ukuran ban serep Anda dan kami konfirmasi lewat WhatsApp sebelum pembayaran. Ukuran ban Anda di luar ring 15 sampai 20? Tanyakan saja.',
+  },
+  en: {
+    title: 'Spare Tire Cover Collection and Starting Prices | coverbanserep.id',
+    description:
+      'The coverbanserep.id spare tire cover collection: premium spare tire covers from Rp 799,000 and custom printed spare tire covers from Rp 999,000.',
+    h1: 'The spare tire cover collection',
+    lead: 'The coverbanserep.id spare tire cover collection is two products with the same material and stitching: a premium plain cover and a cover printed with your own design. Choose one to see sizes and colours, then order on WhatsApp.',
+    summary: 'Starting prices',
+    product: 'Product',
+    from: 'Starting price',
+    other: 'The final price depends on your spare tire size, and we confirm it on WhatsApp before payment. Is your tire outside the 15 to 20 inch range? Just ask.',
+  },
+}[locale];
+
+const produk = await getProduk(locale);
+const path = pagePath('products', locale);
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  { name: d.nav.products, path },
+];
+---
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  path={path}
+  alternates={{ id: pagePath('products', 'id'), en: pagePath('products', 'en') }}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead} />
+
+  <div class="container-site pb-20 sm:pb-28">
+    <ul class="grid gap-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+      {produk.map((p) => <li class="grid"><ProductCard entry={p} locale={locale} headingLevel="h2" /></li>)}
+    </ul>
+
+    <section aria-labelledby="ringkasan" class="mt-24 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <h2 id="ringkasan" class="text-[2rem] leading-[1.1] sm:text-[2.5rem]">{copy.summary}</h2>
+        <p class="mt-5 max-w-md leading-relaxed text-muted">{copy.other}</p>
+      </div>
+      <table class="w-full self-start text-left">
+        <thead>
+          <tr class="border-b border-border text-sm text-muted">
+            <th scope="col" class="py-3 font-medium">{copy.product}</th>
+            <th scope="col" class="py-3 text-right font-medium">{copy.from}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border border-b border-border">
+          {produk.map((p) => (
+            <tr>
+              <th scope="row" class="py-5 pr-4 font-normal">
+                <a href={productPath(p.data.slug, locale)} class="wide text-xl hover:underline hover:decoration-accent hover:decoration-1 hover:underline-offset-4">{p.data.nama}</a>
+              </th>
+              <td class="price py-5 text-right text-xl whitespace-nowrap">{rupiah(p.data.hargaMulai)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <div class="container-site pb-20 sm:pb-28">
+    <Cta locale={locale} />
+  </div>
+</BaseLayout>
