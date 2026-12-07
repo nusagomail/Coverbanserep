@@ -8,8 +8,8 @@ file produk di `src/content/produk/` (tidak tampil di situs).
 
 Nilai berikut **masih disalin dari Multitangki** sebagai pengisi sementara dan wajib diganti:
 
-- [ ] Nomor WhatsApp untuk order (`waNumber`, `teleponTampil`). Semua tombol "Order via WhatsApp" memakai nomor ini.
-- [ ] Alamat lengkap (jalan, kecamatan, kota, provinsi, kode pos) dan koordinat bila ada.
+- [x] Nomor WhatsApp untuk order (`waNumber`, `teleponTampil`): sama dengan Multitangki, +62 851-8680-0193. Semua tombol "Order via WhatsApp" memakai nomor ini.
+- [x] Alamat: sama dengan Multitangki, Jl. Intan 1, Cidokom, Gunung Sindur, Kabupaten Bogor, Jawa Barat. (Kode pos dan koordinat bisa ditambahkan bila ada.)
 - [ ] Jam operasional (saat ini Senin–Sabtu 08.00–17.00).
 - [ ] Kota produksi: teks "dijahit di Bogor" muncul di beranda, halaman Tentang, dan data terstruktur. Benar?
 - [ ] Domain final (contoh di dokumentasi: `coverbanserep.id`).
