@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: harga mulai, bahan, pilihan ring, warna, dan potongan kamera mundur masih contoh; mohon dicek pemilik.
+# TODO-KONFIRMASI: harga mulai, bahan, pilihan ukuran (S–XL menurut diameter ban), warna, dan potongan kamera mundur masih contoh; mohon dicek pemilik.
 kunci: spare-tire-cover
 slug: cover-ban-serep-premium
 nama: Cover Ban Serep Premium
@@ -7,7 +7,7 @@ namaAlternatif: Premium Spare Tire Cover
 urutan: 1
 hargaMulai: 799000
 ringkasan: Cover ban serep premium dari kulit sintetis tebal dengan jahitan ganda, dibuat pas mengikuti ukuran ban serep di pintu belakang SUV dan jip Anda. Melindungi karet dan velg dari sinar matahari, debu, dan lumpur, sekaligus membuat bagian belakang mobil tampak bersih dan tegas.
-deskripsiMeta: Cover ban serep premium kulit sintetis tebal, jahitan ganda, pas untuk ring 15 sampai 20 inci. Mulai Rp 799.000. Order via WhatsApp.
+deskripsiMeta: Cover ban serep premium kulit sintetis tebal, jahitan ganda, pas ukuran ban, dari Jimny sampai Wrangler Rubicon. Mulai Rp 799.000. Order via WhatsApp.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/utama.svg
     alt: Ilustrasi cover ban serep premium hitam dengan jahitan ganda dan pinggiran grafit pada pintu belakang SUV
@@ -24,12 +24,18 @@ fitur:
   - Tali elastis dan pengunci di belakang agar tidak bergeser di jalan
   - Potongan untuk kamera mundur atau lampu rem ketiga bila diperlukan
 varian:
-  - nama: Ring 15–16
-    catatan: Jimny, Terios, Rush, dan SUV kompak
-  - nama: Ring 17–18
-    catatan: Wrangler, Bronco, Pajero, dan off-roader menengah
-  - nama: Ring 19–20
-    catatan: Defender, G-Class, dan SUV besar
+  - nama: Ukuran S
+    catatan: "Ban hingga 700 mm: Jimny, Katana, Escudo, Rush dan Terios 2006–2017"
+    diameterMaks: 700
+  - nama: Ukuran M
+    catatan: "Ban 701–760 mm: Grand Vitara dan ban AT sedikit lebih besar"
+    diameterMaks: 760
+  - nama: Ukuran L
+    catatan: "Ban 761–820 mm: Wrangler Sport dan Sahara, Defender, G-Class"
+    diameterMaks: 820
+  - nama: Ukuran XL
+    catatan: "Ban 821–900 mm: Wrangler Rubicon dan ban 33 inci"
+    diameterMaks: 900
 warna:
   - Hitam
   - Grafit
@@ -62,4 +68,4 @@ Kulit sintetis tebal menahan sinar matahari, hujan, debu, dan cipratan lumpur. J
 
 ## Cara memesan
 
-Pilih ukuran ring, warna, dan jumlah pada form pesanan, lalu kirim pesan WhatsApp yang sudah terisi. Sertakan kode ukuran ban serep dan tipe mobil; kami konfirmasi ukuran dan harga final sebelum cover dibuat.
+Pilih mobil atau kode ukuran ban pada form pesanan agar ukuran cover terpilih otomatis, tentukan warna dan jumlah, lalu kirim pesan WhatsApp yang sudah terisi; kami konfirmasi ukuran dan harga final sebelum cover dibuat.

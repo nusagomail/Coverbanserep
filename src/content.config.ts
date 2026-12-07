@@ -25,7 +25,11 @@ const produk = defineCollection({
       /** Harga mulai (Rupiah). Situs hanya menampilkan harga "mulai"; harga final dikonfirmasi via WhatsApp. */
       hargaMulai: z.number().int().positive(),
       /** Pilihan ukuran/model. Varian pertama tampil terpilih di form pesanan. */
-      varian: z.array(z.object({ nama: z.string(), catatan: z.string().optional() })).min(1),
+      /** Cover sizes, smallest first; each fits tires up to `diameterMaks` mm across (see src/data/ukuran-ban.ts). */
+      varian: z
+        .array(z.object({ nama: z.string(), catatan: z.string().optional(), diameterMaks: z.number().int().positive() }))
+        .min(1)
+        .refine((v) => v.every((x, i) => i === 0 || x.diameterMaks > v[i - 1]!.diameterMaks), 'varian must be sorted by diameterMaks'),
       warna: z.array(z.string()).min(1),
       /** Printed with the customer's own design: the order message asks them to send it. */
       customPrint: z.boolean().default(false),

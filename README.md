@@ -73,10 +73,11 @@ Situs sengaja hanya menampilkan **harga mulai**. Nilainya ada di frontmatter tia
 (`src/content/produk/id/*.md` dan `src/content/produk/en/*.md`; ubah **keduanya** agar sama):
 
 ```yaml
-hargaMulai: 1399000          # rupiah, angka bulat tanpa titik
-varian:                      # pilihan ukuran/model di form pesanan, tanpa harga
-  - nama: SUV / MPV
-    catatan: SUV kompak hingga MPV tujuh penumpang   # opsional
+hargaMulai: 799000           # rupiah, angka bulat tanpa titik
+varian:                      # ukuran cover di form pesanan, tanpa harga, urut dari terkecil
+  - nama: Ukuran S
+    catatan: "Ban hingga 700 mm: Jimny, Katana"   # opsional; pakai tanda kutip bila ada titik dua
+    diameterMaks: 700        # diameter ban terbesar (mm) yang masih pas di ukuran ini
 warna: [Hitam, Grafit]
 customPrint: false           # true = pesan WhatsApp menambahkan catatan "desain dikirim lewat chat"
 ```
@@ -85,6 +86,10 @@ customPrint: false           # true = pesan WhatsApp menambahkan catatan "desain
 manual di `deskripsiMeta`), `llms.txt`, dan data terstruktur (`AggregateOffer` IDR dengan `lowPrice`).
 `npm run test:dist` gagal bila ada harga lain selain harga mulai yang muncul di halaman produk.
 Nomor WhatsApp, alamat, dan jam buka ada di `src/data/bisnis.ts`.
+
+Daftar mobil di form pesanan ada di `src/data/ukuran-ban.ts` (nama mobil dan ukuran ban standarnya). Saat pembeli
+memilih mobil atau kode ban, form menghitung diameter ban (ring × 25,4 + 2 × lebar × profil %) dan memilih ukuran
+cover terkecil yang `diameterMaks`-nya cukup. Ban di atas ukuran terbesar tetap bisa dipesan; pesannya minta dicek dulu.
 
 ## Desain
 

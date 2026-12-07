@@ -26,23 +26,51 @@ test('order builder updates the WhatsApp message and shows only the starting pri
   const link = box.locator('[data-order-link]');
 
   await expect(box).toContainText('Mulai Rp 799.000');
-  expect(await waText(link)).toContain('- Ukuran: Ring 15–16');
+  let msg = await waText(link);
+  expect(msg).toContain('- Mobil (merek, tipe, tahun): ');
+  expect(msg).toContain('- Cover: Ukuran S');
 
-  await box.locator('label', { hasText: 'Ring 19–20' }).click();
+  await box.locator('label', { hasText: 'Ukuran XL' }).click();
   await box.locator('label', { hasText: 'Grafit' }).click();
   await box.getByRole('button', { name: 'Tambah jumlah' }).click();
 
-  const msg = await waText(link);
+  msg = await waText(link);
   expect(msg).toContain('saya ingin memesan *Cover Ban Serep Premium* (mulai Rp 799.000)');
-  expect(msg).toContain('- Ukuran: Ring 19–20');
+  expect(msg).toContain('- Cover: Ukuran XL');
   expect(msg).toContain('- Warna: Grafit');
   expect(msg).toContain('- Jumlah: 2');
-  expect(msg).toContain('- Mobil dan ukuran ban (mis. Jimny 2023, 195/80 R15):');
   expect(msg).toContain('Mohon info harga final');
 
   await box.getByRole('spinbutton', { name: 'Jumlah' }).fill('0');
   await box.getByRole('spinbutton', { name: 'Jumlah' }).blur();
   await expect(box.getByRole('spinbutton', { name: 'Jumlah' })).toHaveValue('1');
+});
+
+test('choosing a car fills the tire size and picks the matching cover', async ({ page }) => {
+  await page.goto('/produk/cover-ban-serep-premium/');
+  const box = page.locator('[data-order]');
+  const link = box.locator('[data-order-link]');
+
+  await box.getByLabel('Mobil', { exact: true }).selectOption({ label: 'Jeep Wrangler JL Rubicon (2018+)' });
+  await expect(box.getByLabel('Lebar')).toHaveValue('285');
+  await expect(box.locator('[data-tire-result]')).toContainText('285/70 R17: diameter ±831 mm, cocok dengan cover Ukuran XL.');
+  await expect(box.getByRole('radio', { name: /Ukuran XL/ })).toBeChecked();
+  let msg = await waText(link);
+  expect(msg).toContain('- Mobil: Jeep Wrangler JL Rubicon (2018+)\n- Ukuran ban: 285/70 R17 (diameter ±831 mm)\n- Cover: Ukuran XL');
+
+  // Changing the tire by hand keeps the car and re-picks the cover.
+  await box.getByLabel('Lebar').selectOption('195');
+  await box.getByLabel('Profil').selectOption('80');
+  await box.getByLabel('Ring').selectOption('15');
+  await expect(box.getByRole('radio', { name: /Ukuran S/ })).toBeChecked();
+  msg = await waText(link);
+  expect(msg).toContain('- Ukuran ban: 195/80 R15 (diameter ±693 mm)');
+
+  // Not sure of the size: ask for a sidewall photo instead.
+  await box.getByLabel(/Belum tahu ukuran ban/).check();
+  await expect(box.getByLabel('Lebar')).toBeDisabled();
+  msg = await waText(link);
+  expect(msg).toContain('- Ukuran ban: belum tahu, foto dinding ban saya kirim di chat ini');
 });
 
 test('custom print order asks the customer to send a design', async ({ page }) => {

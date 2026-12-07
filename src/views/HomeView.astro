@@ -13,6 +13,7 @@ import { getProduk, getPosts, postSlug, rupiah } from '../lib/content';
 import { faqJsonLd, websiteJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { waOrderText } from '../lib/whatsapp';
+import { diameterBan, kodeBan, mobilPreset, ukuranCover } from '../data/ukuran-ban';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -29,19 +30,19 @@ const copy = {
   id: {
     title: 'Cover Ban Serep Premium dan Custom Print | coverbanserep.id',
     description:
-      'Cover ban serep premium mulai Rp 799.000 dan custom print cover ban serep mulai Rp 999.000. Pas untuk ring 15 sampai 20 inci. Order via WhatsApp.',
+      'Cover ban serep premium mulai Rp 799.000 dan custom print cover ban serep mulai Rp 999.000. Ukuran S–XL, Jimny sampai Wrangler. Order via WhatsApp.',
     h1: 'Cover ban serep premium untuk SUV dan jip',
     lead: 'Cover ban serep premium dari kulit sintetis tebal, dijahit ganda dan dibuat pas mengikuti kode ukuran ban Anda. Pilih warna polos, atau cetak desain sendiri. Dikirim ke seluruh Indonesia.',
     viewCollection: 'Lihat produk dan harga',
     specsLabel: 'Spesifikasi',
     specs: [
-      { k: 'Ukuran ring', v: '15–20 inci' },
+      { k: 'Ukuran', v: 'S–XL, ban hingga 900 mm' },
       { k: 'Bahan', v: 'Kulit sintetis tebal' },
       { k: 'Jahitan', v: 'Ganda, dengan piping' },
       { k: 'Custom print', v: 'Mulai 1 pcs' },
     ],
     collectionTitle: 'Dua pilihan cover',
-    collectionLead: 'Harga yang tertera adalah harga mulai untuk ring terkecil. Harga final kami konfirmasi dari kode ukuran ban Anda.',
+    collectionLead: 'Harga yang tertera adalah harga mulai untuk ukuran S. Harga final kami konfirmasi dari kode ukuran ban Anda.',
     sizeTitle: 'Ukuran cover dihitung dari kode di dinding ban',
     sizeLead: 'Cari tulisan seperti ini di sisi ban serep Anda, lalu kirimkan ke kami. Dari kode itu kami menghitung diameter ban, jadi cover pas tanpa perlu Anda mengukur.',
     sizeParts: [
@@ -49,7 +50,7 @@ const copy = {
       { part: '70', text: 'Tinggi dinding ban, 70 persen dari lebarnya.' },
       { part: 'R17', text: 'Diameter velg dalam inci.' },
     ],
-    sizeResult: 'Hasilnya: diameter ban sekitar 803 mm, cocok dengan cover Ring 17–18.',
+    sizeResult: 'Hasilnya: diameter ban sekitar 803 mm, cocok dengan cover ukuran L.',
     sizeLink: 'Baca panduan lengkapnya',
     detailsTitle: 'Detail pengerjaan',
     details: [
@@ -61,20 +62,19 @@ const copy = {
     flowTitle: 'Cara pesan',
     flowLead: 'Seluruh pemesanan berlangsung lewat WhatsApp, dari ukuran sampai nomor resi.',
     flow: [
-      { title: 'Pilih produk', text: 'Tentukan ukuran ring, warna, dan jumlah di halaman produk.' },
-      { title: 'Kirim via WhatsApp', text: 'Pesan sudah terisi. Tambahkan tipe mobil dan kode ukuran ban.' },
+      { title: 'Pilih produk', text: 'Pilih mobil atau kode ban, warna, dan jumlah di halaman produk.' },
+      { title: 'Kirim via WhatsApp', text: 'Pesan sudah terisi lengkap dengan mobil, ukuran ban, dan ukuran cover.' },
       { title: 'Konfirmasi harga final', text: 'Kami hitung ukuran, lalu kirim harga final dan ongkos kirim.' },
       { title: 'Dibuat dan dikirim', text: 'Cover dijahit, diperiksa, dikemas, dan nomor resi dikirim lewat chat.' },
     ],
-    chatCar: 'Pajero Sport 2022, 265/60 R18',
     chatTime: '10.24',
     postsTitle: 'Panduan',
     allPosts: 'Semua artikel',
     faqTitle: 'Pertanyaan umum',
     faq: [
-      { tanya: 'Bagaimana cara memesan cover ban serep di coverbanserep.id?', jawab: 'Pilih produk, tentukan ukuran ring, warna, dan jumlah, lalu tekan tombol pesan. WhatsApp terbuka dengan pesan yang sudah terisi. Tambahkan tipe mobil dan kode ukuran ban, lalu kirim.' },
+      { tanya: 'Bagaimana cara memesan cover ban serep di coverbanserep.id?', jawab: 'Pilih produk, pilih mobil atau kode ukuran ban, warna, dan jumlah, lalu tekan tombol pesan. Ukuran cover terpilih otomatis dan WhatsApp terbuka dengan pesan yang sudah terisi, tinggal kirim.' },
       { tanya: 'Di mana saya menemukan ukuran ban serep?', jawab: 'Di dinding samping ban, berupa kode seperti 265/70 R17. Foto saja tulisan itu dan kirim lewat WhatsApp.' },
-      { tanya: 'Kenapa harga ditulis sebagai harga mulai?', jawab: 'Karena harga bergantung pada diameter ban dan kebutuhan potongan kamera. Harga mulai adalah harga ring terkecil; harga final kami kirim sebelum pembayaran.' },
+      { tanya: 'Kenapa harga ditulis sebagai harga mulai?', jawab: 'Karena harga bergantung pada diameter ban dan kebutuhan potongan kamera. Harga mulai adalah harga ukuran S; harga final kami kirim sebelum pembayaran.' },
       { tanya: 'Apakah harga sudah termasuk ongkos kirim?', jawab: 'Belum. Ongkos kirim dihitung sesuai alamat dan ekspedisi pilihan Anda, lalu kami informasikan bersama harga final.' },
       { tanya: 'Apakah bisa mencetak logo atau desain sendiri?', jawab: 'Bisa, lewat Custom Print Cover Ban Serep. Kirim logo, monogram, atau ide desain; kami kirim mockup terlebih dahulu dan cover baru dicetak setelah Anda setuju.' },
     ],
@@ -82,19 +82,19 @@ const copy = {
   en: {
     title: 'Premium Spare Tire Covers and Custom Prints | coverbanserep.id',
     description:
-      'Premium spare tire covers from Rp 799,000 and custom printed spare tire covers from Rp 999,000. Made for 15 to 20 inch rims. Order on WhatsApp.',
+      'Premium spare tire covers from Rp 799,000 and custom printed spare tire covers from Rp 999,000. Sizes S to XL, Jimny to Wrangler Rubicon. Order on WhatsApp.',
     h1: 'Premium spare tire covers for SUVs and jeeps',
     lead: 'Our premium spare tire covers are made of thick synthetic leather, double stitched and sized from your tire’s size code. Choose a plain colour or print your own design. Shipped anywhere in Indonesia.',
     viewCollection: 'See products and prices',
     specsLabel: 'Specifications',
     specs: [
-      { k: 'Rim size', v: '15–20 inch' },
+      { k: 'Sizes', v: 'S–XL, tires up to 900 mm' },
       { k: 'Material', v: 'Thick synthetic leather' },
       { k: 'Stitching', v: 'Double, with piping' },
       { k: 'Custom print', v: 'From 1 piece' },
     ],
     collectionTitle: 'Two covers to choose from',
-    collectionLead: 'Listed prices are starting prices for the smallest rim. We confirm the final price from your tire size code.',
+    collectionLead: 'Listed prices are starting prices for size S. We confirm the final price from your tire size code.',
     sizeTitle: 'Your cover is sized from the code on the sidewall',
     sizeLead: 'Find a code like this on the side of your spare tire and send it to us. From it we work out the tire diameter, so the cover fits without you measuring anything.',
     sizeParts: [
@@ -102,7 +102,7 @@ const copy = {
       { part: '70', text: 'Sidewall height, 70 percent of the width.' },
       { part: 'R17', text: 'Rim diameter in inches.' },
     ],
-    sizeResult: 'Result: a tire about 803 mm across, which fits the Rim 17–18 cover.',
+    sizeResult: 'Result: a tire about 803 mm across, which fits the size L cover.',
     sizeLink: 'Read the full guide',
     detailsTitle: 'How they are made',
     details: [
@@ -114,20 +114,19 @@ const copy = {
     flowTitle: 'How to order',
     flowLead: 'Ordering happens entirely on WhatsApp, from sizing to the tracking number.',
     flow: [
-      { title: 'Choose a product', text: 'Pick the rim size, colour and quantity on the product page.' },
-      { title: 'Send on WhatsApp', text: 'The message is pre-filled. Add your car and tire size code.' },
+      { title: 'Choose a product', text: 'Pick your car or tire code, colour and quantity on the product page.' },
+      { title: 'Send on WhatsApp', text: 'The message is pre-filled with your car, tire size and cover size.' },
       { title: 'Confirm the final price', text: 'We work out the size, then send the final price and shipping.' },
       { title: 'Made and shipped', text: 'Your cover is sewn, checked, packed, and the tracking number sent in the chat.' },
     ],
-    chatCar: 'Pajero Sport 2022, 265/60 R18',
     chatTime: '10:24',
     postsTitle: 'Guides',
     allPosts: 'All articles',
     faqTitle: 'Frequently asked questions',
     faq: [
-      { tanya: 'How do I order a spare tire cover from coverbanserep.id?', jawab: 'Choose a product, pick the rim size, colour and quantity, then press the order button. WhatsApp opens with the message pre-filled. Add your car and tire size code, then send it.' },
+      { tanya: 'How do I order a spare tire cover from coverbanserep.id?', jawab: 'Choose a product, pick your car or tire size code, colour and quantity, then press the order button. The cover size is picked for you and WhatsApp opens with the message pre-filled, ready to send.' },
       { tanya: 'Where do I find my spare tire size?', jawab: 'On the sidewall of the tire, as a code like 265/70 R17. Just take a photo of it and send it on WhatsApp.' },
-      { tanya: 'Why are prices shown as starting prices?', jawab: 'Because the price depends on the tire diameter and whether a camera cut-out is needed. The starting price is for the smallest rim; we send the final price before payment.' },
+      { tanya: 'Why are prices shown as starting prices?', jawab: 'Because the price depends on the tire diameter and whether a camera cut-out is needed. The starting price is for size S; we send the final price before payment.' },
       { tanya: 'Do prices include shipping?', jawab: 'No. Shipping is calculated for your address and preferred courier and confirmed together with the final price.' },
       { tanya: 'Can I print my own logo or design?', jawab: 'Yes, with the Custom Printed Spare Tire Cover. Send your logo, monogram or design idea; we send a mockup first and only print once you approve.' },
     ],
@@ -135,13 +134,18 @@ const copy = {
 }[locale];
 
 const demo = produk[0]!;
+const demoCar = mobilPreset.find((m) => m.mobil.startsWith('Jeep Wrangler JL Sahara'))!;
+const demoMm = diameterBan(demoCar);
 const demoMessage = waOrderText(locale, {
   product: demo.data.nama,
-  variant: demo.data.varian[1]?.nama ?? demo.data.varian[0]!.nama,
+  car: demoCar.mobil,
+  tire: kodeBan(demoCar),
+  diameter: demoMm,
+  variant: demo.data.varian[Math.max(0, ukuranCover(demo.data.varian, demoMm))]!.nama,
   from: demo.data.hargaMulai,
   color: demo.data.warna[0],
   qty: 1,
-}).replace(/: $/m, `: ${copy.chatCar}`);
+});
 ---
 <BaseLayout
   title={copy.title}

@@ -53,7 +53,7 @@ export const en: Dict = {
     qty: 'Quantity',
     order: 'Order on WhatsApp',
     orderTitle: 'Place an order',
-    orderNote: 'Choose a size, colour and quantity. The WhatsApp message is pre-filled, and we confirm the final price for your tire.',
+    orderNote: 'Choose your car or tire code, a colour and quantity. The WhatsApp message is pre-filled, and we confirm the final price for your tire.',
     shippingNote: 'Starting price, shipping not included. The final price is confirmed on WhatsApp for your tire size.',
     prepare: 'What to send us',
     orderFlow: 'How to order',
