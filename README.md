@@ -78,7 +78,7 @@ varian:                      # ukuran cover di form pesanan, tanpa harga, urut d
   - nama: Ukuran S
     catatan: "Ban hingga 700 mm: Jimny, Katana"   # opsional; pakai tanda kutip bila ada titik dua
     diameterMaks: 700        # diameter ban terbesar (mm) yang masih pas di ukuran ini
-warna: [Hitam, Grafit]
+warna: [Hitam]                # satu warna = pilihan warna tidak ditampilkan
 customPrint: false           # true = pesan WhatsApp menambahkan catatan "desain dikirim lewat chat"
 ```
 

@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: starting price, material, size options (S–XL by tire diameter), colours and camera cut-out are examples; to be checked by the owner.
+# TODO-KONFIRMASI: starting price, material, size options (S–XL by tire diameter) and camera cut-out are examples; to be checked by the owner.
 kunci: spare-tire-cover
 slug: spare-tire-cover
 nama: Premium Spare Tire Cover
@@ -38,8 +38,6 @@ varian:
     diameterMaks: 900
 warna:
   - Black
-  - Graphite
-  - Dark brown
 infoPesanan:
   - Your car's make, model and year
   - The size code on the spare tire's sidewall, e.g. 265/70 R17
@@ -68,4 +66,4 @@ Thick synthetic leather stands up to sun, rain, dust and mud spray. Double stitc
 
 ## How to order
 
-Pick your car or tire size code in the order form, which matches the cover size for you, choose a colour and quantity, then send the pre-filled WhatsApp message; we confirm the size and final price before the cover is made.
+Pick your car or tire size code in the order form, which matches the cover size for you, choose a quantity, then send the pre-filled WhatsApp message; we confirm the size and final price before the cover is made.

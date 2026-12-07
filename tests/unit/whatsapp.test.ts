@@ -22,7 +22,7 @@ describe('waLink', () => {
 });
 
 describe('waOrderText', () => {
-  const order = { product: 'Cover Ban Serep Premium', variant: 'Ukuran L', from: 799000, color: 'Grafit', qty: 2 };
+  const order = { product: 'Cover Ban Serep Premium', variant: 'Ukuran L', from: 799000, color: 'Hitam', qty: 2 };
 
   it('leaves car and tire size blank for the customer when not chosen (id)', () => {
     expect(waOrderText('id', order)).toBe(
@@ -31,7 +31,7 @@ describe('waOrderText', () => {
         '- Mobil (merek, tipe, tahun): ',
         '- Ukuran ban (mis. 195/80 R15): ',
         '- Cover: Ukuran L',
-        '- Warna: Grafit',
+        '- Warna: Hitam',
         '- Jumlah: 2',
         'Mohon info harga final dan ongkos kirim ke alamat saya. Terima kasih.',
       ].join('\n'),

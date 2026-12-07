@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: harga mulai, bahan, pilihan ukuran (S–XL menurut diameter ban), warna, dan potongan kamera mundur masih contoh; mohon dicek pemilik.
+# TODO-KONFIRMASI: harga mulai, bahan, pilihan ukuran (S–XL menurut diameter ban), dan potongan kamera mundur masih contoh; mohon dicek pemilik.
 kunci: spare-tire-cover
 slug: cover-ban-serep-premium
 nama: Cover Ban Serep Premium
@@ -38,8 +38,6 @@ varian:
     diameterMaks: 900
 warna:
   - Hitam
-  - Grafit
-  - Cokelat tua
 infoPesanan:
   - Merek, tipe, dan tahun mobil Anda
   - Kode ukuran ban serep di dinding ban, misalnya 265/70 R17
@@ -68,4 +66,4 @@ Kulit sintetis tebal menahan sinar matahari, hujan, debu, dan cipratan lumpur. J
 
 ## Cara memesan
 
-Pilih mobil atau kode ukuran ban pada form pesanan agar ukuran cover terpilih otomatis, tentukan warna dan jumlah, lalu kirim pesan WhatsApp yang sudah terisi; kami konfirmasi ukuran dan harga final sebelum cover dibuat.
+Pilih mobil atau kode ukuran ban pada form pesanan agar ukuran cover terpilih otomatis, tentukan jumlah, lalu kirim pesan WhatsApp yang sudah terisi; kami konfirmasi ukuran dan harga final sebelum cover dibuat.

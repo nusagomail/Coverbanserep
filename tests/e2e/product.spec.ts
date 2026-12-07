@@ -31,13 +31,14 @@ test('order builder updates the WhatsApp message and shows only the starting pri
   expect(msg).toContain('- Cover: Ukuran S');
 
   await box.locator('label', { hasText: 'Ukuran XL' }).click();
-  await box.locator('label', { hasText: 'Grafit' }).click();
+  // Only black: no colour choice is shown, but the message names it.
+  await expect(box.getByText('Warna', { exact: true })).toHaveCount(0);
   await box.getByRole('button', { name: 'Tambah jumlah' }).click();
 
   msg = await waText(link);
   expect(msg).toContain('saya ingin memesan *Cover Ban Serep Premium* (mulai Rp 799.000)');
   expect(msg).toContain('- Cover: Ukuran XL');
-  expect(msg).toContain('- Warna: Grafit');
+  expect(msg).toContain('- Warna: Hitam');
   expect(msg).toContain('- Jumlah: 2');
   expect(msg).toContain('Mohon info harga final');
 
