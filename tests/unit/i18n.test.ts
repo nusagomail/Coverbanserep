@@ -20,8 +20,8 @@ describe('routes', () => {
     });
   }
   it('product/blog paths', () => {
-    expect(productPath('cover-mobil', 'id')).toBe('/produk/cover-mobil/');
-    expect(productPath('car-cover', 'en')).toBe('/en/products/car-cover/');
+    expect(productPath('cover-ban-serep-premium', 'id')).toBe('/produk/cover-ban-serep-premium/');
+    expect(productPath('spare-tire-cover', 'en')).toBe('/en/products/spare-tire-cover/');
     expect(blogPath('x', 'id')).toBe('/blog/x/');
     expect(blogPath('x', 'en')).toBe('/en/blog/x/');
   });

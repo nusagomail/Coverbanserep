@@ -3,9 +3,9 @@
     "collect": {
       "url": [
         "http://localhost:8787/",
-        "http://localhost:8787/produk/cover-mobil/",
-        "http://localhost:8787/en/products/car-cover/",
-        "http://localhost:8787/blog/cara-memilih-ukuran-cover-mobil/"
+        "http://localhost:8787/produk/cover-ban-serep-premium/",
+        "http://localhost:8787/en/products/spare-tire-cover/",
+        "http://localhost:8787/blog/cara-membaca-ukuran-ban-serep/"
       ],
       "numberOfRuns": 3,
       "settings": {
