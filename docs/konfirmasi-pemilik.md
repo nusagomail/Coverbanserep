@@ -20,9 +20,10 @@ Situs hanya menampilkan harga mulai, sesuai arahan pemilik:
 
 - [x] Bisnis hanya menjual cover ban serep, dengan merek coverbanserep.id.
 - [x] Cover Ban Serep Premium mulai Rp 799.000; Custom Print Cover Ban Serep mulai Rp 999.000.
-- [ ] Pilihan ring (15–16, 17–18, 19–20) dan contoh mobil per ring (Jimny/Terios/Rush, Wrangler/Bronco/Pajero, Defender/G-Class): sesuai?
+- [ ] Ukuran cover menurut diameter ban: S hingga 700 mm, M 701–760 mm, L 761–820 mm, XL 821–900 mm. Batasnya sesuai pola jahit?
+- [ ] Daftar mobil di form order (`src/data/ukuran-ban.ts`, ukuran ban standar pabrik): ada mobil yang perlu ditambah atau dihapus?
 - [ ] Klaim bahan: "kulit sintetis tebal, jahitan ganda, piping, lapisan dalam pelindung velg". Benar?
-- [ ] Pilihan warna: Hitam, Grafit, Cokelat tua.
+- [x] Pilihan warna: hanya hitam (dikonfirmasi pemilik).
 - [ ] Tali elastis dan pengunci di belakang cover: benar ada?
 - [ ] Potongan kamera mundur / lampu rem ketiga: benar bisa dibuat, dan apakah ada biaya tambahan?
 

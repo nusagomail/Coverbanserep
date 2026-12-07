@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: starting price, print method, rim options and design help are examples; to be checked by the owner.
+# TODO-KONFIRMASI: starting price, print method, size options (S–XL by tire diameter) and design help are examples; to be checked by the owner.
 kunci: custom-print-spare-tire-cover
 slug: custom-print-spare-tire-cover
 nama: Custom Printed Spare Tire Cover
@@ -24,12 +24,18 @@ fitur:
   - Thick synthetic leather base with double stitching
   - Orders from 1 piece
 varian:
-  - nama: 15–16 inch rim
-    catatan: Full-colour print, one side
-  - nama: 17–18 inch rim
-    catatan: Full-colour print, one side
-  - nama: 19–20 inch rim
-    catatan: Full-colour print, one side
+  - nama: Size S
+    catatan: Tires up to 700 mm, full-colour print on one side
+    diameterMaks: 700
+  - nama: Size M
+    catatan: Tires 701–760 mm, full-colour print on one side
+    diameterMaks: 760
+  - nama: Size L
+    catatan: Tires 761–820 mm, full-colour print on one side
+    diameterMaks: 820
+  - nama: Size XL
+    catatan: Tires 821–900 mm, full-colour print on one side
+    diameterMaks: 900
 warna:
   - Full colour to your design
 infoPesanan:
@@ -43,7 +49,7 @@ faq:
   - tanya: Can I see the result before it is printed?
     jawab: Yes. We send a mockup of the design on the cover via WhatsApp. The cover is only printed once you approve the mockup.
   - tanya: Why is the listed price a starting price?
-    jawab: The final price depends on the rim size and design complexity. Rp 999,000 is the price for the smallest rim; we send the price for your order on WhatsApp before payment.
+    jawab: The final price depends on the cover size and design complexity. Rp 999,000 is the price for size S; we send the price for your order on WhatsApp before payment.
   - tanya: Can you print another brand's logo or characters?
     jawab: We only print designs you own or have permission to use. For company logos, please make sure you are authorised to use them.
 terkait:
@@ -60,4 +66,4 @@ Every order starts with a mockup. You see the position, size and colours of the 
 
 ## How to order
 
-Choose the rim size and quantity in the order form, send the pre-filled WhatsApp message, then attach your design file or idea. We send the mockup and final price before production.
+Pick your car or tire size code in the order form so we can match the cover size, choose a quantity, send the pre-filled WhatsApp message, then attach your design file or idea. We send the mockup and final price before production.

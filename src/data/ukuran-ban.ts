@@ -1,0 +1,52 @@
+/**
+ * Spare tire sizes for the order form: passenger SUVs and jeeps that carry the spare on the tailgate.
+ * Trucks and buses are out of scope.
+ *
+ * Sizes are the factory sizes of each car's standard trim, from manufacturer and
+ * Indonesian automotive press spec sheets (researched December 2026). Owners may run other
+ * sizes, so every preset can be changed in the form before ordering.
+ */
+
+export interface Ban {
+  /** Tread width in millimetres, e.g. 195. */
+  lebar: number;
+  /** Sidewall height as a percentage of the width, e.g. 80. */
+  profil: number;
+  /** Rim diameter in inches, e.g. 15. */
+  ring: number;
+}
+
+export interface MobilPreset extends Ban {
+  mobil: string;
+}
+
+export const mobilPreset: MobilPreset[] = [
+  { mobil: 'Jeep Wrangler JL Rubicon (2018+)', lebar: 285, profil: 70, ring: 17 },
+  { mobil: 'Jeep Wrangler JL Sahara (2018+)', lebar: 255, profil: 70, ring: 18 },
+  { mobil: 'Jeep Wrangler JL Sport (2018+)', lebar: 245, profil: 75, ring: 17 },
+  { mobil: 'Land Rover Defender (2020+), R18', lebar: 255, profil: 70, ring: 18 },
+  { mobil: 'Land Rover Defender (2020+), R20', lebar: 255, profil: 60, ring: 20 },
+  { mobil: 'Mercedes-Benz G-Class (2018+)', lebar: 275, profil: 50, ring: 20 },
+  { mobil: 'Suzuki Escudo / Vitara (1998–2005)', lebar: 205, profil: 75, ring: 15 },
+  { mobil: 'Suzuki Grand Vitara (2006–2017)', lebar: 225, profil: 70, ring: 16 },
+  { mobil: 'Suzuki Jimny (2018+)', lebar: 195, profil: 80, ring: 15 },
+  { mobil: 'Suzuki Katana', lebar: 205, profil: 70, ring: 15 },
+  { mobil: 'Toyota Rush / Daihatsu Terios (2006–2017)', lebar: 235, profil: 60, ring: 16 },
+];
+
+const range = (from: number, to: number, step: number): number[] =>
+  Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step);
+
+export const pilihanLebar = range(175, 315, 10);
+export const pilihanProfil = range(45, 85, 5);
+export const pilihanRing = range(15, 20, 1);
+
+/** Size code as printed on the sidewall, e.g. "195/80 R15". */
+export const kodeBan = (b: Ban): string => `${b.lebar}/${b.profil} R${b.ring}`;
+
+/** Outer tire diameter in millimetres: the rim plus two sidewalls. */
+export const diameterBan = (b: Ban): number => Math.round(b.ring * 25.4 + (2 * b.lebar * b.profil) / 100);
+
+/** Index of the smallest cover that fits a tire of `diameter` mm, or -1 when it is larger than every cover. */
+export const ukuranCover = (varian: { diameterMaks: number }[], diameter: number): number =>
+  varian.findIndex((v) => diameter <= v.diameterMaks);

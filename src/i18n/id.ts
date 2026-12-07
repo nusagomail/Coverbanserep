@@ -52,7 +52,7 @@ export const id = {
     qty: 'Jumlah',
     order: 'Pesan via WhatsApp',
     orderTitle: 'Buat pesanan',
-    orderNote: 'Pilih ukuran, warna, dan jumlah. Pesan terisi otomatis di WhatsApp, lalu kami konfirmasi harga final sesuai ukuran ban Anda.',
+    orderNote: 'Pilih mobil atau kode ban dan jumlah. Pesan terisi otomatis di WhatsApp, lalu kami konfirmasi harga final sesuai ukuran ban Anda.',
     shippingNote: 'Harga mulai, belum termasuk ongkos kirim. Harga final dikonfirmasi lewat WhatsApp sesuai ukuran ban.',
     prepare: 'Info yang perlu dikirim',
     orderFlow: 'Cara pesan',

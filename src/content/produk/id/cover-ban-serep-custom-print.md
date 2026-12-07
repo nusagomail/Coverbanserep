@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: harga mulai, metode cetak, pilihan ring, dan layanan bantuan desain masih contoh; mohon dicek pemilik.
+# TODO-KONFIRMASI: harga mulai, metode cetak, pilihan ukuran (S–XL menurut diameter ban), dan layanan bantuan desain masih contoh; mohon dicek pemilik.
 kunci: custom-print-spare-tire-cover
 slug: cover-ban-serep-custom-print
 nama: Custom Print Cover Ban Serep
@@ -24,12 +24,18 @@ fitur:
   - Bahan dasar kulit sintetis tebal dengan jahitan ganda
   - Bisa dipesan mulai 1 pcs
 varian:
-  - nama: Ring 15–16
-    catatan: Cetak full color satu sisi
-  - nama: Ring 17–18
-    catatan: Cetak full color satu sisi
-  - nama: Ring 19–20
-    catatan: Cetak full color satu sisi
+  - nama: Ukuran S
+    catatan: Ban hingga 700 mm, cetak full color satu sisi
+    diameterMaks: 700
+  - nama: Ukuran M
+    catatan: Ban 701–760 mm, cetak full color satu sisi
+    diameterMaks: 760
+  - nama: Ukuran L
+    catatan: Ban 761–820 mm, cetak full color satu sisi
+    diameterMaks: 820
+  - nama: Ukuran XL
+    catatan: Ban 821–900 mm, cetak full color satu sisi
+    diameterMaks: 900
 warna:
   - Full color sesuai desain
 infoPesanan:
@@ -43,7 +49,7 @@ faq:
   - tanya: Apakah saya bisa melihat hasilnya sebelum dicetak?
     jawab: Bisa. Kami mengirim mockup desain di atas cover lewat WhatsApp. Cover baru dicetak setelah Anda menyetujui mockup tersebut.
   - tanya: Kenapa harga yang tertulis adalah harga mulai?
-    jawab: Harga final bergantung pada ukuran ring dan kerumitan desain. Rp 999.000 adalah harga untuk ring terkecil; harga untuk pesanan Anda kami kirim lewat WhatsApp sebelum pembayaran.
+    jawab: Harga final bergantung pada ukuran cover dan kerumitan desain. Rp 999.000 adalah harga untuk ukuran S; harga untuk pesanan Anda kami kirim lewat WhatsApp sebelum pembayaran.
   - tanya: Apakah boleh mencetak logo merek atau karakter milik pihak lain?
     jawab: Kami hanya mencetak desain milik Anda sendiri atau yang sudah Anda kantongi izinnya. Untuk logo perusahaan, pastikan Anda berwenang menggunakannya.
 terkait:
@@ -60,4 +66,4 @@ Setiap pesanan dimulai dengan mockup. Anda melihat posisi, ukuran, dan warna des
 
 ## Cara memesan
 
-Pilih ukuran ring dan jumlah pada form pesanan, kirim pesan WhatsApp yang sudah terisi, lalu lampirkan file desain atau ide Anda. Kami kirim mockup dan harga final sebelum produksi.
+Pilih mobil atau kode ukuran ban pada form pesanan agar ukuran cover terpilih otomatis, tentukan jumlah, kirim pesan WhatsApp yang sudah terisi, lalu lampirkan file desain atau ide Anda. Kami kirim mockup dan harga final sebelum produksi.
