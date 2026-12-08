@@ -73,7 +73,6 @@ Cover hanya punya dua ukuran dengan harga tetap: **Kecil** dan **Besar**. Hargan
 produk (`src/content/produk/id/*.md` dan `src/content/produk/en/*.md`; ubah **keduanya** agar sama):
 
 ```yaml
-hargaMulai: 799000           # harus sama dengan harga varian termurah (label "Mulai Rp …")
 varian:                      # selalu dua: kecil lalu besar
   - ukuran: kecil
     nama: Ukuran Kecil
@@ -85,15 +84,20 @@ varian:                      # selalu dua: kecil lalu besar
 warna: [Hitam]               # satu warna = pilihan warna tidak ditampilkan
 ```
 
-Harga per ukuran tampil di halaman produk, tabel di halaman koleksi, form pesanan, pesan WhatsApp, `llms.txt`,
-dan data terstruktur (`AggregateOffer` IDR dengan `lowPrice` dan `highPrice`). Deskripsi meta ditulis manual di
-`deskripsiMeta`. Nomor WhatsApp, alamat, dan jam buka ada di `src/data/bisnis.ts`.
+Harga sengaja **hanya tampil di form pesanan** (beserta subtotal, ongkir, dan total) dan di pesan WhatsApp; beranda,
+halaman produk di luar form, koleksi, judul, dan deskripsi meta tidak menyebut harga (`npm run test:dist` memeriksa
+ini). Data terstruktur produk (JSON-LD) dan `llms.txt` juga sengaja tidak memuat harga. Nomor WhatsApp, alamat, dan jam buka ada di `src/data/bisnis.ts`.
 
 Daftar mobil di form pesanan ada di `src/data/ukuran-ban.ts` (nama mobil dan ukuran ban standarnya). Saat pembeli
 memilih mobil atau kode ban, form menghitung diameter ban (ring × 25,4 + 2 × lebar × profil %) dan memilih
 **Ukuran Besar** bila diameternya 80 cm (800 mm) ke atas atau ring-nya R17–R20, selain itu **Ukuran Kecil**
 (aturan di `ukuranCover`). Form juga punya centang "Cetak logo atau desain sendiri (gratis)"; bila dicentang,
 pesan WhatsApp menambahkan catatan bahwa desain dikirim lewat chat.
+
+Form pesanan juga meminta data pengiriman: nama penerima, nomor HP, alamat, kecamatan/kota, provinsi (wajib), serta
+kode pos dan catatan (opsional). Tombol pesan baru membuka WhatsApp bila data wajib sudah lengkap; pesannya berisi
+pesanan, harga, ongkir (gratis untuk provinsi di Jawa & Bali, daftar di `src/data/provinsi.ts`), total, dan data
+pengiriman, siap dikirim.
 
 Halaman lama Custom Print (`/produk/cover-ban-serep-custom-print/` dan `/en/products/custom-print-spare-tire-cover/`)
 sudah digabung ke Cover Ban Serep Premium dan dialihkan (301) lewat `public/_redirects`.

@@ -23,10 +23,8 @@ const produk = defineCollection({
       gambar: z.array(z.object({ src: image(), alt: z.string().min(5) })).min(1),
       aplikasi: z.array(z.string()).min(3),
       fitur: z.array(z.string()).min(4),
-      /** Harga terendah (Rupiah), dipakai untuk label "Mulai". Harus sama dengan harga varian termurah. */
-      hargaMulai: z.number().int().positive(),
       /**
-       * Cover sizes with their fixed price: kecil first, then besar. Which size a tire takes is worked out
+       * Cover sizes with their fixed price (shown only in the order form): kecil first, then besar. Which size a tire takes is worked out
        * in src/data/ukuran-ban.ts (ukuranCover). The first entry is selected by default in the order form.
        */
       varian: z
@@ -44,8 +42,7 @@ const produk = defineCollection({
       faq: z.array(z.object({ tanya: z.string(), jawab: z.string() })).min(3).max(6),
       youtube: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
       terkait: z.array(z.enum(produkKeys)).max(3).default([]),
-    })
-    .refine((d) => d.hargaMulai === Math.min(...d.varian.map((v) => v.harga)), 'hargaMulai must equal the cheapest varian harga'),
+    }),
 });
 
 const blog = defineCollection({

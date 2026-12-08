@@ -12,7 +12,7 @@ import OrderBox from '../components/OrderBox.astro';
 import WaButton from '../components/WaButton.astro';
 import { t, type Locale } from '../i18n/ui';
 import { pagePath, productPath } from '../i18n/routes';
-import { getPosts, getProdukByKey, produkAlternates, rupiah, type ProdukEntry } from '../lib/content';
+import { getPosts, getProdukByKey, produkAlternates, type ProdukEntry } from '../lib/content';
 import { breadcrumbJsonLd, faqJsonLd, productJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 
@@ -22,32 +22,30 @@ const { data } = entry;
 const d = t(locale);
 const { Content } = await render(entry);
 
-const from = data.hargaMulai;
-const hargaTertinggi = Math.max(...data.varian.map((v) => v.harga));
 
 const copy = {
   id: {
-    title: `Jual ${data.nama}, Harga Mulai ${rupiah(from)} | coverbanserep.id`,
+    title: `Jual ${data.nama} untuk SUV dan Jip | coverbanserep.id`,
     ask: (p: string) => `Tanya ${p} via WhatsApp`,
-    facts: ['Ukuran dihitung dari kode ban Anda', 'Hitam polos, gratis desain cetak', 'Gratis ongkir se-Jawa & Bali'],
-    prepareNote: 'Sertakan info ini di chat agar ukuran cover bisa langsung kami konfirmasi.',
+    facts: ['Dipola sesuai kode ukuran ban Anda', 'Hitam polos, cetak desain tanpa biaya tambahan', 'Gratis ongkir ke seluruh Jawa dan Bali'],
+    prepareNote: 'Informasi berikut membantu kami memastikan ukuran cover sebelum produksi.',
     order: [
-      { title: 'Pilih ukuran', text: 'Pilih mobil atau kode ban dan jumlah di form pesanan.' },
-      { title: 'Kirim pesan', text: 'Tekan tombol pesan, lalu kirim chat WhatsApp yang sudah terisi.' },
-      { title: 'Konfirmasi', text: 'Kami cek ukuran dari kode ban Anda dan kirim total pembayaran. Ongkir gratis se-Jawa & Bali.' },
-      { title: 'Dibuat dan dikirim', text: 'Setelah pembayaran, cover dibuat, diperiksa, dan dikirim dengan nomor resi.' },
+      { title: 'Tentukan ukuran', text: 'Pilih mobil atau kode ban di form pesanan; ukuran cover dan harganya tampil otomatis.' },
+      { title: 'Lengkapi data', text: 'Isi nama dan alamat pengiriman, lalu tekan tombol pesan.' },
+      { title: 'Kirim pesanan', text: 'WhatsApp terbuka dengan pesanan yang sudah lengkap. Tekan kirim, dan kami kirimkan rincian pembayaran.' },
+      { title: 'Produksi dan pengiriman', text: 'Setelah pembayaran, cover dijahit, diperiksa, dan dikirim dengan nomor resi.' },
     ],
   },
   en: {
-    title: `${data.nama}, From ${rupiah(from)} | coverbanserep.id`,
+    title: `${data.nama} for SUVs and Jeeps | coverbanserep.id`,
     ask: (p: string) => `Ask about the ${p} on WhatsApp`,
-    facts: ['Sized from your tire size code', 'Plain black, free print design', 'Free shipping across Java and Bali'],
-    prepareNote: 'Include this in your chat so we can confirm the cover size straight away.',
+    facts: ['Patterned to your tire size code', 'Plain black, printed design at no extra cost', 'Free shipping anywhere in Java and Bali'],
+    prepareNote: 'These details help us confirm the cover size before production.',
     order: [
-      { title: 'Choose a size', text: 'Pick your car or tire code and quantity in the order form.' },
-      { title: 'Send the message', text: 'Press the order button and send the pre-filled WhatsApp chat.' },
-      { title: 'Confirmation', text: 'We check the size from your tire code and send the total to pay. Shipping is free across Java and Bali.' },
-      { title: 'Made and shipped', text: 'After payment, your cover is made, checked and shipped with tracking.' },
+      { title: 'Find your size', text: 'Choose your car or tire code in the order form; the cover size and its price appear automatically.' },
+      { title: 'Add your details', text: 'Enter your name and delivery address, then press the order button.' },
+      { title: 'Send the order', text: 'WhatsApp opens with the complete order. Press send, and we reply with the payment details.' },
+      { title: 'Made and shipped', text: 'After payment, your cover is sewn, checked and shipped with a tracking number.' },
     ],
   },
 }[locale];
@@ -75,8 +73,6 @@ const jsonld = [
     path,
     gambar: data.gambar.map((g) => g.src.src),
     locale,
-    hargaMulai: from,
-    hargaTertinggi,
   }),
   breadcrumbJsonLd(site, crumbs),
   faqJsonLd(data.faq),
@@ -103,21 +99,13 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
           <p class="kicker">{data.namaAlternatif}</p>
           <h1 class="wide mt-2 text-[2.4rem] leading-[1.02] font-[800] tracking-[-0.03em] sm:text-[3.5rem]">{data.nama}</h1>
           <p class="mt-6 text-lg leading-relaxed text-muted">{data.ringkasan}</p>
-          <dl class="mt-7 flex flex-wrap gap-x-10 gap-y-4">
-            {data.varian.map((v) => (
-              <div>
-                <dt class="text-sm text-muted">{v.nama}</dt>
-                <dd class="price mt-1 text-[2.25rem] leading-none text-text">{rupiah(v.harga)}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul class="mt-6 grid gap-2 border-t border-border pt-6 text-[0.9375rem]">
+          <ul class="mt-7 grid gap-2 border-t border-border pt-6 text-[0.9375rem]">
             {copy.facts.map((f) => (
               <li class="flex items-center gap-3"><span class="h-px w-5 bg-accent" aria-hidden="true"></span>{f}</li>
             ))}
           </ul>
           <div class="mt-9">
-            <OrderBox locale={locale} product={productName} from={from} varian={data.varian} warna={data.warna} />
+            <OrderBox locale={locale} product={productName} varian={data.varian} warna={data.warna} />
           </div>
           <WaButton locale={locale} productName={productName} variant="ghost" label={copy.ask(productName)} class="mt-4 h-auto w-full whitespace-normal" />
         </div>

@@ -1,6 +1,7 @@
 import { bisnis } from '../data/bisnis';
 import type { Locale } from '../i18n/ui';
 import { rupiah } from './format';
+import { gratisOngkir } from '../data/provinsi';
 
 const waUrl = (text: string): string => `https://wa.me/${bisnis.waNumber}?text=${encodeURIComponent(text)}`;
 
@@ -17,15 +18,25 @@ export function waLink(locale: Locale, productName?: string): string {
   return waUrl(text);
 }
 
+export interface Penerima {
+  nama?: string;
+  hp?: string;
+  alamat?: string;
+  kota?: string;
+  provinsi?: string;
+  kodePos?: string;
+  catatan?: string;
+}
+
 export interface OrderInput {
   product: string;
   /** Cover size name, e.g. "Ukuran Besar". */
   variant: string;
-  /** Price of that cover size in IDR. */
-  price: number;
+  /** Price of one cover of that size in IDR; leave out to omit prices from the message. */
+  price?: number;
   color?: string;
   qty: number;
-  /** Custom-print products: the customer will send their design in the chat. */
+  /** The customer wants their own design printed (free) and will send it in the chat. */
   custom?: boolean;
   /** Car picked from the presets; left blank in the message for the customer to fill in otherwise. */
   car?: string;
@@ -35,43 +46,74 @@ export interface OrderInput {
   diameter?: number;
   /** The customer does not know the size and will send a photo of the sidewall. */
   tireUnknown?: boolean;
+  /** Delivery details; empty fields stay as blanks for the customer to fill in. */
+  penerima?: Penerima;
 }
 
-/** Pre-filled order message: product, car, tire, cover size with its price, colour and quantity; we confirm the order in the chat. */
+const clean = (v?: string): string => (v ?? '').replace(/\s+/g, ' ').trim();
+
+/**
+ * Pre-filled, ready-to-send order message: the order (product, size, car, tire, colour, print, quantity, price
+ * and total), then the delivery details. Shipping is free to Java and Bali.
+ */
 export function waOrderText(locale: Locale, o: OrderInput): string {
   const qty = Math.min(99, Math.max(1, Math.floor(o.qty) || 1));
   const id = locale === 'id';
-  const car = o.car ? `- ${id ? 'Mobil' : 'Car'}: ${o.car}` : id ? '- Mobil (merek, tipe, tahun): ' : '- Car (make, model, year): ';
+  const p = o.penerima ?? {};
+  const prov = clean(p.provinsi);
+  const L = id
+    ? {
+        hello: 'Halo coverbanserep.id, saya ingin memesan:',
+        size: 'Ukuran cover', car: 'Mobil', carBlank: 'Mobil (merek, tipe, tahun)', tire: 'Ukuran ban', tireBlank: 'Ukuran ban (mis. 195/80 R15)',
+        tireUnknown: 'belum tahu, foto dinding ban saya kirim di chat ini', color: 'Warna',
+        print: 'Cetak desain', printYes: 'Ya (gratis), desain/logo saya kirim di chat ini', qty: 'Jumlah', price: 'Harga', total: 'Total',
+        ship: 'Ongkir', shipFree: 'Gratis (Jawa & Bali)', shipLater: 'Mohon diinformasikan',
+        delivery: '*Data pengiriman*', name: 'Nama penerima', phone: 'No. HP', address: 'Alamat', city: 'Kecamatan, kota/kabupaten',
+        prov: 'Provinsi', zip: 'Kode pos', note: 'Catatan', close: 'Mohon konfirmasi pesanan dan informasi pembayarannya. Terima kasih.',
+      }
+    : {
+        hello: 'Hello coverbanserep.id, I would like to order:',
+        size: 'Cover size', car: 'Car', carBlank: 'Car (make, model, year)', tire: 'Tire size', tireBlank: 'Tire size (e.g. 195/80 R15)',
+        tireUnknown: "not sure, I'll send a photo of the sidewall in this chat", color: 'Colour',
+        print: 'Printed design', printYes: "Yes (free), I'll send my design/logo in this chat", qty: 'Quantity', price: 'Price', total: 'Total',
+        ship: 'Shipping', shipFree: 'Free (Java & Bali)', shipLater: 'Please let me know',
+        delivery: '*Delivery details*', name: 'Recipient name', phone: 'Phone', address: 'Address', city: 'District, city/regency',
+        prov: 'Province', zip: 'Postcode', note: 'Notes', close: 'Please confirm the order and the payment details. Thank you.',
+      };
   const tire = o.tireUnknown
-    ? id
-      ? '- Ukuran ban: belum tahu, foto dinding ban saya kirim di chat ini'
-      : "- Tire size: not sure, I'll send a photo of the sidewall in this chat"
+    ? `${L.tire}: ${L.tireUnknown}`
     : o.tire
-      ? `- ${id ? 'Ukuran ban' : 'Tire size'}: ${o.tire}${o.diameter ? ` (diameter ±${o.diameter} mm)` : ''}`
-      : id
-        ? '- Ukuran ban (mis. 195/80 R15): '
-        : '- Tire size (e.g. 195/80 R15): ';
-  if (id) {
-    return [
-      `Halo coverbanserep.id, saya ingin memesan *${o.product}*.`,
-      car,
-      tire,
-      `- Cover: ${o.variant} (${rupiah(o.price)})`,
-      ...(o.color ? [`- Warna: ${o.color}`] : []),
-      `- Jumlah: ${qty}`,
-      ...(o.custom ? ['Desain/logo akan saya kirim lewat chat ini.'] : []),
-      'Mohon konfirmasi pesanan dan total pembayarannya. Terima kasih.',
-    ].join('\n');
-  }
+      ? `${L.tire}: ${o.tire}${o.diameter ? ` (diameter ±${o.diameter} mm)` : ''}`
+      : `${L.tireBlank}: `;
+  const priced = o.price
+    ? [
+        `${L.price}: ${qty} × ${rupiah(o.price)}`,
+        `${L.ship}: ${prov ? (gratisOngkir(prov) ? L.shipFree : L.shipLater) : ''}`,
+        `*${L.total}: ${rupiah(o.price * qty)}*${prov && !gratisOngkir(prov) ? (id ? ' + ongkir' : ' + shipping') : ''}`,
+      ]
+    : [`${L.qty}: ${qty}`];
+  const note = clean(p.catatan);
   return [
-    `Hello coverbanserep.id, I would like to order *${o.product}*.`,
-    car,
+    L.hello,
+    '',
+    `*${o.product}*`,
+    `${L.size}: ${o.variant}`,
+    o.car ? `${L.car}: ${o.car}` : `${L.carBlank}: `,
     tire,
-    `- Cover: ${o.variant} (${rupiah(o.price)})`,
-    ...(o.color ? [`- Colour: ${o.color}`] : []),
-    `- Quantity: ${qty}`,
-    ...(o.custom ? ['I will send my design/logo in this chat.'] : []),
-    'Please confirm the order and the total to pay. Thank you.',
+    ...(o.color ? [`${L.color}: ${o.color}`] : []),
+    ...(o.custom ? [`${L.print}: ${L.printYes}`] : []),
+    ...priced,
+    '',
+    L.delivery,
+    `${L.name}: ${clean(p.nama)}`,
+    `${L.phone}: ${clean(p.hp)}`,
+    `${L.address}: ${clean(p.alamat)}`,
+    `${L.city}: ${clean(p.kota)}`,
+    `${L.prov}: ${prov}`,
+    `${L.zip}: ${clean(p.kodePos)}`,
+    ...(note ? [`${L.note}: ${note}`] : []),
+    '',
+    L.close,
   ].join('\n');
 }
 

@@ -20,32 +20,82 @@ test('product page asks about the product on WhatsApp', async ({ page }) => {
   await expect(hero).toHaveAttribute('fetchpriority', 'high');
 });
 
-test('order builder updates the WhatsApp message with the chosen size and price', async ({ page }) => {
+test('order form shows prices, totals and shipping, and writes them into the message', async ({ page }) => {
   await page.goto('/produk/cover-ban-serep-premium/');
   const box = page.locator('[data-order]');
   const link = box.locator('[data-order-link]');
 
-  await expect(box).toContainText('Mulai Rp 799.000');
-  await expect(box).toContainText('Gratis ongkir se-Jawa & Bali');
+  await expect(box.locator('[data-sum-total]')).toHaveText('Rp 799.000');
   let msg = await waText(link);
-  expect(msg).toContain('- Mobil (merek, tipe, tahun): ');
-  expect(msg).toContain('- Cover: Ukuran Kecil (Rp 799.000)');
+  expect(msg).toContain('Mobil (merek, tipe, tahun): ');
+  expect(msg).toContain('Ukuran cover: Ukuran Kecil\n');
 
   await box.locator('label', { hasText: 'Ukuran Besar' }).click();
   // Only black: no colour choice is shown, but the message names it.
-  await expect(box.getByText('Warna', { exact: true })).toHaveCount(0);
+  await expect(box.getByRole('radiogroup', { name: 'Warna' })).toHaveCount(0);
   await box.getByRole('button', { name: 'Tambah jumlah' }).click();
+  await expect(box.locator('[data-sum-subtotal]')).toHaveText('2 × Rp 999.000');
+  await expect(box.locator('[data-sum-total]')).toHaveText('Rp 1.998.000');
 
+  await box.getByLabel('Provinsi').selectOption('Jawa Tengah');
+  await expect(box.locator('[data-sum-ship]')).toHaveText('Gratis');
   msg = await waText(link);
-  expect(msg).toContain('saya ingin memesan *Cover Ban Serep Premium*.');
-  expect(msg).toContain('- Cover: Ukuran Besar (Rp 999.000)');
-  expect(msg).toContain('- Warna: Hitam');
-  expect(msg).toContain('- Jumlah: 2');
-  expect(msg).toContain('Mohon konfirmasi pesanan');
+  expect(msg).toContain('*Cover Ban Serep Premium*\nUkuran cover: Ukuran Besar');
+  expect(msg).toContain('Warna: Hitam');
+  expect(msg).toContain('Harga: 2 × Rp 999.000\nOngkir: Gratis (Jawa & Bali)\n*Total: Rp 1.998.000*');
+
+  await box.getByLabel('Provinsi').selectOption('Sulawesi Selatan');
+  await expect(box.locator('[data-sum-ship]')).toHaveText('Dikonfirmasi via WhatsApp');
+  await expect(box.locator('[data-sum-total]')).toHaveText('Rp 1.998.000 + ongkir');
 
   await box.getByRole('spinbutton', { name: 'Jumlah' }).fill('0');
   await box.getByRole('spinbutton', { name: 'Jumlah' }).blur();
   await expect(box.getByRole('spinbutton', { name: 'Jumlah' })).toHaveValue('1');
+});
+
+test('the order is only sent once the delivery details are complete', async ({ page, context }) => {
+  await page.goto('/produk/cover-ban-serep-premium/');
+  const box = page.locator('[data-order]');
+  const link = box.locator('[data-order-link]');
+
+  // Missing details: no WhatsApp tab opens, the fields are flagged and the first one is focused.
+  let opened = false;
+  context.on('page', () => (opened = true));
+  await link.click();
+  await expect(box.locator('[data-order-error]')).toBeVisible();
+  await expect(box.getByLabel('Nama penerima')).toHaveAttribute('aria-invalid', 'true');
+  await expect(box.getByLabel('Nama penerima')).toBeFocused();
+  await expect(box.getByLabel('Provinsi')).toHaveAttribute('aria-invalid', 'true');
+  expect(opened).toBe(false);
+
+  await box.getByLabel('Nama penerima').fill('Andi Pratama');
+  await expect(box.getByLabel('Nama penerima')).not.toHaveAttribute('aria-invalid');
+  await box.getByLabel('Nomor HP / WhatsApp').fill('0812 3456 7890');
+  await box.getByLabel('Alamat lengkap').fill('Jl. Melati No. 5, RT 02/RW 03, Cidokom');
+  await box.getByLabel('Kecamatan, kota/kabupaten').fill('Gunung Sindur, Kab. Bogor');
+  await box.getByLabel('Provinsi').selectOption('Jawa Barat');
+  await box.getByLabel(/Kode pos/).fill('16340');
+  await box.getByLabel(/Catatan/).fill('Mohon kabari sebelum kirim');
+
+  const msg = await waText(link);
+  expect(msg).toContain(
+    [
+      '*Data pengiriman*',
+      'Nama penerima: Andi Pratama',
+      'No. HP: 0812 3456 7890',
+      'Alamat: Jl. Melati No. 5, RT 02/RW 03, Cidokom',
+      'Kecamatan, kota/kabupaten: Gunung Sindur, Kab. Bogor',
+      'Provinsi: Jawa Barat',
+      'Kode pos: 16340',
+      'Catatan: Mohon kabari sebelum kirim',
+    ].join('\n'),
+  );
+
+  // Complete: the click goes through and opens WhatsApp in a new tab (offline here, so only the tab is checked).
+  const [wa] = await Promise.all([context.waitForEvent('page'), link.click()]);
+  expect(await link.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/6285186800193\?text=/);
+  await expect(box.locator('[data-order-error]')).toBeHidden();
+  await wa.close();
 });
 
 test('choosing a car fills the tire size and picks the matching cover', async ({ page }) => {
@@ -58,7 +108,7 @@ test('choosing a car fills the tire size and picks the matching cover', async ({
   await expect(box.locator('[data-tire-result]')).toContainText('285/70 R17: diameter ±831 mm, cocok dengan cover Ukuran Besar.');
   await expect(box.getByRole('radio', { name: /Ukuran Besar/ })).toBeChecked();
   let msg = await waText(link);
-  expect(msg).toContain('- Mobil: Jeep Wrangler JL Rubicon (2018+)\n- Ukuran ban: 285/70 R17 (diameter ±831 mm)\n- Cover: Ukuran Besar (Rp 999.000)');
+  expect(msg).toContain('Ukuran cover: Ukuran Besar\nMobil: Jeep Wrangler JL Rubicon (2018+)\nUkuran ban: 285/70 R17 (diameter ±831 mm)');
 
   // Changing the tire by hand keeps the car and re-picks the cover.
   await box.getByLabel('Lebar').selectOption('195');
@@ -66,7 +116,8 @@ test('choosing a car fills the tire size and picks the matching cover', async ({
   await box.getByLabel('Ring', { exact: true }).selectOption('15');
   await expect(box.getByRole('radio', { name: /Ukuran Kecil/ })).toBeChecked();
   msg = await waText(link);
-  expect(msg).toContain('- Ukuran ban: 195/80 R15 (diameter ±693 mm)\n- Cover: Ukuran Kecil (Rp 799.000)');
+  expect(msg).toContain('Ukuran cover: Ukuran Kecil\n');
+  expect(msg).toContain('Ukuran ban: 195/80 R15 (diameter ±693 mm)');
 
   // R17 and larger rims take the large cover even when the tire is under 80 cm across.
   await box.getByLabel('Ring', { exact: true }).selectOption('17');
@@ -76,19 +127,19 @@ test('choosing a car fills the tire size and picks the matching cover', async ({
   await box.getByLabel(/Belum tahu ukuran ban/).check();
   await expect(box.getByLabel('Lebar')).toBeDisabled();
   msg = await waText(link);
-  expect(msg).toContain('- Ukuran ban: belum tahu, foto dinding ban saya kirim di chat ini');
+  expect(msg).toContain('Ukuran ban: belum tahu, foto dinding ban saya kirim di chat ini');
 });
 
-test('ticking the free print design asks the customer to send a design', async ({ page }) => {
+test('ticking the print option asks the customer to send a design', async ({ page }) => {
   await page.goto('/en/products/spare-tire-cover/');
   const box = page.locator('[data-order]');
   const link = box.locator('[data-order-link]');
   expect(await waText(link)).not.toContain('design/logo');
   await box.getByLabel(/Print my own logo or design/).check();
   const msg = await waText(link);
-  expect(msg).toContain('I would like to order *Premium Spare Tire Cover*.');
-  expect(msg).toContain('- Cover: Small (Rp 799.000)');
-  expect(msg).toContain('I will send my design/logo in this chat.');
+  expect(msg).toContain('I would like to order:\n\n*Premium Spare Tire Cover*');
+  expect(msg).toContain('Cover size: Small\n');
+  expect(msg).toContain("Printed design: Yes (free), I'll send my design/logo in this chat");
 });
 
 test('english product page uses the english name in WhatsApp text', async ({ page }) => {
@@ -114,13 +165,13 @@ test('language switcher keeps the same product', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('home shows the one product with both size prices', async ({ page }) => {
+test('home shows the one product without prices', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cover ban serep premium untuk SUV dan jip');
   const rows = page.locator('#produk li');
   await expect(rows).toHaveCount(1);
-  await expect(rows.nth(0)).toContainText('Ukuran KecilRp 799.000');
-  await expect(rows.nth(0)).toContainText('Ukuran BesarRp 999.000');
+  await expect(rows.nth(0)).toContainText('Ukuran Kecil dan Besar');
+  await expect(page.locator('main')).not.toContainText('Rp ');
   await rows.nth(0).getByRole('link', { name: 'Cover Ban Serep Premium', exact: true }).click();
   await expect(page).toHaveURL(/\/produk\/cover-ban-serep-premium\/$/);
 });
