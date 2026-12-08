@@ -178,7 +178,7 @@ test('home lists the latest articles', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Premium Car Spare Tire Covers, Sized to Fit Your Tire');
   await expect(page.getByRole('heading', { name: 'Guides', exact: true })).toHaveCount(1);
   await expect(
-    page.getByRole('link', { name: 'How to read your spare tire size before ordering a cover' }),
+    page.getByRole('link', { name: 'How to read your tire size and choose your spare tire cover size' }),
   ).toHaveAttribute('href', '/en/blog/how-to-read-spare-tire-size/');
   await expect(page.locator('.yt')).toHaveCount(0);
 });
