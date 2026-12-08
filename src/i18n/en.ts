@@ -49,7 +49,7 @@ export const en: Dict = {
     features: 'Materials and details',
     sizes: 'Size options',
     variant: 'Size',
-    color: 'Colour',
+    color: 'Color',
     qty: 'Quantity',
     order: 'Order on WhatsApp',
     orderTitle: 'Place an order',
@@ -58,7 +58,7 @@ export const en: Dict = {
     prepare: 'What to send us',
     orderFlow: 'How to order',
     faq: 'Frequently asked questions',
-    relatedProducts: 'More from the collection',
+    relatedProducts: 'Our product',
     relatedArticles: 'Related articles',
   },
   footer: {

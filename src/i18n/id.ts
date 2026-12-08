@@ -57,7 +57,7 @@ export const id = {
     prepare: 'Info yang perlu dikirim',
     orderFlow: 'Cara pesan',
     faq: 'Pertanyaan umum',
-    relatedProducts: 'Koleksi lainnya',
+    relatedProducts: 'Produk kami',
     relatedArticles: 'Artikel terkait',
   },
   footer: {

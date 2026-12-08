@@ -8,7 +8,7 @@ judul: Jual Cover Ban Serep Mobil Premium, Pas dan Bisa Custom Logo
 kicker: Cover ban serep mobil premium | Custom logo gratis
 pembuka: 
   - Percantik sekaligus lindungi ban serep Anda dengan cover ban serep mobil premium berbahan kulit sintetis tebal. Dibuat mengikuti ukuran diameter ban, dilengkapi jahitan ganda, finishing piping, serta tali elastis dan pengunci agar terpasang lebih rapat.
-  - Tersedia untuk SUV dan Jeep dengan ban serep di pintu belakang. Tambahkan logo komunitas, nama, monogram, atau desain sendiri tanpa biaya cetak tambahan.
+  - Tersedia untuk SUV dan jip dengan ban serep di pintu belakang. Tambahkan logo komunitas, nama, monogram, atau desain sendiri tanpa biaya cetak tambahan.
 spesifikasi: 
   - k: Material
     v: Kulit sintetis tebal
@@ -63,7 +63,7 @@ fitur:
 varian:
   - ukuran: kecil
     nama: Ukuran Kecil
-    catatan: "Ban di bawah 80 cm, ring R15–R16: mis. Jimny, Katana, Escudo, Grand Vitara, Rush dan Terios lama"
+    catatan: "Ban di bawah 80 cm, ring R15–R16: mis. Jimny, Katana, Escudo, Grand Vitara, Rush lama, dan Terios lama"
     harga: 799000
   - ukuran: besar
     nama: Ukuran Besar
@@ -82,17 +82,17 @@ faq:
   - tanya: Apa fungsi cover ban serep?
     jawab: Cover ban serep membantu melindungi permukaan ban cadangan dari sinar matahari, hujan, debu, dan cipratan lumpur. Cover juga dapat memberikan tampilan yang lebih rapi dan personal pada bagian belakang kendaraan.
   - tanya: Apakah cover ban serep tersedia untuk semua jenis mobil?
-    jawab: Produk ini ditujukan untuk SUV dan Jeep yang menggunakan ban serep di pintu belakang. Untuk memastikan kesesuaian, kirimkan merek dan tipe mobil serta kode ukuran ban serep melalui WhatsApp.
+    jawab: Produk ini ditujukan untuk SUV dan jip yang menggunakan ban serep di pintu belakang. Untuk memastikan kesesuaian, kirimkan merek dan tipe mobil serta kode ukuran ban serep melalui WhatsApp.
   - tanya: Bagaimana cara mengetahui ukuran cover ban serep yang tepat?
     jawab: Periksa kode ukuran pada dinding ban serep, misalnya 265/70 R17. Anda juga dapat mengirim foto kode tersebut melalui WhatsApp agar kami bantu memeriksa pilihan ukuran sebelum produksi.
   - tanya: Apa perbedaan cover ban serep ukuran Kecil dan Besar?
-    jawab: Ukuran Kecil ditujukan untuk ban berdiameter di bawah 80 cm atau umumnya velg R15–R16. Ukuran Besar ditujukan untuk ban berdiameter 80 cm ke atas atau umumnya velg R17–R20. Diameter ban tetap perlu diperiksa untuk memastikan pilihan yang tepat.
+    jawab: Ukuran Kecil ditujukan untuk ban berdiameter di bawah 80 cm, umumnya pada velg R15–R16. Ukuran Besar ditujukan untuk ban berdiameter 80 cm ke atas, umumnya pada velg R17–R20. Diameter ban tetap perlu diperiksa untuk memastikan pilihan yang tepat.
   - tanya: Berapa harga cover ban serep premium?
     jawab: Harga cover ban serep premium adalah Rp 799.000 untuk Ukuran Kecil dan Rp 999.000 untuk Ukuran Besar.
   - tanya: Apakah cover ban serep bisa dicetak dengan logo sendiri?
-    jawab: Bisa. Cover dapat ditambahkan logo komunitas, nama, monogram, atau desain pilihan Anda. Mockup akan dikirim untuk diperiksa sebelum produksi.
+    jawab: Bisa. Cover dapat diberi logo komunitas, nama, monogram, atau desain pilihan Anda. Mockup akan dikirim untuk diperiksa sebelum produksi.
   - tanya: Apakah cetak logo dikenakan biaya tambahan?
-    jawab: Tidak. Cetak logo atau desain custom tersedia tanpa biaya tambahan. Desain akan dibuatkan mockup untuk persetujuan sebelum dicetak.
+    jawab: Tidak. Cetak logo atau desain custom tersedia tanpa biaya tambahan. Kami buatkan mockup desain untuk Anda setujui sebelum dicetak.
   - tanya: Apakah bisa memesan cover ban serep satu unit?
     jawab: Bisa. Pemesanan cover ban serep tersedia mulai dari 1 unit.
   - tanya: Apakah tersedia pengiriman ke luar Pulau Jawa?

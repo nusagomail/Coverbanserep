@@ -12,7 +12,7 @@ pembuka:
 spesifikasi: 
   - k: Material
     v: Thick synthetic leather
-  - k: Base colour
+  - k: Base color
     v: Black
   - k: Stitching
     v: Double stitching
@@ -37,7 +37,7 @@ gambar:
   - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
     alt: Plain black premium spare tire cover in synthetic leather with double stitching and piping
   - src: ../../../assets/produk/spare-tire-cover/terpasang-suv-kecil.jpg
-    alt: Black spare tire cover fitted on the rear door of a compact SUV in a car park
+    alt: Black spare tire cover fitted on the rear door of a compact SUV in a parking lot
   - src: ../../../assets/produk/spare-tire-cover/terpasang-suv-besar.jpg
     alt: Black spare tire cover fitted on the rear door of a large off-road SUV
   - src: ../../../assets/produk/spare-tire-cover/ukuran-kecil-dan-besar.jpg
@@ -96,7 +96,7 @@ faq:
   - tanya: Can I order a single spare tire cover?
     jawab: Yes. Orders start from 1 unit.
   - tanya: Do you ship outside Java?
-    jawab: We ship anywhere in Indonesia. Shipping is free to Java and Bali. The cost for other regions is confirmed when we confirm your order.
+    jawab: We ship anywhere in Indonesia. Shipping is free to Java and Bali. Shipping costs to other regions are confirmed along with your order.
   - tanya: How do I care for a synthetic leather spare tire cover?
     jawab: Wipe dust and dirt off the surface with a soft cloth. For mud or stuck-on dirt, clean gently and avoid harsh cleaners that can damage the surface or the print.
 ---

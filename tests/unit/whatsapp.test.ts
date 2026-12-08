@@ -84,7 +84,7 @@ describe('waOrderText', () => {
     expect(msg).toContain("Printed design: Yes (free), I'll send my design/logo in this chat");
     expect(msg).toContain('Notes: Call first');
     expect(msg).not.toContain('Rp');
-    expect(msg).not.toContain('Colour');
+    expect(msg).not.toContain('Color');
   });
 
   it('clamps quantity to 1–99', () => {

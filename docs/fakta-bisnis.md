@@ -47,3 +47,6 @@ baru, atau dijadikan dasar klaim tambahan.
 
 - Bahasa Indonesia sehari-hari yang sopan ("Anda"), langsung, tanpa hiperbola. Versi Inggris setara isinya.
 - Tanpa emoji, tanpa tanda seru beruntun, tanpa "terbaik/nomor 1" atau klaim lain yang tidak ada buktinya.
+- Tulis "jip" (bukan "Jeep") untuk jenis mobil; "Jeep" hanya untuk merek. Tombol pesanan: "Kirim pesanan via WhatsApp".
+- Ukuran: "di bawah 80 cm, umumnya pada velg R15–R16" (bukan "atau umumnya"). Ring R17 ke atas selalu Ukuran Besar.
+- Versi Inggris memakai ejaan Amerika (tire, color, center, meters) dan tanggal "December 8, 2026".
