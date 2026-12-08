@@ -3,19 +3,19 @@ import type { Locale } from '../i18n/ui';
 import { t } from '../i18n/ui';
 import WaButton from './WaButton.astro';
 
-interface Props { locale: Locale; productName?: string }
-const { locale, productName } = Astro.props;
+interface Props { locale: Locale; productName?: string; title?: string; text?: string; label?: string; href?: string }
+const { locale, productName, title, label, href } = Astro.props;
 const d = t(locale).content;
-const text = productName ? d.ctaTextProduct.replace('{product}', productName) : d.ctaText;
+const text = Astro.props.text ?? (productName ? d.ctaTextProduct.replace('{product}', productName) : d.ctaText);
 ---
 <section class="panel rounded-(--radius-card) px-8 py-12 sm:px-14 sm:py-16">
-  <div class="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
+  <div class="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
     <div>
-      <h2 class="text-[2rem] leading-[1.1] sm:text-5xl">{d.ctaTitle}</h2>
+      <h2 class="text-[2rem] leading-[1.1] sm:text-5xl">{title ?? d.ctaTitle}</h2>
       <p class="mt-5 max-w-xl text-lg leading-relaxed text-panel-muted">{text}</p>
     </div>
     <div class="lg:justify-self-end">
-      <WaButton locale={locale} productName={productName} variant="primary" />
+      <WaButton locale={locale} productName={productName} variant="primary" label={label} href={href} class="h-auto whitespace-normal" />
     </div>
   </div>
 </section>

@@ -6,7 +6,7 @@ const waText = async (loc: import('@playwright/test').Locator) =>
 
 test('product page asks about the product on WhatsApp', async ({ page }) => {
   await page.goto('/produk/cover-ban-serep-premium/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cover Ban Serep Premium');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jual Cover Ban Serep Mobil Premium, Pas dan Bisa Custom Logo');
 
   const ask = page.locator(`main ${WA}`, { hasText: 'Tanya Cover Ban Serep Premium' }).first();
   await expect(ask).toBeVisible();
@@ -128,7 +128,7 @@ test('ticking the print option asks the customer to send a design', async ({ pag
 
 test('english product page uses the english name in WhatsApp text', async ({ page }) => {
   await page.goto('/en/products/spare-tire-cover/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Premium Spare Tire Cover');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Buy a Premium Car Spare Tire Cover That Fits, with Your Own Logo');
   const ask = page.locator(`main ${WA}`, { hasText: 'Ask about the Premium Spare Tire Cover' }).first();
   expect(await waText(ask)).toContain("I'm interested in *Premium Spare Tire Cover*");
 });
@@ -149,13 +149,17 @@ test('language switcher keeps the same product', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('home shows the one product without prices', async ({ page }) => {
+test('home shows both sizes with prices and the one product', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cover ban serep premium, pas di ban Anda');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cover Ban Serep Mobil Premium, Pas Sesuai Ukuran Ban Anda');
+  await page.getByRole('link', { name: 'Lihat Pilihan Ukuran' }).click();
+  await expect(page).toHaveURL(/#ukuran$/);
+  const sizes = page.locator('#ukuran li');
+  await expect(sizes).toHaveCount(2);
+  await expect(sizes.nth(0)).toContainText('Rp 799.000');
+  await expect(sizes.nth(1)).toContainText('Rp 999.000');
   const rows = page.locator('#produk li');
   await expect(rows).toHaveCount(1);
-  await expect(rows.nth(0)).toContainText('Ukuran Kecil dan Besar');
-  await expect(page.locator('main')).not.toContainText('Rp ');
   await rows.nth(0).getByRole('link', { name: 'Cover Ban Serep Premium', exact: true }).click();
   await expect(page).toHaveURL(/\/produk\/cover-ban-serep-premium\/$/);
 });
@@ -171,7 +175,7 @@ test('collection page cards are fully clickable', async ({ page }) => {
 
 test('home lists the latest articles', async ({ page }) => {
   await page.goto('/en/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Premium spare tire covers that fit your tire');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Premium Car Spare Tire Covers, Sized to Fit Your Tire');
   await expect(page.getByRole('heading', { name: 'Guides', exact: true })).toHaveCount(1);
   await expect(
     page.getByRole('link', { name: 'How to read your spare tire size before ordering a cover' }),

@@ -8,7 +8,7 @@ Hanya fakta yang sudah dikonfirmasi pemilik. Klaim lain tandai `[NEED: ...]`, ja
 - Dua ukuran saja (pemilik hanya memproduksi dua ini):
   - **Kecil**: Rp 799.000. Contoh mobil: Jimny, Katana, Escudo, Grand Vitara, Rush dan Terios lama.
   - **Besar**: Rp 999.000. Contoh mobil: Wrangler, Defender, G-Class, FJ Cruiser, Prado.
-- Harga hanya tampil di form pesanan (keputusan pemilik), bukan di teks halaman.
+- Harga tampil di beranda, halaman produk, FAQ dan data terstruktur (keputusan pemilik, Desember 2026).
 - Cetak desain/logo gratis, tanpa biaya tambahan.
 - Tidak ada lubang/potongan kamera mundur.
 - `[NEED: konfirmasi]` bahan (saat ini ditulis "kulit sintetis tebal", jahitan ganda dan piping) dan metode cetak.

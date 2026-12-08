@@ -39,8 +39,10 @@ describe('jsonld', () => {
   });
   it('product', () => {
     const p: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id' });
-    // Prices are only shown in the order form, so the product carries no offer.
+    // Without prices the product carries no offer.
     expect(p).not.toHaveProperty('offers');
+    const priced: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id', harga: [{ nama: 'Kecil', harga: 799000 }] });
+    expect(priced.offers).toEqual([{ '@type': 'Offer', name: 'Kecil', price: 799000, priceCurrency: 'IDR', url: 'https://x.com/produk/n/', seller: { '@id': 'https://x.com/#organization' } }]);
     expect(p.brand['@id']).toBe('https://x.com/#organization');
     expect(p.url).toBe('https://x.com/produk/n/');
     expect(p.image[0]).toBe('https://x.com/a.png');

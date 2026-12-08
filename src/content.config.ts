@@ -17,6 +17,13 @@ const produk = defineCollection({
       slug: z.string(),
       nama: z.string(),
       namaAlternatif: z.string(),
+      /** Page heading (h1); `nama` stays the product's name in cards, breadcrumbs and WhatsApp messages. */
+      judul: z.string(),
+      /** Small line above the h1. */
+      kicker: z.string(),
+      /** Opening paragraphs under the h1. */
+      pembuka: z.array(z.string()).min(1),
+      spesifikasi: z.array(z.object({ k: z.string(), v: z.string() })).min(3),
       urutan: z.number().int(),
       ringkasan: z.string().max(320),
       deskripsiMeta: z.string().min(50).max(160),
@@ -24,7 +31,7 @@ const produk = defineCollection({
       aplikasi: z.array(z.string()).min(3),
       fitur: z.array(z.string()).min(4),
       /**
-       * Cover sizes with their fixed price (shown only in the order form): kecil first, then besar. Which size a tire takes is worked out
+       * Cover sizes with their fixed price: kecil first, then besar. Which size a tire takes is worked out
        * in src/data/ukuran-ban.ts (ukuranCover). The first entry is selected by default in the order form.
        */
       varian: z
@@ -39,7 +46,7 @@ const produk = defineCollection({
         .refine((v) => v.map((x) => x.ukuran).join() === ukuranCoverList.join(), 'varian must be kecil then besar'),
       warna: z.array(z.string()).min(1),
       infoPesanan: z.array(z.string()).min(3),
-      faq: z.array(z.object({ tanya: z.string(), jawab: z.string() })).min(3).max(6),
+      faq: z.array(z.object({ tanya: z.string(), jawab: z.string() })).min(3).max(12),
       youtube: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
       terkait: z.array(z.enum(produkKeys)).max(3).default([]),
     }),

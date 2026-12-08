@@ -1,12 +1,38 @@
 ---
-# TODO-KONFIRMASI: bahan dan metode cetak masih contoh; mohon dicek pemilik. Harga (Kecil Rp 799.000, Besar Rp 999.000, hanya tampil di form pesanan), warna hitam polos, gratis desain cetak, gratis ongkir Jawa & Bali, dan tidak ada potongan kamera mundur sudah dikonfirmasi pemilik.
+# TODO-KONFIRMASI: bahan dan metode cetak masih contoh; mohon dicek pemilik. Harga (Kecil Rp 799.000, Besar Rp 999.000), warna hitam polos, gratis desain cetak, gratis ongkir Jawa & Bali, dan tidak ada potongan kamera mundur sudah dikonfirmasi pemilik.
 kunci: spare-tire-cover
 slug: cover-ban-serep-premium
 nama: Cover Ban Serep Premium
 namaAlternatif: Premium Spare Tire Cover
+judul: Jual Cover Ban Serep Mobil Premium, Pas dan Bisa Custom Logo
+kicker: Cover ban serep mobil premium | Custom logo gratis
+pembuka: 
+  - Percantik sekaligus lindungi ban serep Anda dengan cover ban serep mobil premium berbahan kulit sintetis tebal. Dibuat mengikuti ukuran diameter ban, dilengkapi jahitan ganda, finishing piping, serta tali elastis dan pengunci agar terpasang lebih rapat.
+  - Tersedia untuk SUV dan Jeep dengan ban serep di pintu belakang. Tambahkan logo komunitas, nama, monogram, atau desain sendiri tanpa biaya cetak tambahan.
+spesifikasi: 
+  - k: Material
+    v: Kulit sintetis tebal
+  - k: Warna dasar
+    v: Hitam
+  - k: Jahitan
+    v: Jahitan ganda
+  - k: Finishing
+    v: Piping pada tepian
+  - k: Lapisan dalam
+    v: Lapisan untuk membantu melindungi velg
+  - k: Pengunci
+    v: Tali elastis dan pengunci
+  - k: Desain
+    v: Polos atau custom print
+  - k: Minimum pemesanan
+    v: 1 unit
+  - k: Pengiriman
+    v: Seluruh Indonesia
+  - k: Gratis ongkir
+    v: Jawa dan Bali
 urutan: 1
 ringkasan: Cover ban serep premium untuk SUV dan jip dengan ban serep di pintu belakang. Kulit sintetis tebal berjahitan ganda melindungi ban dari panas, hujan dan lumpur, dan polanya mengikuti ukuran ban Anda sehingga menempel rapat. Hitam polos, atau dengan logo, monogram dan nama klub yang kami cetak gratis.
-deskripsiMeta: Cover ban serep premium hitam dari kulit sintetis tebal, ukuran Kecil dan Besar. Cetak logo tanpa biaya tambahan, gratis ongkir Jawa & Bali.
+deskripsiMeta: Pesan cover ban serep mobil premium berbahan kulit sintetis tebal. Ukuran Kecil dan Besar, gratis cetak logo custom, jahitan ganda, gratis ongkir Jawa & Bali.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
     alt: Cover ban serep premium hitam polos dari kulit sintetis dengan jahitan ganda dan piping
@@ -51,32 +77,52 @@ infoPesanan:
   - File desain atau logo bila ingin dicetak (PNG, PDF, atau AI beresolusi tinggi)
   - Alamat pengiriman lengkap
 faq:
-  - tanya: Bagaimana kalau saya salah memilih ukuran?
-    jawab: Kami memeriksa ukuran setiap pesanan sebelum produksi. Bila ukuran yang dipilih tidak cocok dengan mobil atau kode ban Anda, kami kabari lewat WhatsApp dan menyesuaikannya sebelum cover dijahit.
-  - tanya: Bagaimana memastikan cover ban serep premium pas di ban saya?
-    jawab: Lihat kode di dinding ban serep, misalnya 265/70 R17. Ring R17 ke atas atau ban berdiameter 80 cm ke atas memakai Ukuran Besar, selebihnya Ukuran Kecil. Bila ragu, tulis tipe mobil di catatan pesanan dan kami pastikan ukurannya sebelum produksi.
+  - tanya: Apa itu cover ban serep mobil?
+    jawab: Cover ban serep mobil adalah penutup yang dipasang pada ban cadangan, umumnya di bagian belakang kendaraan. Cover membantu melindungi permukaan ban dari paparan cuaca, debu, dan cipratan lumpur sekaligus membuat tampilan belakang mobil lebih rapi.
+  - tanya: Apa fungsi cover ban serep?
+    jawab: Cover ban serep membantu melindungi permukaan ban cadangan dari sinar matahari, hujan, debu, dan cipratan lumpur. Cover juga dapat memberikan tampilan yang lebih rapi dan personal pada bagian belakang kendaraan.
+  - tanya: Apakah cover ban serep tersedia untuk semua jenis mobil?
+    jawab: Produk ini ditujukan untuk SUV dan Jeep yang menggunakan ban serep di pintu belakang. Untuk memastikan kesesuaian, kirimkan merek dan tipe mobil serta kode ukuran ban serep melalui WhatsApp.
+  - tanya: Bagaimana cara mengetahui ukuran cover ban serep yang tepat?
+    jawab: Periksa kode ukuran pada dinding ban serep, misalnya 265/70 R17. Anda juga dapat mengirim foto kode tersebut melalui WhatsApp agar kami bantu memeriksa pilihan ukuran sebelum produksi.
+  - tanya: Apa perbedaan cover ban serep ukuran Kecil dan Besar?
+    jawab: Ukuran Kecil ditujukan untuk ban berdiameter di bawah 80 cm atau umumnya velg R15–R16. Ukuran Besar ditujukan untuk ban berdiameter 80 cm ke atas atau umumnya velg R17–R20. Diameter ban tetap perlu diperiksa untuk memastikan pilihan yang tepat.
   - tanya: Berapa harga cover ban serep premium?
-    jawab: Harga ditentukan oleh ukuran cover, Kecil atau Besar. Ukuran Besar untuk ban berdiameter 80 cm ke atas atau velg R17–R20, ukuran Kecil untuk selebihnya. Harga dan total pesanan tampil di form pesanan setelah ukuran terpilih, dan sudah termasuk cetak desain. Pengiriman ke Jawa dan Bali bebas ongkos kirim.
-  - tanya: Bisakah cover dicetak dengan logo atau desain sendiri?
-    jawab: Bisa, tanpa biaya tambahan. Centang pilihan cetak desain di form pesanan, lalu kirimkan logo, monogram, atau ide desain lewat WhatsApp. Kami mengirim mockup terlebih dahulu dan cover dicetak setelah Anda menyetujuinya. Kami hanya mencetak desain milik Anda atau yang penggunaannya telah mendapat izin.
-  - tanya: File seperti apa yang dibutuhkan untuk cetak desain?
-    jawab: File beresolusi tinggi memberikan hasil terbaik, misalnya PNG minimal 2000 piksel, PDF, atau file vektor (AI/SVG). Bila Anda baru memiliki ide atau sketsa, kirimkan saja; kami bantu menyiapkannya menjadi desain siap cetak.
+    jawab: Harga cover ban serep premium adalah Rp 799.000 untuk Ukuran Kecil dan Rp 999.000 untuk Ukuran Besar.
+  - tanya: Apakah cover ban serep bisa dicetak dengan logo sendiri?
+    jawab: Bisa. Cover dapat ditambahkan logo komunitas, nama, monogram, atau desain pilihan Anda. Mockup akan dikirim untuk diperiksa sebelum produksi.
+  - tanya: Apakah cetak logo dikenakan biaya tambahan?
+    jawab: Tidak. Cetak logo atau desain custom tersedia tanpa biaya tambahan. Desain akan dibuatkan mockup untuk persetujuan sebelum dicetak.
+  - tanya: Apakah bisa memesan cover ban serep satu unit?
+    jawab: Bisa. Pemesanan cover ban serep tersedia mulai dari 1 unit.
+  - tanya: Apakah tersedia pengiriman ke luar Pulau Jawa?
+    jawab: Pengiriman tersedia ke seluruh Indonesia. Gratis ongkir berlaku untuk wilayah Jawa dan Bali. Biaya pengiriman ke wilayah lain akan diinformasikan saat konfirmasi pesanan.
   - tanya: Bagaimana cara merawat cover ban serep berbahan kulit sintetis?
-    jawab: Lap dengan kain basah dan sabun lembut, lalu biarkan kering. Hindari cairan pelarut keras dan sikat kasar agar permukaannya tetap awet.
+    jawab: Bersihkan debu dan kotoran pada permukaan cover menggunakan kain lembut. Untuk lumpur atau kotoran yang menempel, bersihkan secara perlahan dan hindari penggunaan bahan pembersih keras yang dapat merusak permukaan atau cetakan.
 ---
 
-## Pas mengikuti ukuran ban Anda
+## Cover Ban Serep Mobil untuk Perlindungan dan Tampilan Lebih Rapi
 
-Cover ban serep ukuran umum sering kelonggaran atau kesempitan. Yang longgar mengepak dan bergetar saat mobil melaju, yang sempit sulit dipasang dan cepat kendur. Cover ban serep premium kami dipola mengikuti diameter ban Anda, sehingga permukaan depannya rata dan sisinya menempel rapat.
+Ban serep yang berada di bagian belakang kendaraan terpapar kondisi cuaca dan lingkungan jalan. Menggunakan cover ban serep membantu melindungi permukaan ban dari paparan sinar matahari, hujan, debu, dan cipratan lumpur.
 
-## Bahan yang tahan cuaca jalanan
+Cover ban serep premium kami dibuat mengikuti diameter ban kendaraan Anda. Selain memberikan perlindungan tambahan, cover membantu membuat tampilan bagian belakang mobil lebih bersih dan rapi.
 
-Kulit sintetis tebal menahan sinar matahari, hujan, debu, dan cipratan lumpur. Jahitan ganda dan pinggiran piping menjaga bentuk cover tetap tegas, bahkan setelah dipakai melewati jalan off-road.
+### Ukuran Mengikuti Diameter Ban
 
-## Cetak desain tanpa biaya tambahan
+Ukuran cover diperiksa berdasarkan kode atau diameter ban serep agar tidak terlalu longgar atau terlalu sempit.
 
-Monogram pemilik, lambang klub, atau logo perusahaan dapat dicetak di atas cover hitam polos tanpa biaya tambahan. Posisi, ukuran, dan warna desain Anda tinjau terlebih dahulu melalui mockup, dan cover dicetak setelah desain disetujui.
+### Material Kulit Sintetis Tebal
 
-## Cara memesan
+Permukaan bertekstur mudah dibersihkan dan sesuai untuk penggunaan kendaraan sehari-hari maupun kendaraan yang melewati jalur off-road.
 
-Pilih Ukuran Kecil atau Besar pada form pesanan; harganya langsung tampil. Tentukan jumlah, lengkapi data pengiriman, lalu tekan tombol pesan. WhatsApp terbuka dengan pesanan yang sudah tersusun lengkap, dan kami membalas dengan konfirmasi serta rincian pembayaran. Pengiriman ke Jawa dan Bali bebas ongkos kirim.
+### Jahitan Ganda dan Piping
+
+Jahitan dua baris serta finishing tepian membantu menghasilkan bentuk cover yang terlihat rapi.
+
+### Lapisan Dalam untuk Membantu Melindungi Velg
+
+Bagian dalam cover dilapisi bahan lembut untuk membantu mengurangi risiko goresan pada velg saat cover dipasang dan dilepas.
+
+### Tali Elastis dan Pengunci
+
+Tali elastis dan pengunci di bagian belakang membantu menjaga cover tetap terpasang pada ban.

@@ -76,18 +76,33 @@ export function productJsonLd(
   site: URL,
   p: {
     nama: string; ringkasan: string; path: string; gambar: string[]; locale: Locale;
+    /** Fixed price per cover size, in rupiah. */
+    harga?: { nama: string; harga: number }[];
   },
 ): object {
+  const url = abs(site, p.path);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.nama,
     description: p.ringkasan,
-    url: abs(site, p.path),
+    url,
     image: p.gambar.map((g) => imageUrl(site, g)),
     inLanguage: p.locale,
     brand: { '@id': orgId(site) },
     manufacturer: { '@id': orgId(site) },
+    ...(p.harga?.length
+      ? {
+          offers: p.harga.map((h) => ({
+            '@type': 'Offer',
+            name: h.nama,
+            price: h.harga,
+            priceCurrency: 'IDR',
+            url,
+            seller: { '@id': orgId(site) },
+          })),
+        }
+      : {}),
   };
 }
 

@@ -1,0 +1,43 @@
+---
+/** Dark panel with the two cover sizes and their prices, plus a WhatsApp size check. */
+import WaButton from './WaButton.astro';
+import type { Locale } from '../i18n/ui';
+import { rupiah } from '../lib/format';
+
+interface Props {
+  locale: Locale;
+  id: string;
+  title: string;
+  lead: string;
+  /** One card per size, in the order kecil, besar. */
+  sizes: { title: string; harga: number; text: string }[];
+  note: string;
+  ctaLabel: string;
+  ctaHref: string;
+  link?: { href: string; label: string };
+}
+const { locale, id, title, lead, sizes, note, ctaLabel, ctaHref, link } = Astro.props;
+---
+<section id={id} aria-labelledby={`${id}-title`} class="panel scroll-mt-20">
+  <div class="tread" aria-hidden="true"></div>
+  <div class="container-site grid gap-12 py-20 sm:py-24 lg:grid-cols-[1fr_1.25fr] lg:items-start">
+    <div>
+      <h2 id={`${id}-title`} class="text-[2rem] leading-[1.08] sm:text-[2.75rem]">{title}</h2>
+      <p class="mt-5 text-lg leading-relaxed text-panel-muted">{lead}</p>
+      <p class="mt-5 leading-relaxed text-panel-muted">{note}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <WaButton locale={locale} label={ctaLabel} href={ctaHref} />
+        {link && <a href={link.href} class="link">{link.label}</a>}
+      </div>
+    </div>
+    <ul class="grid gap-5 sm:grid-cols-2">
+      {sizes.map((s) => (
+        <li class="rounded-(--radius-card) border border-panel-border p-6 sm:p-7">
+          <h3 class="text-xl leading-snug">{s.title}</h3>
+          <p class="price mt-3 text-3xl text-accent-text">{rupiah(s.harga)}</p>
+          <p class="mt-4 text-[0.9375rem] leading-relaxed text-panel-muted">{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
