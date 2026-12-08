@@ -46,6 +46,8 @@ describe('jsonld', () => {
       url: 'https://x.com/produk/n/',
     });
     expect(p.offers).not.toHaveProperty('highPrice');
+    const two: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id', hargaMulai: 799000, hargaTertinggi: 999000 });
+    expect(two.offers).toMatchObject({ lowPrice: 799000, highPrice: 999000, offerCount: 2 });
     expect(p.brand['@id']).toBe('https://x.com/#organization');
     expect(p.url).toBe('https://x.com/produk/n/');
     expect(p.image[0]).toBe('https://x.com/a.png');

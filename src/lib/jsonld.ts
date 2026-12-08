@@ -76,8 +76,9 @@ export function productJsonLd(
   site: URL,
   p: {
     nama: string; ringkasan: string; path: string; gambar: string[]; locale: Locale;
-    /** Starting price in IDR; emitted as an AggregateOffer with only lowPrice. */
+    /** Lowest and highest cover price in IDR, emitted as an AggregateOffer. */
     hargaMulai: number;
+    hargaTertinggi?: number;
   },
 ): object {
   return {
@@ -94,6 +95,7 @@ export function productJsonLd(
       '@type': 'AggregateOffer',
       priceCurrency: 'IDR',
       lowPrice: p.hargaMulai,
+      ...(p.hargaTertinggi && p.hargaTertinggi > p.hargaMulai ? { highPrice: p.hargaTertinggi, offerCount: 2 } : {}),
       availability: 'https://schema.org/InStock',
       url: abs(site, p.path),
       seller: { '@id': orgId(site) },

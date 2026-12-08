@@ -3,15 +3,16 @@ import type { Locale } from '../i18n/ui';
 import { t } from '../i18n/ui';
 import { rupiah } from '../lib/format';
 import { waOrderLink } from '../lib/whatsapp';
-import { mobilPreset, pilihanLebar, pilihanProfil, pilihanRing } from '../data/ukuran-ban';
+import { mobilPreset, pilihanLebar, pilihanProfil, pilihanRing, type UkuranCover } from '../data/ukuran-ban';
 import WaIcon from './WaIcon.astro';
 
 interface Props {
   locale: Locale;
   product: string;
-  /** Starting price in IDR. */
+  /** Lowest price in IDR, shown as "From". */
   from: number;
-  varian: { nama: string; catatan?: string; diameterMaks: number }[];
+  /** Cover sizes with their price: kecil first, then besar. */
+  varian: { ukuran: UkuranCover; nama: string; catatan?: string; harga: number }[];
   warna: string[];
   custom?: boolean;
   id?: string;
@@ -19,7 +20,7 @@ interface Props {
 const { locale, product, from, varian, warna, custom = false, id = 'pesan' } = Astro.props;
 const d = t(locale).product;
 const first = varian[0]!;
-const href = waOrderLink(locale, { product, variant: first.nama, from, color: warna[0], qty: 1, custom });
+const href = waOrderLink(locale, { product, variant: first.nama, price: first.harga, color: warna[0], qty: 1, custom });
 const showColors = warna.length > 1;
 const c = {
   id: {
@@ -54,8 +55,8 @@ const tireSelects = [
 ];
 // Result templates for the client script; {code}, {mm} and {size} are filled in there.
 const result = {
-  id: { ok: '{code}: diameter ±{mm} mm, cocok dengan cover {size}.', big: '{code}: diameter ±{mm} mm, lebih besar dari ukuran kami. Kirim pesan, kami cek dulu.', unknown: 'Kirim foto dinding ban di chat, kami hitung ukurannya.' },
-  en: { ok: '{code}: about {mm} mm across, which fits the {size} cover.', big: '{code}: about {mm} mm across, larger than our sizes. Send the message and we will check.', unknown: 'Send a photo of the sidewall in the chat and we will work out the size.' },
+  id: { ok: '{code}: diameter ±{mm} mm, cocok dengan cover {size}.', unknown: 'Kirim foto dinding ban di chat, kami hitung ukurannya.' },
+  en: { ok: '{code}: about {mm} mm across, which fits the {size} cover.', unknown: 'Send a photo of the sidewall in the chat and we will work out the size.' },
 }[locale];
 ---
 <section
@@ -65,7 +66,6 @@ const result = {
   data-order
   data-locale={locale}
   data-product={product}
-  data-from={from}
   data-custom={custom ? '1' : undefined}
   data-result={JSON.stringify(result)}
   data-color={warna[0]}
@@ -110,9 +110,9 @@ const result = {
       <div class="grid gap-2 sm:grid-cols-2">
         {varian.map((v, i) => (
           <label class="chip chip-block">
-            <input type="radio" name={`${id}-varian`} value={v.nama} data-max={v.diameterMaks} checked={i === 0} />
+            <input type="radio" name={`${id}-varian`} value={v.nama} data-ukuran={v.ukuran} data-harga={v.harga} checked={i === 0} />
             <span>
-              {v.nama}
+              <strong class="flex flex-wrap items-baseline justify-between gap-x-3 font-semibold">{v.nama}<em class="price not-italic tabular-nums">{rupiah(v.harga)}</em></strong>
               {v.catatan && <small class="text-[0.8125rem] font-normal text-muted">{v.catatan}</small>}
             </span>
           </label>
@@ -165,9 +165,8 @@ const result = {
   for (const box of document.querySelectorAll<HTMLElement>('[data-order]')) {
     const locale = box.dataset.locale === 'en' ? 'en' : 'id';
     const product = box.dataset.product ?? '';
-    const from = Number(box.dataset.from ?? 0);
     const custom = box.dataset.custom === '1';
-    const tpl = JSON.parse(box.dataset.result ?? '{}') as Record<'ok' | 'big' | 'unknown', string>;
+    const tpl = JSON.parse(box.dataset.result ?? '{}') as Record<'ok' | 'unknown', string>;
     const qtyInput = box.querySelector<HTMLInputElement>('[data-order-qty]')!;
     const link = box.querySelector<HTMLAnchorElement>('[data-order-link]')!;
     const carSelect = box.querySelector<HTMLSelectElement>('[data-car]')!;
@@ -191,10 +190,9 @@ const result = {
       if (unknown.checked) resultEl.textContent = tpl.unknown;
       else if (!b) resultEl.textContent = hint;
       else {
-        const mm = diameterBan(b);
-        const i = ukuranCover(sizes.map((r) => ({ diameterMaks: Number(r.dataset.max) })), mm);
-        if (pickSize && i >= 0) sizes[i]!.checked = true;
-        resultEl.textContent = fill(i >= 0 ? tpl.ok : tpl.big, { code: kodeBan(b), mm: String(mm), size: sizes[i]?.value ?? '' });
+        const size = sizes.find((r) => r.dataset.ukuran === ukuranCover(b));
+        if (pickSize && size) size.checked = true;
+        resultEl.textContent = fill(tpl.ok, { code: kodeBan(b), mm: String(diameterBan(b)), size: size?.value ?? '' });
       }
     };
 
@@ -206,7 +204,7 @@ const result = {
       link.href = waOrderLink(locale, {
         product,
         variant: v?.value ?? '',
-        from,
+        price: Number(v?.dataset.harga ?? 0),
         color: c?.value ?? box.dataset.color,
         qty: clamp(Number(qtyInput.value)),
         custom,

@@ -19,10 +19,10 @@ export function waLink(locale: Locale, productName?: string): string {
 
 export interface OrderInput {
   product: string;
-  /** Cover size name, e.g. "Ukuran S". */
+  /** Cover size name, e.g. "Ukuran Besar". */
   variant: string;
-  /** Starting price in IDR, quoted so the customer knows the reference price. */
-  from: number;
+  /** Price of that cover size in IDR. */
+  price: number;
   color?: string;
   qty: number;
   /** Custom-print products: the customer will send their design in the chat. */
@@ -37,7 +37,7 @@ export interface OrderInput {
   tireUnknown?: boolean;
 }
 
-/** Pre-filled order message: product, car, tire, cover size, colour and quantity; the final price is confirmed in the chat. */
+/** Pre-filled order message: product, car, tire, cover size with its price, colour and quantity; we confirm the order in the chat. */
 export function waOrderText(locale: Locale, o: OrderInput): string {
   const qty = Math.min(99, Math.max(1, Math.floor(o.qty) || 1));
   const id = locale === 'id';
@@ -53,25 +53,25 @@ export function waOrderText(locale: Locale, o: OrderInput): string {
         : '- Tire size (e.g. 195/80 R15): ';
   if (id) {
     return [
-      `Halo coverbanserep.id, saya ingin memesan *${o.product}* (mulai ${rupiah(o.from)}).`,
+      `Halo coverbanserep.id, saya ingin memesan *${o.product}*.`,
       car,
       tire,
-      `- Cover: ${o.variant}`,
+      `- Cover: ${o.variant} (${rupiah(o.price)})`,
       ...(o.color ? [`- Warna: ${o.color}`] : []),
       `- Jumlah: ${qty}`,
       ...(o.custom ? ['Desain/logo akan saya kirim lewat chat ini.'] : []),
-      'Mohon info harga final dan ongkos kirim ke alamat saya. Terima kasih.',
+      'Mohon konfirmasi pesanan dan total pembayarannya. Terima kasih.',
     ].join('\n');
   }
   return [
-    `Hello coverbanserep.id, I would like to order *${o.product}* (from ${rupiah(o.from)}).`,
+    `Hello coverbanserep.id, I would like to order *${o.product}*.`,
     car,
     tire,
-    `- Cover: ${o.variant}`,
+    `- Cover: ${o.variant} (${rupiah(o.price)})`,
     ...(o.color ? [`- Colour: ${o.color}`] : []),
     `- Quantity: ${qty}`,
     ...(o.custom ? ['I will send my design/logo in this chat.'] : []),
-    'Please let me know the final price and shipping cost to my address. Thank you.',
+    'Please confirm the order and the total to pay. Thank you.',
   ].join('\n');
 }
 

@@ -170,35 +170,27 @@ describe('pages', () => {
     }
   });
 
-  it('product pages show only starting prices and a pre-filled WhatsApp order link', () => {
-    const fromPrices: Record<string, number> = {
-      'cover-ban-serep-premium': 799000,
-      'spare-tire-cover': 799000,
-      'cover-ban-serep-custom-print': 999000,
-      'custom-print-spare-tire-cover': 999000,
-    };
+  it('product pages show the small and large cover prices and a pre-filled WhatsApp order link', () => {
     const allowed = new Set(['Rp 799.000', 'Rp 999.000']);
     for (const f of productFiles) {
       const doc = loadHtml(f);
-      const slug = f.split('/').at(-2)!;
-      const own = `Rp ${fromPrices[slug]!.toLocaleString('id-ID')}`;
       const main = doc.querySelector('main')!.text;
-      expect(main, f).toContain(own);
-      // Only "from" prices appear: no per-size price list.
+      for (const p of allowed) expect(main, f).toContain(p);
       for (const m of main.matchAll(/Rp \d{1,3}(?:\.\d{3})+/g)) expect(allowed.has(m[0]), `${f}: ${m[0]}`).toBe(true);
-      expect(doc.querySelector('main table'), f).toBeNull();
+      expect(main, f).toMatch(f.startsWith('en/') ? /Free shipping across Java and Bali/ : /Gratis ongkir se-Jawa & Bali/);
       const order = doc.querySelector('a[data-order-link]');
       expect(order, f).toBeTruthy();
       const text = new URL(order!.getAttribute('href')!).searchParams.get('text') ?? '';
-      expect(text, f).toMatch(f.startsWith('en/') ? /I would like to order \*.+\* \(from Rp / : /saya ingin memesan \*.+\* \(mulai Rp /);
-      expect(text, f).toContain(own);
+      expect(text, f).toMatch(f.startsWith('en/') ? /I would like to order \*.+\*\./ : /saya ingin memesan \*.+\*\./);
+      // The small cover is selected by default, with its price in the message.
+      expect(text, f).toContain(f.startsWith('en/') ? '- Cover: Small (Rp 799.000)' : '- Cover: Ukuran Kecil (Rp 799.000)');
       const offers = doc
         .querySelectorAll('script[type="application/ld+json"]')
         .map((b) => JSON.parse(b.text))
         .find((d) => d['@type'] === 'Product')?.offers;
       expect(offers?.priceCurrency, f).toBe('IDR');
-      expect(offers?.lowPrice, f).toBe(fromPrices[slug]);
-      expect(offers, f).not.toHaveProperty('highPrice');
+      expect(offers?.lowPrice, f).toBe(799000);
+      expect(offers?.highPrice, f).toBe(999000);
     }
   });
 

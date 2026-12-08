@@ -47,6 +47,15 @@ export const kodeBan = (b: Ban): string => `${b.lebar}/${b.profil} R${b.ring}`;
 /** Outer tire diameter in millimetres: the rim plus two sidewalls. */
 export const diameterBan = (b: Ban): number => Math.round(b.ring * 25.4 + (2 * b.lebar * b.profil) / 100);
 
-/** Index of the smallest cover that fits a tire of `diameter` mm, or -1 when it is larger than every cover. */
-export const ukuranCover = (varian: { diameterMaks: number }[], diameter: number): number =>
-  varian.findIndex((v) => diameter <= v.diameterMaks);
+/** Cover sizes: kecil (small) and besar (large). */
+export const ukuranCoverList = ['kecil', 'besar'] as const;
+export type UkuranCover = (typeof ukuranCoverList)[number];
+
+/** Tires at least this many millimetres across (80 cm) take the large cover. */
+export const besarDiameterMin = 800;
+/** Tires on rims this size or larger (R17–R20) take the large cover. */
+export const besarRingMin = 17;
+
+/** Cover size for a tire: besar for tires 80 cm across or more, or on R17–R20 rims; kecil otherwise. */
+export const ukuranCover = (b: Ban): UkuranCover =>
+  b.ring >= besarRingMin || diameterBan(b) >= besarDiameterMin ? 'besar' : 'kecil';

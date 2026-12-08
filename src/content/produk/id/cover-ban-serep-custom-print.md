@@ -1,13 +1,13 @@
 ---
-# TODO-KONFIRMASI: harga mulai, metode cetak, pilihan ukuran (S–XL menurut diameter ban), dan layanan bantuan desain masih contoh; mohon dicek pemilik.
+# TODO-KONFIRMASI: metode cetak masih contoh; mohon dicek pemilik. Harga (Kecil Rp 799.000, Besar Rp 999.000), cover hitam polos, gratis desain cetak, dan gratis ongkir Jawa & Bali sudah dikonfirmasi pemilik.
 kunci: custom-print-spare-tire-cover
 slug: cover-ban-serep-custom-print
 nama: Custom Print Cover Ban Serep
 namaAlternatif: Custom Printed Spare Tire Cover
 urutan: 2
-hargaMulai: 999000
-ringkasan: Custom print cover ban serep membawa desain Anda sendiri, seperti logo, monogram, nama klub, atau karya seni, ke cover ban serep premium. Dicetak full color di atas bahan yang sama dengan cover ban serep premium, dan mockup dikirim untuk disetujui sebelum dicetak.
-deskripsiMeta: Custom print cover ban serep premium dengan logo, monogram, atau desain Anda. Mockup sebelum cetak, bisa 1 pcs. Mulai Rp 999.000. Order via WhatsApp.
+hargaMulai: 799000
+ringkasan: Custom print cover ban serep membawa desain Anda sendiri, seperti logo, monogram, nama klub, atau karya seni, ke cover ban serep premium hitam polos. Desain cetak gratis, harganya sama dengan cover polos, dan mockup dikirim untuk disetujui sebelum dicetak.
+deskripsiMeta: Custom print cover ban serep hitam dengan logo atau desain Anda, gratis desain cetak. Kecil Rp 799.000, Besar Rp 999.000. Gratis ongkir Jawa & Bali.
 gambar:
   - src: ../../../assets/produk/custom-print-spare-tire-cover/utama.svg
     alt: Ilustrasi cover ban serep dengan cetakan monogram dan pemandangan pegunungan, di samping lembar mockup desainnya
@@ -18,26 +18,23 @@ aplikasi:
   - Hadiah personal untuk pemilik SUV dan jip
 customPrint: true
 fitur:
-  - Cetak full color mengikuti desain yang Anda kirim
+  - Gratis desain cetak, harga sama dengan cover polos
+  - Cetak full color di atas cover hitam polos, mengikuti desain yang Anda kirim
   - Mockup desain dikirim untuk disetujui sebelum dicetak
   - Bantuan merapikan logo, monogram, dan tata letak teks
   - Bahan dasar kulit sintetis tebal dengan jahitan ganda
   - Bisa dipesan mulai 1 pcs
 varian:
-  - nama: Ukuran S
-    catatan: Ban hingga 700 mm, cetak full color satu sisi
-    diameterMaks: 700
-  - nama: Ukuran M
-    catatan: Ban 701–760 mm, cetak full color satu sisi
-    diameterMaks: 760
-  - nama: Ukuran L
-    catatan: Ban 761–820 mm, cetak full color satu sisi
-    diameterMaks: 820
-  - nama: Ukuran XL
-    catatan: Ban 821–900 mm, cetak full color satu sisi
-    diameterMaks: 900
+  - ukuran: kecil
+    nama: Ukuran Kecil
+    catatan: "Ban di bawah 80 cm, ring R15–R16, cetak satu sisi"
+    harga: 799000
+  - ukuran: besar
+    nama: Ukuran Besar
+    catatan: "Ban 80 cm ke atas atau ring R17–R20, cetak satu sisi"
+    harga: 999000
 warna:
-  - Full color sesuai desain
+  - Hitam
 infoPesanan:
   - File desain atau logo (PNG, PDF, atau AI dengan resolusi tinggi)
   - Teks yang ingin dicetak, bila ada
@@ -48,8 +45,8 @@ faq:
     jawab: File beresolusi tinggi lebih baik, misalnya PNG minimal 2000 piksel, PDF, atau file vektor (AI/SVG). Bila Anda hanya punya ide atau sketsa, kirim saja; kami bantu merapikannya menjadi desain siap cetak.
   - tanya: Apakah saya bisa melihat hasilnya sebelum dicetak?
     jawab: Bisa. Kami mengirim mockup desain di atas cover lewat WhatsApp. Cover baru dicetak setelah Anda menyetujui mockup tersebut.
-  - tanya: Kenapa harga yang tertulis adalah harga mulai?
-    jawab: Harga final bergantung pada ukuran cover dan kerumitan desain. Rp 999.000 adalah harga untuk ukuran S; harga untuk pesanan Anda kami kirim lewat WhatsApp sebelum pembayaran.
+  - tanya: Apakah desain cetak dikenakan biaya tambahan?
+    jawab: Tidak. Desain cetak gratis, jadi harganya sama dengan cover polos, yaitu Ukuran Kecil Rp 799.000 dan Ukuran Besar Rp 999.000. Ongkos kirim gratis ke seluruh Jawa & Bali.
   - tanya: Apakah boleh mencetak logo merek atau karakter milik pihak lain?
     jawab: Kami hanya mencetak desain milik Anda sendiri atau yang sudah Anda kantongi izinnya. Untuk logo perusahaan, pastikan Anda berwenang menggunakannya.
 terkait:
@@ -58,7 +55,7 @@ terkait:
 
 ## Desain Anda, dibuat dengan rapi
 
-Monogram pemilik, lambang klub, atau logo perusahaan: apa pun desainnya, kami cetak full color di atas cover ban serep premium dengan bahan kulit sintetis tebal dan jahitan ganda.
+Monogram pemilik, lambang klub, atau logo perusahaan: apa pun desainnya, kami cetak di atas cover ban serep premium hitam polos dengan bahan kulit sintetis tebal dan jahitan ganda. Desain cetaknya gratis.
 
 ## Mockup sebelum dicetak
 
@@ -66,4 +63,4 @@ Setiap pesanan dimulai dengan mockup. Anda melihat posisi, ukuran, dan warna des
 
 ## Cara memesan
 
-Pilih mobil atau kode ukuran ban pada form pesanan agar ukuran cover terpilih otomatis, tentukan jumlah, kirim pesan WhatsApp yang sudah terisi, lalu lampirkan file desain atau ide Anda. Kami kirim mockup dan harga final sebelum produksi.
+Pilih mobil atau kode ukuran ban pada form pesanan agar ukuran cover terpilih otomatis, tentukan jumlah, kirim pesan WhatsApp yang sudah terisi, lalu lampirkan file desain atau ide Anda. Kami kirim mockup untuk disetujui sebelum produksi. Ongkos kirim gratis ke seluruh Jawa & Bali.
