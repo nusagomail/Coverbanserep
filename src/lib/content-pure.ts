@@ -2,13 +2,11 @@ import { locales, type Locale } from '../i18n/ui';
 
 export const produkKeys = [
   'spare-tire-cover',
-  'custom-print-spare-tire-cover',
 ] as const;
 export type ProdukKey = (typeof produkKeys)[number];
 
 export const slugId: Record<ProdukKey, string> = {
   'spare-tire-cover': 'cover-ban-serep-premium',
-  'custom-print-spare-tire-cover': 'cover-ban-serep-custom-print',
 };
 
 export const POSTS_PER_PAGE = 9;

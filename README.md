@@ -1,6 +1,6 @@
 # coverbanserep.id
 
-Situs coverbanserep.id (cover ban serep premium dan custom print cover ban serep),
+Situs coverbanserep.id (satu produk: cover ban serep premium, ukuran Kecil dan Besar, dengan desain cetak gratis),
 dwibahasa Indonesia (`/`) dan Inggris (`/en/`). Situs hanya menampilkan harga mulai. Pemesanan lewat WhatsApp:
 di setiap halaman produk ada form pesanan (ukuran, warna, jumlah) yang otomatis menyusun pesan WhatsApp;
 harga final dikonfirmasi lewat chat.
@@ -54,7 +54,7 @@ Job Lighthouse di GitHub Actions bersifat advisory (`continue-on-error`): kegaga
 
 1. Simpan foto (JPG/PNG/WebP, sebaiknya lebar ≥ 1600 px) di `src/assets/produk/<kunci>/`, misalnya
    `src/assets/produk/spare-tire-cover/cover-ban-serep-jimny-1.jpg`. `<kunci>` adalah nama folder yang sudah ada
-   (`spare-tire-cover`, `custom-print-spare-tire-cover`).
+   (`spare-tire-cover`; folder `custom-print-spare-tire-cover` berisi ilustrasi contoh cetak untuk galeri yang sama).
 2. Perbarui daftar `gambar` di **kedua** bahasa: `src/content/produk/id/<slug>.md` dan
    `src/content/produk/en/<kunci>.md`. Gambar pertama dipakai sebagai gambar utama.
 
@@ -83,7 +83,6 @@ varian:                      # selalu dua: kecil lalu besar
     nama: Ukuran Besar
     harga: 999000
 warna: [Hitam]               # satu warna = pilihan warna tidak ditampilkan
-customPrint: false           # true = pesan WhatsApp menambahkan catatan "desain dikirim lewat chat"
 ```
 
 Harga per ukuran tampil di halaman produk, tabel di halaman koleksi, form pesanan, pesan WhatsApp, `llms.txt`,
@@ -93,7 +92,11 @@ dan data terstruktur (`AggregateOffer` IDR dengan `lowPrice` dan `highPrice`). D
 Daftar mobil di form pesanan ada di `src/data/ukuran-ban.ts` (nama mobil dan ukuran ban standarnya). Saat pembeli
 memilih mobil atau kode ban, form menghitung diameter ban (ring × 25,4 + 2 × lebar × profil %) dan memilih
 **Ukuran Besar** bila diameternya 80 cm (800 mm) ke atas atau ring-nya R17–R20, selain itu **Ukuran Kecil**
-(aturan di `ukuranCover`).
+(aturan di `ukuranCover`). Form juga punya centang "Cetak logo atau desain sendiri (gratis)"; bila dicentang,
+pesan WhatsApp menambahkan catatan bahwa desain dikirim lewat chat.
+
+Halaman lama Custom Print (`/produk/cover-ban-serep-custom-print/` dan `/en/products/custom-print-spare-tire-cover/`)
+sudah digabung ke Cover Ban Serep Premium dan dialihkan (301) lewat `public/_redirects`.
 
 ## Desain
 

@@ -41,12 +41,8 @@ export const kataKunciHalaman: Record<'home' | 'products' | 'about' | 'contact' 
 
 export const kataKunciProduk: Record<ProdukKey, PerBahasa> = {
   'spare-tire-cover': {
-    id: { utama: 'cover ban serep premium', pendukung: ['sarung ban serep', 'cover ban serep kulit'] },
-    en: { utama: 'premium spare tire cover', pendukung: ['spare wheel cover', 'leather spare tire cover'] },
-  },
-  'custom-print-spare-tire-cover': {
-    id: { utama: 'custom print cover ban serep', pendukung: ['cover ban serep custom', 'cover ban serep logo'] },
-    en: { utama: 'custom printed spare tire cover', pendukung: ['custom spare tire cover', 'logo spare tire cover'] },
+    id: { utama: 'cover ban serep premium', pendukung: ['sarung ban serep', 'cover ban serep custom', 'cover ban serep logo'] },
+    en: { utama: 'premium spare tire cover', pendukung: ['spare wheel cover', 'custom spare tire cover', 'logo spare tire cover'] },
   },
 };
 

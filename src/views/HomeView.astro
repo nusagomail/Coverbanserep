@@ -28,7 +28,7 @@ const path = pagePath('home', locale);
 
 const copy = {
   id: {
-    title: 'Cover Ban Serep Premium dan Custom Print | coverbanserep.id',
+    title: 'Cover Ban Serep Premium, Gratis Desain Cetak | coverbanserep.id',
     description:
       'Cover ban serep premium hitam: Kecil Rp 799.000, Besar Rp 999.000. Gratis desain cetak dan gratis ongkir Jawa & Bali. Jimny sampai Wrangler.',
     h1: 'Cover ban serep premium untuk SUV dan jip',
@@ -41,7 +41,7 @@ const copy = {
       { k: 'Jahitan', v: 'Ganda, dengan piping' },
       { k: 'Desain cetak', v: 'Gratis' },
     ],
-    collectionTitle: 'Dua pilihan cover',
+    collectionTitle: 'Satu cover, dua ukuran',
     collectionLead: 'Ukuran Kecil Rp 799.000, Ukuran Besar Rp 999.000 (ban 80 cm ke atas atau ring R17–R20). Warna hitam polos, desain cetak gratis.',
     sizeTitle: 'Ukuran cover dihitung dari kode di dinding ban',
     sizeLead: 'Cari tulisan seperti ini di sisi ban serep Anda, lalu kirimkan ke kami. Dari kode itu kami menghitung diameter ban, jadi cover pas tanpa perlu Anda mengukur.',
@@ -76,11 +76,11 @@ const copy = {
       { tanya: 'Di mana saya menemukan ukuran ban serep?', jawab: 'Di dinding samping ban, berupa kode seperti 265/70 R17. Foto saja tulisan itu dan kirim lewat WhatsApp.' },
       { tanya: 'Berapa harga cover ban serep?', jawab: 'Ukuran Kecil Rp 799.000 dan Ukuran Besar Rp 999.000. Ukuran Besar untuk ban berdiameter 80 cm ke atas atau ber-ring R17–R20, selain itu Ukuran Kecil. Warnanya hitam polos dan desain cetak gratis.' },
       { tanya: 'Apakah ada ongkos kirim?', jawab: 'Gratis ongkir untuk alamat di seluruh Jawa dan Bali. Untuk alamat di luar Jawa dan Bali, ongkos kirim kami informasikan lewat WhatsApp sebelum pembayaran.' },
-      { tanya: 'Apakah bisa mencetak logo atau desain sendiri?', jawab: 'Bisa, dan desain cetaknya gratis, lewat Custom Print Cover Ban Serep. Kirim logo, monogram, atau ide desain; kami kirim mockup terlebih dahulu dan cover baru dicetak setelah Anda setuju.' },
+      { tanya: 'Apakah bisa mencetak logo atau desain sendiri?', jawab: 'Bisa, dan desain cetaknya gratis. Centang pilihan cetak desain di form pesanan, lalu kirim logo, monogram, atau ide desain; kami kirim mockup terlebih dahulu dan cover baru dicetak setelah Anda setuju.' },
     ],
   },
   en: {
-    title: 'Premium Spare Tire Covers and Custom Prints | coverbanserep.id',
+    title: 'Premium Spare Tire Covers, Free Print Design | coverbanserep.id',
     description:
       'Premium spare tire covers in black: Small Rp 799,000, Large Rp 999,000. Free print design and free shipping to Java and Bali. Jimny to Wrangler.',
     h1: 'Premium spare tire covers for SUVs and jeeps',
@@ -93,7 +93,7 @@ const copy = {
       { k: 'Stitching', v: 'Double, with piping' },
       { k: 'Print design', v: 'Free' },
     ],
-    collectionTitle: 'Two covers to choose from',
+    collectionTitle: 'One cover, two sizes',
     collectionLead: 'Small Rp 799,000, Large Rp 999,000 (tires 80 cm or more, or on R17–R20 rims). Plain black, with a free print design.',
     sizeTitle: 'Your cover is sized from the code on the sidewall',
     sizeLead: 'Find a code like this on the side of your spare tire and send it to us. From it we work out the tire diameter, so the cover fits without you measuring anything.',
@@ -128,7 +128,7 @@ const copy = {
       { tanya: 'Where do I find my spare tire size?', jawab: 'On the sidewall of the tire, as a code like 265/70 R17. Just take a photo of it and send it on WhatsApp.' },
       { tanya: 'How much is a spare tire cover?', jawab: 'The Small cover is Rp 799,000 and the Large cover Rp 999,000. Large is for tires 80 cm across or more, or on R17–R20 rims; everything else takes Small. Covers are plain black and the print design is free.' },
       { tanya: 'Is shipping included?', jawab: 'Shipping is free to addresses anywhere in Java and Bali. For addresses outside Java and Bali, we tell you the shipping cost on WhatsApp before payment.' },
-      { tanya: 'Can I print my own logo or design?', jawab: 'Yes, and the print design is free, with the Custom Printed Spare Tire Cover. Send your logo, monogram or design idea; we send a mockup first and only print once you approve.' },
+      { tanya: 'Can I print my own logo or design?', jawab: 'Yes, and the print design is free. Tick the print option in the order form, then send your logo, monogram or design idea; we send a mockup first and only print once you approve.' },
     ],
   },
 }[locale];
@@ -189,26 +189,33 @@ const demoMessage = waOrderText(locale, {
   <section id="produk" aria-labelledby="produk-title" class="scroll-mt-20">
     <div class="container-site py-20 sm:py-28">
       <SectionHeading id="produk-title" title={copy.collectionTitle} lead={copy.collectionLead} />
-      <ul class="mt-12 grid gap-6 lg:grid-cols-2">
+      <ul class="mt-12 grid gap-6">
         {produk.map((p) => (
-          <li class="card group relative flex flex-col overflow-hidden">
-            <div class="bg-surface-2">
+          <li class="card group relative flex flex-col overflow-hidden lg:flex-row">
+            <div class="bg-surface-2 lg:w-1/2 lg:shrink-0">
               <Img
                 src={p.data.gambar[0]!.src}
                 alt=""
                 widths={[480, 800, 1200]}
                 sizes="(min-width: 1024px) 38rem, 100vw"
-                class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                class="aspect-[4/3] size-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
               />
             </div>
-            <div class="flex flex-1 flex-col p-6 sm:p-8">
+            <div class="flex flex-1 flex-col p-6 sm:p-8 lg:p-10">
               <h3 class="text-[1.75rem] leading-tight sm:text-[2rem]">
                 <a href={productPath(p.data.slug, locale)} class="after:absolute after:inset-0 after:content-['']">{p.data.nama}</a>
               </h3>
-              <p class="mt-3 line-clamp-3 leading-relaxed text-muted">{p.data.ringkasan}</p>
+              <p class="mt-3 leading-relaxed text-muted">{p.data.ringkasan}</p>
               <span class="min-h-6 flex-1" aria-hidden="true"></span>
               <div class="flex flex-wrap items-end justify-between gap-4 border-t border-border pt-5">
-                <p class="text-sm text-muted">{d.product.from}{" "}<span class="price mt-0.5 block text-3xl text-text">{rupiah(p.data.hargaMulai)}</span></p>
+                <dl class="flex flex-wrap gap-x-8 gap-y-3">
+                  {p.data.varian.map((v) => (
+                    <div>
+                      <dt class="text-sm text-muted">{v.nama}</dt>
+                      <dd class="price mt-0.5 text-3xl text-text">{rupiah(v.harga)}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <span class="btn btn-primary pointer-events-none" aria-hidden="true">{d.buttons.readMore}</span>
               </div>
             </div>

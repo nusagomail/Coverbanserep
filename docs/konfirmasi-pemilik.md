@@ -19,7 +19,8 @@ Nomor WhatsApp dan alamat sama dengan Multitangki (sudah dikonfirmasi). Yang mas
 Dua ukuran cover dengan harga tetap, sesuai arahan pemilik:
 
 - [x] Bisnis hanya menjual cover ban serep, dengan merek coverbanserep.id.
-- [x] Hanya dua ukuran: Kecil Rp 799.000 dan Besar Rp 999.000 (berlaku untuk cover polos maupun custom print).
+- [x] Satu produk saja (Cover Ban Serep Premium); custom print kini pilihan gratis di produk yang sama.
+- [x] Hanya dua ukuran: Kecil Rp 799.000 dan Besar Rp 999.000.
 - [x] Ukuran Besar untuk ban berdiameter 80 cm (800 mm) ke atas atau ring R17–R20; selain itu Ukuran Kecil.
 - [x] Warna hitam polos, gratis desain cetak.
 - [x] Gratis ongkir se-Jawa & Bali; di luar Jawa & Bali ongkir dikonfirmasi lewat WhatsApp.

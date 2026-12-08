@@ -8,7 +8,6 @@ const WA = 'a[href*="wa.me/6285186800193"]';
 
 const slugs: Record<string, string> = {
   'spare-tire-cover': 'cover-ban-serep-premium',
-  'custom-print-spare-tire-cover': 'cover-ban-serep-custom-print',
 };
 
 const productFiles = [
@@ -56,8 +55,8 @@ function singleLanguagePost(rel: string): boolean {
 }
 
 describe('pages', () => {
-  it('builds all 15 core pages', () => {
-    expect(expected).toHaveLength(15);
+  it('builds all 13 core pages', () => {
+    expect(expected).toHaveLength(13);
     const all = html();
     for (const f of expected) expect(all, f).toContain(f);
   });
@@ -192,6 +191,13 @@ describe('pages', () => {
       expect(offers?.lowPrice, f).toBe(799000);
       expect(offers?.highPrice, f).toBe(999000);
     }
+  });
+
+  it('old custom print product URLs redirect to the premium cover', () => {
+    const redirects = readDist('_redirects');
+    expect(redirects).toContain('/produk/cover-ban-serep-custom-print/ /produk/cover-ban-serep-premium/ 301');
+    expect(redirects).toContain('/en/products/custom-print-spare-tire-cover/ /en/products/spare-tire-cover/ 301');
+    expect(existsSync(join('dist', 'produk', 'cover-ban-serep-custom-print'))).toBe(false);
   });
 
   it('home and product pages carry FAQ and product structured data', () => {

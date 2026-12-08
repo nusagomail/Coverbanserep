@@ -40,8 +40,6 @@ const produk = defineCollection({
         )
         .refine((v) => v.map((x) => x.ukuran).join() === ukuranCoverList.join(), 'varian must be kecil then besar'),
       warna: z.array(z.string()).min(1),
-      /** Printed with the customer's own design: the order message asks them to send it. */
-      customPrint: z.boolean().default(false),
       infoPesanan: z.array(z.string()).min(3),
       faq: z.array(z.object({ tanya: z.string(), jawab: z.string() })).min(3).max(6),
       youtube: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
