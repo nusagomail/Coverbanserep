@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: bahan, metode cetak, dan potongan kamera mundur masih contoh; mohon dicek pemilik. Harga (Kecil Rp 799.000, Besar Rp 999.000), warna hitam polos, gratis desain cetak, dan gratis ongkir Jawa & Bali sudah dikonfirmasi pemilik.
+# TODO-KONFIRMASI: bahan dan metode cetak masih contoh; mohon dicek pemilik. Harga (Kecil Rp 799.000, Besar Rp 999.000), warna hitam polos, gratis desain cetak, gratis ongkir Jawa & Bali, dan tidak ada potongan kamera mundur sudah dikonfirmasi pemilik.
 kunci: spare-tire-cover
 slug: cover-ban-serep-premium
 nama: Cover Ban Serep Premium
@@ -27,7 +27,6 @@ fitur:
   - Tali elastis dan pengunci di belakang agar tidak bergeser di jalan
   - Gratis desain cetak untuk logo, monogram, atau tulisan Anda, dengan mockup sebelum dicetak
   - Bisa dipesan mulai 1 pcs
-  - Potongan untuk kamera mundur atau lampu rem ketiga bila diperlukan
 varian:
   - ukuran: kecil
     nama: Ukuran Kecil
@@ -42,7 +41,6 @@ warna:
 infoPesanan:
   - Merek, tipe, dan tahun mobil Anda
   - Kode ukuran ban serep di dinding ban, misalnya 265/70 R17
-  - Ada atau tidaknya kamera mundur atau lampu rem di tengah ban serep
   - File desain atau logo bila ingin dicetak (PNG, PDF, atau AI beresolusi tinggi)
   - Alamat pengiriman lengkap
 faq:
@@ -54,8 +52,6 @@ faq:
     jawab: Bisa, dan desain cetaknya gratis. Centang pilihan cetak desain di form pesanan, lalu kirim logo, monogram, atau ide desain lewat WhatsApp. Kami kirim mockup terlebih dahulu dan cover baru dicetak setelah Anda setuju. Kami hanya mencetak desain milik Anda atau yang sudah Anda kantongi izinnya.
   - tanya: File seperti apa yang dibutuhkan untuk cetak desain?
     jawab: File beresolusi tinggi lebih baik, misalnya PNG minimal 2000 piksel, PDF, atau file vektor (AI/SVG). Bila Anda hanya punya ide atau sketsa, kirim saja; kami bantu merapikannya menjadi desain siap cetak.
-  - tanya: Mobil saya punya kamera mundur di tengah ban serep. Apakah bisa?
-    jawab: Bisa. Sebutkan saat memesan, dan kirim foto bagian belakang mobil. Kami buatkan potongan agar kamera atau lampu rem tetap berfungsi.
   - tanya: Bagaimana cara merawat cover ban serep berbahan kulit sintetis?
     jawab: Lap dengan kain basah dan sabun lembut, lalu biarkan kering. Hindari cairan pelarut keras dan sikat kasar agar permukaannya tetap awet.
 ---

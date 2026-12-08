@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: material, print method and camera cut-out are examples; to be checked by the owner. Prices (Small Rp 799,000, Large Rp 999,000), plain black, free print design and free shipping to Java & Bali are confirmed by the owner.
+# TODO-KONFIRMASI: material and print method are examples; to be checked by the owner. Prices (Small Rp 799,000, Large Rp 999,000), plain black, free print design, free shipping to Java & Bali and no camera cut-out are confirmed by the owner.
 kunci: spare-tire-cover
 slug: spare-tire-cover
 nama: Premium Spare Tire Cover
@@ -27,7 +27,6 @@ fitur:
   - Elastic strap and fastener at the back so it stays put on the road
   - Free print design for your logo, monogram or text, with a mockup before printing
   - Orders from 1 piece
-  - Cut-out for a reversing camera or third brake light when needed
 varian:
   - ukuran: kecil
     nama: Small
@@ -42,7 +41,6 @@ warna:
 infoPesanan:
   - Your car's make, model and year
   - The size code on the spare tire's sidewall, e.g. 265/70 R17
-  - Whether there is a reversing camera or brake light in the middle of the spare
   - Your design or logo file if you want it printed (high-resolution PNG, PDF or AI)
   - Full delivery address
 faq:
@@ -54,8 +52,6 @@ faq:
     jawab: Yes, and the print design is free. Tick the print option in the order form, then send your logo, monogram or design idea on WhatsApp. We send a mockup first and only print once you approve. We only print designs you own or have permission to use.
   - tanya: What files do you need for a printed design?
     jawab: High-resolution files work best, such as a PNG of at least 2000 pixels, a PDF, or a vector file (AI/SVG). If you only have an idea or sketch, send it anyway; we help turn it into a print-ready design.
-  - tanya: My car has a reversing camera in the middle of the spare. Is that possible?
-    jawab: Yes. Mention it when you order and send a photo of the rear of the car. We add a cut-out so the camera or brake light keeps working.
   - tanya: How do I care for a synthetic leather spare tire cover?
     jawab: Wipe it with a damp cloth and mild soap, then let it dry. Avoid harsh solvents and stiff brushes to keep the surface in good condition.
 ---

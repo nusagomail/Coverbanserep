@@ -28,7 +28,7 @@ Dua ukuran cover dengan harga tetap, sesuai arahan pemilik:
 - [ ] Klaim bahan: "kulit sintetis tebal, jahitan ganda, piping, lapisan dalam pelindung velg". Benar?
 - [x] Pilihan warna: hanya hitam (dikonfirmasi pemilik).
 - [ ] Tali elastis dan pengunci di belakang cover: benar ada?
-- [ ] Potongan kamera mundur / lampu rem ketiga: benar bisa dibuat, dan apakah ada biaya tambahan?
+- [x] Tidak ada potongan kamera mundur / lampu rem ketiga (dikonfirmasi pemilik).
 
 ## Custom print
 
