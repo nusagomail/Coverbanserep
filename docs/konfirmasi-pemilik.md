@@ -24,7 +24,8 @@ Dua ukuran cover dengan harga tetap, sesuai arahan pemilik:
 - [x] Ukuran Besar untuk ban berdiameter 80 cm (800 mm) ke atas atau ring R17–R20; selain itu Ukuran Kecil.
 - [x] Warna hitam polos, gratis desain cetak.
 - [x] Gratis ongkir se-Jawa & Bali; di luar Jawa & Bali ongkir dikonfirmasi lewat WhatsApp.
-- [ ] Daftar mobil di form order (`src/data/ukuran-ban.ts`, ukuran ban standar pabrik): ada mobil yang perlu ditambah atau dihapus?
+- [x] Form pesanan cukup memilih Kecil atau Besar, tanpa memilih mobil atau ukuran ban (permintaan pemilik).
+- [ ] Contoh mobil di keterangan ukuran (Kecil: Jimny, Katana, Escudo, Grand Vitara, Rush/Terios lama; Besar: Wrangler, Defender, G-Class, FJ Cruiser, Prado): sudah sesuai?
 - [ ] Klaim bahan: "kulit sintetis tebal, jahitan ganda, piping, lapisan dalam pelindung velg". Benar?
 - [x] Pilihan warna: hanya hitam (dikonfirmasi pemilik).
 - [ ] Tali elastis dan pengunci di belakang cover: benar ada?

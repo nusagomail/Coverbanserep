@@ -191,9 +191,10 @@ describe('pages', () => {
       expect(order, f).toBeTruthy();
       const text = new URL(order!.getAttribute('href')!).searchParams.get('text') ?? '';
       expect(text, f).toMatch(f.startsWith('en/') ? /^Hello coverbanserep\.id, I would like to order:/ : /^Halo coverbanserep\.id, saya ingin memesan:/);
-      // The small cover is selected by default, with its price in the message.
-      expect(text, f).toContain(f.startsWith('en/') ? 'Cover size: Small\n' : 'Ukuran cover: Ukuran Kecil\n');
-      expect(text, f).toContain('1 × Rp 799.000');
+      // No size is chosen until the buyer picks one, so the plain link leaves it blank and has no price.
+      expect(text, f).toContain(f.startsWith('en/') ? 'Cover size: \n' : 'Ukuran cover: \n');
+      expect(text, f).not.toContain('Rp ');
+      expect(form.querySelectorAll('input[name$="-varian"][checked]').length, f).toBe(0);
     }
     // Structured data and llms files carry no prices either.
     for (const f of listHtml()) {

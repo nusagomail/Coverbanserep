@@ -25,10 +25,18 @@ test('order form shows prices, totals and shipping, and writes them into the mes
   const box = page.locator('[data-order]');
   const link = box.locator('[data-order-link]');
 
+  // No size is chosen up front: the buyer picks Small or Large, nothing about the car is asked.
+  await expect(box.getByRole('radio', { name: /Ukuran Kecil/ })).not.toBeChecked();
+  await expect(box.getByRole('radio', { name: /Ukuran Besar/ })).not.toBeChecked();
+  await expect(box.locator('[data-sum-total]')).toHaveText('–');
+  await expect(box.getByLabel('Mobil', { exact: true })).toHaveCount(0);
+  await expect(box.locator('select')).toHaveCount(1); // provinsi only
+
+  await box.locator('label', { hasText: 'Ukuran Kecil' }).click();
   await expect(box.locator('[data-sum-total]')).toHaveText('Rp 799.000');
   let msg = await waText(link);
-  expect(msg).toContain('Mobil (merek, tipe, tahun): ');
   expect(msg).toContain('Ukuran cover: Ukuran Kecil\n');
+  expect(msg).not.toMatch(/Mobil|Ukuran ban/);
 
   await box.locator('label', { hasText: 'Ukuran Besar' }).click();
   // Only black: no colour choice is shown, but the message names it.
@@ -58,11 +66,18 @@ test('the order is only sent once the delivery details are complete', async ({ p
   const box = page.locator('[data-order]');
   const link = box.locator('[data-order-link]');
 
-  // Missing details: no WhatsApp tab opens, the fields are flagged and the first one is focused.
+  // No size and no details: no WhatsApp tab opens, the size group is flagged and focused first.
   let opened = false;
   context.on('page', () => (opened = true));
   await link.click();
   await expect(box.locator('[data-order-error]')).toBeVisible();
+  await expect(box.locator('[data-size-group]')).toHaveAttribute('aria-invalid', 'true');
+  await expect(box.getByRole('radio', { name: /Ukuran Kecil/ })).toBeFocused();
+
+  // Size chosen, details still missing: the delivery fields are flagged and the first one is focused.
+  await box.locator('label', { hasText: 'Ukuran Besar' }).click();
+  await expect(box.locator('[data-size-group]')).not.toHaveAttribute('aria-invalid');
+  await link.click();
   await expect(box.getByLabel('Nama penerima')).toHaveAttribute('aria-invalid', 'true');
   await expect(box.getByLabel('Nama penerima')).toBeFocused();
   await expect(box.getByLabel('Provinsi')).toHaveAttribute('aria-invalid', 'true');
@@ -98,43 +113,12 @@ test('the order is only sent once the delivery details are complete', async ({ p
   await wa.close();
 });
 
-test('choosing a car fills the tire size and picks the matching cover', async ({ page }) => {
-  await page.goto('/produk/cover-ban-serep-premium/');
-  const box = page.locator('[data-order]');
-  const link = box.locator('[data-order-link]');
-
-  await box.getByLabel('Mobil', { exact: true }).selectOption({ label: 'Jeep Wrangler JL Rubicon (2018+)' });
-  await expect(box.getByLabel('Lebar')).toHaveValue('285');
-  await expect(box.locator('[data-tire-result]')).toContainText('285/70 R17: diameter ±831 mm, cocok dengan cover Ukuran Besar.');
-  await expect(box.getByRole('radio', { name: /Ukuran Besar/ })).toBeChecked();
-  let msg = await waText(link);
-  expect(msg).toContain('Ukuran cover: Ukuran Besar\nMobil: Jeep Wrangler JL Rubicon (2018+)\nUkuran ban: 285/70 R17 (diameter ±831 mm)');
-
-  // Changing the tire by hand keeps the car and re-picks the cover.
-  await box.getByLabel('Lebar').selectOption('195');
-  await box.getByLabel('Profil').selectOption('80');
-  await box.getByLabel('Ring', { exact: true }).selectOption('15');
-  await expect(box.getByRole('radio', { name: /Ukuran Kecil/ })).toBeChecked();
-  msg = await waText(link);
-  expect(msg).toContain('Ukuran cover: Ukuran Kecil\n');
-  expect(msg).toContain('Ukuran ban: 195/80 R15 (diameter ±693 mm)');
-
-  // R17 and larger rims take the large cover even when the tire is under 80 cm across.
-  await box.getByLabel('Ring', { exact: true }).selectOption('17');
-  await expect(box.getByRole('radio', { name: /Ukuran Besar/ })).toBeChecked();
-
-  // Not sure of the size: ask for a sidewall photo instead.
-  await box.getByLabel(/Belum tahu ukuran ban/).check();
-  await expect(box.getByLabel('Lebar')).toBeDisabled();
-  msg = await waText(link);
-  expect(msg).toContain('Ukuran ban: belum tahu, foto dinding ban saya kirim di chat ini');
-});
-
 test('ticking the print option asks the customer to send a design', async ({ page }) => {
   await page.goto('/en/products/spare-tire-cover/');
   const box = page.locator('[data-order]');
   const link = box.locator('[data-order-link]');
   expect(await waText(link)).not.toContain('design/logo');
+  await box.locator('label', { hasText: 'Small' }).first().click();
   await box.getByLabel(/Print my own logo or design/).check();
   const msg = await waText(link);
   expect(msg).toContain('I would like to order:\n\n*Premium Spare Tire Cover*');

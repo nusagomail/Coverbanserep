@@ -29,11 +29,11 @@ fitur:
 varian:
   - ukuran: kecil
     nama: Small
-    catatan: "Tires under 80 cm on R15–R16 rims: Jimny, Katana, Escudo, Grand Vitara, Rush and Terios"
+    catatan: "Tires under 80 cm on R15–R16 rims: e.g. Jimny, Katana, Escudo, Grand Vitara, older Rush and Terios"
     harga: 799000
   - ukuran: besar
     nama: Large
-    catatan: "Tires 80 cm or more, or on R17–R20 rims: Wrangler, Defender, G-Class"
+    catatan: "Tires 80 cm or more, or on R17–R20 rims: e.g. Wrangler, Defender, G-Class, FJ Cruiser, Prado"
     harga: 999000
 warna:
   - Black
@@ -44,7 +44,7 @@ infoPesanan:
   - Full delivery address
 faq:
   - tanya: How do you make sure the premium spare tire cover fits my tire?
-    jawab: Choose your car or enter the size code printed on the spare tire's sidewall, for example 265/70 R17, in the order form. From that code we work out the tire diameter and confirm the cover size before production.
+    jawab: Check the code on the spare tire's sidewall, for example 265/70 R17. R17 rims or larger, or tires 80 cm across or more, take the Large cover; the rest take the Small cover. If unsure, write your car in the order notes and we confirm the size before production.
   - tanya: How much is the premium spare tire cover?
     jawab: The price depends on the cover size, Small or Large. Large is for tires 80 cm across or more, or on R17–R20 rims; Small fits the rest. The price and order total appear in the order form once the size is chosen, and include printing. Delivery to Java and Bali is free.
   - tanya: Can the cover be printed with my own logo or design?
@@ -69,4 +69,4 @@ An owner's monogram, a club crest or a company logo can be printed on the plain 
 
 ## How to order
 
-Choose your car or tire size code in the order form; the cover size and its price appear automatically. Set the quantity, add your delivery details and press the order button. WhatsApp opens with the complete order, and we reply with a confirmation and the payment details. Delivery to Java and Bali is free.
+Pick the Small or Large size in the order form; its price appears straight away. Set the quantity, add your delivery details and press the order button. WhatsApp opens with the complete order, and we reply with a confirmation and the payment details. Delivery to Java and Bali is free.

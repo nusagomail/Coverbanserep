@@ -36,15 +36,13 @@ describe('waOrderText', () => {
 
   it('writes a complete, ready-to-send order with total and delivery details (id)', () => {
     expect(
-      waOrderText('id', { ...order, car: 'Jeep Wrangler JL Rubicon (2018+)', tire: '285/70 R17', diameter: 831, custom: true, penerima }),
+      waOrderText('id', { ...order, custom: true, penerima }),
     ).toBe(
       [
         'Halo coverbanserep.id, saya ingin memesan:',
         '',
         '*Cover Ban Serep Premium*',
         'Ukuran cover: Ukuran Besar',
-        'Mobil: Jeep Wrangler JL Rubicon (2018+)',
-        'Ukuran ban: 285/70 R17 (diameter ±831 mm)',
         'Warna: Hitam',
         'Cetak desain: Ya (gratis), desain/logo saya kirim di chat ini',
         'Harga: 2 × Rp 999.000',
@@ -73,16 +71,10 @@ describe('waOrderText', () => {
 
   it('leaves blanks for the customer when nothing is filled in', () => {
     const msg = waOrderText('id', order);
-    expect(msg).toContain('Mobil (merek, tipe, tahun): \nUkuran ban (mis. 195/80 R15): ');
+    expect(msg).toContain('Ukuran cover: Ukuran Besar\nWarna: Hitam\n');
+    expect(msg).not.toMatch(/Mobil|Ukuran ban/);
     expect(msg).toContain('Nama penerima: \nNo. HP: \nAlamat: ');
     expect(msg).not.toContain('Catatan');
-  });
-
-  it('asks for a sidewall photo when the tire size is unknown', () => {
-    expect(waOrderText('id', { ...order, tireUnknown: true, tire: '195/80 R15' })).toContain(
-      'Ukuran ban: belum tahu, foto dinding ban saya kirim di chat ini',
-    );
-    expect(waOrderText('en', { ...order, tireUnknown: true })).toContain("Tire size: not sure, I'll send a photo of the sidewall");
   });
 
   it('english message, notes, and no prices when none is given', () => {

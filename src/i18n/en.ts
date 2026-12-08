@@ -53,7 +53,7 @@ export const en: Dict = {
     qty: 'Quantity',
     order: 'Order on WhatsApp',
     orderTitle: 'Place an order',
-    orderNote: 'Complete the three steps below. Your order is put together for you, ready to send on WhatsApp.',
+    orderNote: 'Complete the two steps below. Your order is put together for you, ready to send on WhatsApp.',
     shippingNote: 'Free shipping across Java and Bali. Outside Java and Bali, shipping is confirmed on WhatsApp.',
     prepare: 'What to send us',
     orderFlow: 'How to order',

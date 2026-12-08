@@ -52,7 +52,7 @@ export const id = {
     qty: 'Jumlah',
     order: 'Pesan via WhatsApp',
     orderTitle: 'Buat pesanan',
-    orderNote: 'Lengkapi tiga langkah berikut. Pesanan Anda tersusun otomatis dan siap dikirim lewat WhatsApp.',
+    orderNote: 'Lengkapi dua langkah berikut. Pesanan Anda tersusun otomatis dan siap dikirim lewat WhatsApp.',
     shippingNote: 'Gratis ongkir se-Jawa & Bali. Di luar Jawa & Bali, ongkir dikonfirmasi lewat WhatsApp.',
     prepare: 'Info yang perlu dikirim',
     orderFlow: 'Cara pesan',

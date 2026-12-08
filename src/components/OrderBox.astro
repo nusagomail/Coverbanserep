@@ -3,7 +3,7 @@ import type { Locale } from '../i18n/ui';
 import { t } from '../i18n/ui';
 import { rupiah } from '../lib/format';
 import { waOrderLink } from '../lib/whatsapp';
-import { mobilPreset, pilihanLebar, pilihanProfil, pilihanRing, type UkuranCover } from '../data/ukuran-ban';
+import type { UkuranCover } from '../data/ukuran-ban';
 import { provinsiJawaBali, provinsiLain } from '../data/provinsi';
 import WaIcon from './WaIcon.astro';
 
@@ -17,25 +17,16 @@ interface Props {
 }
 const { locale, product, varian, warna, id = 'pesan' } = Astro.props;
 const d = t(locale).product;
-const first = varian[0]!;
-const href = waOrderLink(locale, { product, variant: first.nama, price: first.harga, color: warna[0], qty: 1 });
+const href = waOrderLink(locale, { product, variant: '', color: warna[0], qty: 1 });
 const showColors = warna.length > 1;
 const c = {
   id: {
-    step1: 'Mobil dan ban serep',
-    car: 'Mobil',
-    carPick: 'Pilih mobil Anda',
-    carOther: 'Mobil lain, isi ukuran ban sendiri',
-    width: 'Lebar',
-    profile: 'Profil',
-    rim: 'Ring',
-    unknown: 'Belum tahu ukuran ban? Kirim foto dinding ban lewat chat',
-    hint: 'Pilih mobil atau kode ban di dinding ban serep, ukuran cover terpilih otomatis.',
-    step2: 'Detail pesanan',
+    step1: 'Ukuran cover',
     cover: 'Ukuran cover',
+    sizeHelp: 'Ragu? Lihat kode di dinding ban serep: ring R17 ke atas berarti Ukuran Besar. Atau tulis tipe mobil Anda di catatan, kami cek sebelum produksi.',
     print: 'Cetak logo atau desain sendiri',
     printNote: 'Tanpa biaya tambahan. Desain dikirim lewat chat, mockup disetujui sebelum dicetak.',
-    step3: 'Data pengiriman',
+    step2: 'Data pengiriman',
     name: 'Nama penerima',
     phone: 'Nomor HP / WhatsApp',
     address: 'Alamat lengkap',
@@ -55,28 +46,21 @@ const c = {
     shipFree: 'Gratis',
     shipLater: 'Dikonfirmasi via WhatsApp',
     shipPick: 'Pilih provinsi',
+    sizePick: 'Pilih ukuran',
     total: 'Total',
-    missing: 'Lengkapi data pengiriman yang ditandai sebelum memesan.',
+    missing: 'Pilih ukuran cover dan lengkapi data pengiriman yang ditandai sebelum memesan.',
     order: 'Kirim pesanan via WhatsApp',
     after: 'WhatsApp terbuka dengan pesan pesanan yang sudah lengkap. Tinggal tekan kirim; kami konfirmasi dan kirim informasi pembayaran.',
     dec: 'Kurangi jumlah',
     inc: 'Tambah jumlah',
   },
   en: {
-    step1: 'Car and spare tire',
-    car: 'Car',
-    carPick: 'Choose your car',
-    carOther: 'Another car, enter the tire size',
-    width: 'Width',
-    profile: 'Profile',
-    rim: 'Rim',
-    unknown: 'Not sure of the tire size? Send a photo of the sidewall in the chat',
-    hint: 'Choose your car or the code on the spare tire’s sidewall, and the cover size is picked for you.',
-    step2: 'Order details',
+    step1: 'Cover size',
     cover: 'Cover size',
+    sizeHelp: 'Not sure? Check the code on the spare tire’s sidewall: an R17 rim or larger takes the Large cover. Or write your car in the notes and we check before production.',
     print: 'Print my own logo or design',
     printNote: 'At no extra cost. Send the design in the chat; you approve a mockup before printing.',
-    step3: 'Delivery details',
+    step2: 'Delivery details',
     name: 'Recipient name',
     phone: 'Phone / WhatsApp number',
     address: 'Full address',
@@ -96,31 +80,22 @@ const c = {
     shipFree: 'Free',
     shipLater: 'Confirmed on WhatsApp',
     shipPick: 'Choose a province',
+    sizePick: 'Choose a size',
     total: 'Total',
-    missing: 'Please complete the highlighted delivery details before ordering.',
+    missing: 'Choose a cover size and complete the highlighted delivery details before ordering.',
     order: 'Send order on WhatsApp',
     after: 'WhatsApp opens with your complete order message. Just press send; we confirm it and send the payment details.',
     dec: 'Decrease quantity',
     inc: 'Increase quantity',
   },
 }[locale];
-const tireSelects = [
-  { key: 'lebar', label: c.width, options: pilihanLebar },
-  { key: 'profil', label: c.profile, options: pilihanProfil },
-  { key: 'ring', label: c.rim, options: pilihanRing, prefix: 'R' },
-];
 const penerimaFields = [
   { key: 'nama', label: c.name, type: 'text', autocomplete: 'name', required: true, maxlength: 80 },
   { key: 'hp', label: c.phone, type: 'tel', autocomplete: 'tel', required: true, maxlength: 20, pattern: '[+0-9 ()-]{9,20}', inputmode: 'tel' },
   { key: 'alamat', label: c.address, type: 'textarea', autocomplete: 'street-address', required: true, maxlength: 240, hint: c.addressHint },
   { key: 'kota', label: c.city, type: 'text', autocomplete: 'address-level2', required: true, maxlength: 100, hint: c.cityHint },
 ] as const;
-// Result templates for the client script; {code}, {mm} and {size} are filled in there.
-const result = {
-  id: { ok: '{code}: diameter ±{mm} mm, cocok dengan cover {size}.', unknown: 'Kirim foto dinding ban di chat, kami hitung ukurannya.' },
-  en: { ok: '{code}: about {mm} mm across, which fits the {size} cover.', unknown: 'Send a photo of the sidewall in the chat and we will work out the size.' },
-}[locale];
-const shipText = { free: c.shipFree, later: c.shipLater, pick: c.shipPick };
+const shipText = { free: c.shipFree, later: c.shipLater, pick: c.shipPick, size: c.sizePick };
 const legend = 'mb-4 flex items-center gap-3 text-base font-semibold';
 const stepNo = 'price grid size-7 place-items-center rounded-full bg-surface-2 text-sm';
 ---
@@ -131,7 +106,6 @@ const stepNo = 'price grid size-7 place-items-center rounded-full bg-surface-2 t
   data-order
   data-locale={locale}
   data-product={product}
-  data-result={JSON.stringify(result)}
   data-ship={JSON.stringify(shipText)}
   data-color={warna[0]}
 >
@@ -139,40 +113,12 @@ const stepNo = 'price grid size-7 place-items-center rounded-full bg-surface-2 t
   <p class="mt-2 text-sm leading-relaxed text-muted">{d.orderNote}</p>
 
   <div data-order-controls class="mt-8 grid gap-9">
-    <fieldset class="grid gap-3">
-      <legend class={legend}><span class={stepNo} aria-hidden="true">1</span>{c.step1}</legend>
-      <div>
-        <label for={`${id}-mobil`} class="sr-only">{c.car}</label>
-        <select id={`${id}-mobil`} class="field" data-car>
-          <option value="">{c.carPick}</option>
-          {mobilPreset.map((m, i) => <option value={i}>{m.mobil}</option>)}
-          <option value="lain">{c.carOther}</option>
-        </select>
-      </div>
-      <div class="grid grid-cols-3 gap-2">
-        {tireSelects.map((f) => (
-          <div>
-            <label for={`${id}-${f.key}`} class="mb-1 block text-xs text-muted">{f.label}</label>
-            <select id={`${id}-${f.key}`} class="field tabular-nums" data-tire={f.key}>
-              <option value="">–</option>
-              {f.options.map((o) => <option value={o}>{(f.prefix ?? '') + o}</option>)}
-            </select>
-          </div>
-        ))}
-      </div>
-      <label class="flex cursor-pointer items-start gap-2.5 text-sm">
-        <input type="checkbox" class="mt-0.5 size-4 accent-(--color-accent)" data-tire-unknown />
-        <span>{c.unknown}</span>
-      </label>
-      <p class="rounded-[3px] bg-surface-2 px-4 py-3 text-sm leading-relaxed" aria-live="polite" data-tire-result>{c.hint}</p>
-    </fieldset>
-
     <fieldset class="grid gap-6">
-      <legend class={legend}><span class={stepNo} aria-hidden="true">2</span>{c.step2}</legend>
-      <div role="radiogroup" aria-label={c.cover} class="grid gap-2 sm:grid-cols-2">
-        {varian.map((v, i) => (
+      <legend class={legend}><span class={stepNo} aria-hidden="true">1</span>{c.step1}</legend>
+      <div role="radiogroup" aria-label={c.cover} aria-describedby={`${id}-size-help`} class="grid gap-2 rounded-[3px] sm:grid-cols-2 aria-invalid:outline-2 aria-invalid:outline-offset-4 aria-invalid:outline-(--color-danger)" data-size-group>
+        {varian.map((v) => (
           <label class="chip chip-block">
-            <input type="radio" name={`${id}-varian`} value={v.nama} data-ukuran={v.ukuran} data-harga={v.harga} checked={i === 0} />
+            <input type="radio" name={`${id}-varian`} value={v.nama} data-ukuran={v.ukuran} data-harga={v.harga} required />
             <span>
               <strong class="flex flex-wrap items-baseline justify-between gap-x-3 font-semibold">{v.nama}<em class="price not-italic tabular-nums">{rupiah(v.harga)}</em></strong>
               {v.catatan && <small class="text-[0.8125rem] font-normal text-muted">{v.catatan}</small>}
@@ -180,6 +126,7 @@ const stepNo = 'price grid size-7 place-items-center rounded-full bg-surface-2 t
           </label>
         ))}
       </div>
+      <p id={`${id}-size-help`} class="-mt-3 text-[0.8125rem] leading-relaxed text-muted">{c.sizeHelp}</p>
 
       {showColors && (
         <div role="radiogroup" aria-label={d.color} class="flex flex-wrap gap-2">
@@ -208,7 +155,7 @@ const stepNo = 'price grid size-7 place-items-center rounded-full bg-surface-2 t
     </fieldset>
 
     <fieldset class="grid gap-4">
-      <legend class={legend}><span class={stepNo} aria-hidden="true">3</span>{c.step3}</legend>
+      <legend class={legend}><span class={stepNo} aria-hidden="true">2</span>{c.step2}</legend>
       {penerimaFields.map((f) => (
         <div>
           <label for={`${id}-${f.key}`} class="mb-1.5 block text-sm font-medium">{f.label}</label>
@@ -253,9 +200,9 @@ const stepNo = 'price grid size-7 place-items-center rounded-full bg-surface-2 t
     <div class="border-t border-border pt-6">
       <h3 class="sr-only">{c.summary}</h3>
       <dl class="grid gap-2 text-sm" aria-live="polite">
-        <div class="flex justify-between gap-4"><dt class="text-muted">{c.subtotal}</dt><dd class="tabular-nums" data-sum-subtotal>{`1 × ${rupiah(first.harga)}`}</dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-muted">{c.subtotal}</dt><dd class="tabular-nums" data-sum-subtotal>{c.sizePick}</dd></div>
         <div class="flex justify-between gap-4"><dt class="text-muted">{c.ship}</dt><dd class="text-right" data-sum-ship>{c.shipPick}</dd></div>
-        <div class="mt-2 flex items-baseline justify-between gap-4 border-t border-border pt-3"><dt class="font-semibold">{c.total}</dt><dd class="price text-2xl" data-sum-total>{rupiah(first.harga)}</dd></div>
+        <div class="mt-2 flex items-baseline justify-between gap-4 border-t border-border pt-3"><dt class="font-semibold">{c.total}</dt><dd class="price text-2xl" data-sum-total>–</dd></div>
       </dl>
     </div>
   </div>
@@ -279,76 +226,45 @@ const stepNo = 'price grid size-7 place-items-center rounded-full bg-surface-2 t
   import { waOrderLink, type Penerima } from '../lib/whatsapp';
   import { rupiah } from '../lib/format';
   import { gratisOngkir } from '../data/provinsi';
-  import { mobilPreset, kodeBan, diameterBan, ukuranCover, type Ban } from '../data/ukuran-ban';
 
   for (const box of document.querySelectorAll<HTMLElement>('[data-order]')) {
     const locale = box.dataset.locale === 'en' ? 'en' : 'id';
     const product = box.dataset.product ?? '';
-    const tpl = JSON.parse(box.dataset.result ?? '{}') as Record<'ok' | 'unknown', string>;
-    const ship = JSON.parse(box.dataset.ship ?? '{}') as Record<'free' | 'later' | 'pick', string>;
+    const ship = JSON.parse(box.dataset.ship ?? '{}') as Record<'free' | 'later' | 'pick' | 'size', string>;
     const customInput = box.querySelector<HTMLInputElement>('[data-custom]')!;
     const qtyInput = box.querySelector<HTMLInputElement>('[data-order-qty]')!;
     const link = box.querySelector<HTMLAnchorElement>('[data-order-link]')!;
     const errorEl = box.querySelector<HTMLElement>('[data-order-error]')!;
-    const carSelect = box.querySelector<HTMLSelectElement>('[data-car]')!;
-    const tireSelects = [...box.querySelectorAll<HTMLSelectElement>('[data-tire]')];
-    const unknown = box.querySelector<HTMLInputElement>('[data-tire-unknown]')!;
-    const resultEl = box.querySelector<HTMLElement>('[data-tire-result]')!;
     const sizes = [...box.querySelectorAll<HTMLInputElement>('input[name$="-varian"]')];
+    const sizeGroup = box.querySelector<HTMLElement>('[data-size-group]')!;
     const fields = [...box.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[data-penerima]')];
     const sum = {
       subtotal: box.querySelector<HTMLElement>('[data-sum-subtotal]')!,
       ship: box.querySelector<HTMLElement>('[data-sum-ship]')!,
       total: box.querySelector<HTMLElement>('[data-sum-total]')!,
     };
-    const hint = resultEl.textContent;
     const clamp = (n: number) => Math.min(99, Math.max(1, Math.floor(n) || 1));
-    const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '');
-
-    const tire = (): Ban | undefined => {
-      const [lebar, profil, ring] = tireSelects.map((s) => Number(s.value));
-      return !unknown.checked && lebar && profil && ring ? { lebar, profil, ring } : undefined;
-    };
 
     const penerima = (): Penerima =>
       Object.fromEntries(fields.map((f) => [f.dataset.penerima!, f.value])) as Penerima;
 
-    /** Shows the tire diameter; when the tire changed, also selects the cover that fits it. */
-    const showTire = (pickSize: boolean) => {
-      for (const s of tireSelects) s.disabled = unknown.checked;
-      const b = tire();
-      if (unknown.checked) resultEl.textContent = tpl.unknown;
-      else if (!b) resultEl.textContent = hint;
-      else {
-        const size = sizes.find((r) => r.dataset.ukuran === ukuranCover(b));
-        if (pickSize && size) size.checked = true;
-        resultEl.textContent = fill(tpl.ok, { code: kodeBan(b), mm: String(diameterBan(b)), size: size?.value ?? '' });
-      }
-    };
-
     const update = () => {
       const v = sizes.find((r) => r.checked);
       const c = box.querySelector<HTMLInputElement>('input[name$="-warna"]:checked');
-      const b = tire();
-      const preset = mobilPreset[Number(carSelect.value)];
       const price = Number(v?.dataset.harga ?? 0);
       const qty = clamp(Number(qtyInput.value));
       const p = penerima();
       const free = p.provinsi ? gratisOngkir(p.provinsi) : undefined;
-      sum.subtotal.textContent = `${qty} × ${rupiah(price)}`;
+      sum.subtotal.textContent = v ? `${qty} × ${rupiah(price)}` : ship.size;
       sum.ship.textContent = free === undefined ? ship.pick : free ? ship.free : ship.later;
-      sum.total.textContent = rupiah(price * qty) + (free === false ? (locale === 'id' ? ' + ongkir' : ' + shipping') : '');
+      sum.total.textContent = v ? rupiah(price * qty) + (free === false ? (locale === 'id' ? ' + ongkir' : ' + shipping') : '') : '–';
       link.href = waOrderLink(locale, {
         product,
         variant: v?.value ?? '',
-        price,
+        price: v ? price : undefined,
         color: c?.value ?? box.dataset.color,
         qty,
         custom: customInput.checked,
-        car: carSelect.value === '' || carSelect.value === 'lain' ? undefined : preset?.mobil,
-        tire: b && kodeBan(b),
-        diameter: b && diameterBan(b),
-        tireUnknown: unknown.checked,
         penerima: p,
       });
     };
@@ -363,14 +279,7 @@ const stepNo = 'price grid size-7 place-items-center rounded-full bg-surface-2 t
     box.addEventListener('change', (e) => {
       const t = e.target;
       if (t === qtyInput) qtyInput.value = String(clamp(Number(qtyInput.value)));
-      if (t === carSelect) {
-        const preset = mobilPreset[Number(carSelect.value)];
-        if (carSelect.value !== '' && preset) {
-          unknown.checked = false;
-          tireSelects.forEach((s) => (s.value = String(preset[s.dataset.tire as keyof Ban])));
-        }
-      }
-      if (t === carSelect || t === unknown || tireSelects.includes(t as HTMLSelectElement)) showTire(true);
+      if (sizes.includes(t as HTMLInputElement)) sizeGroup.removeAttribute('aria-invalid');
       if (fields.includes(t as HTMLInputElement) && (t as HTMLElement).hasAttribute('aria-invalid')) markInvalid(t as HTMLInputElement);
       update();
     });
@@ -388,15 +297,19 @@ const stepNo = 'price grid size-7 place-items-center rounded-full bg-surface-2 t
     // The order only goes out once the delivery details are complete.
     link.addEventListener('click', (e) => {
       update();
+      const noSize = !sizes.some((r) => r.checked);
+      if (noSize) sizeGroup.setAttribute('aria-invalid', 'true');
       const invalid = fields.filter((f) => markInvalid(f));
-      errorEl.classList.toggle('hidden', invalid.length === 0);
-      if (invalid.length) {
+      errorEl.classList.toggle('hidden', !noSize && invalid.length === 0);
+      if (noSize) {
+        e.preventDefault();
+        sizes[0]!.focus();
+      } else if (invalid.length) {
         e.preventDefault();
         invalid[0]!.focus();
       }
     });
     // Restore state the browser kept on back/forward navigation.
-    showTire(false);
     update();
   }
 </script>

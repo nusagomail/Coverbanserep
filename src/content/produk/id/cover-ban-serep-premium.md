@@ -29,11 +29,11 @@ fitur:
 varian:
   - ukuran: kecil
     nama: Ukuran Kecil
-    catatan: "Ban di bawah 80 cm, ring R15–R16: Jimny, Katana, Escudo, Grand Vitara, Rush dan Terios"
+    catatan: "Ban di bawah 80 cm, ring R15–R16: mis. Jimny, Katana, Escudo, Grand Vitara, Rush dan Terios lama"
     harga: 799000
   - ukuran: besar
     nama: Ukuran Besar
-    catatan: "Ban 80 cm ke atas atau ring R17–R20: Wrangler, Defender, G-Class"
+    catatan: "Ban 80 cm ke atas atau ring R17–R20: mis. Wrangler, Defender, G-Class, FJ Cruiser, Prado"
     harga: 999000
 warna:
   - Hitam
@@ -44,7 +44,7 @@ infoPesanan:
   - Alamat pengiriman lengkap
 faq:
   - tanya: Bagaimana memastikan cover ban serep premium pas di ban saya?
-    jawab: Pilih mobil atau masukkan kode ukuran yang tertera di dinding ban serep, misalnya 265/70 R17, di form pesanan. Dari kode tersebut kami menghitung diameter ban dan memastikan ukuran cover sebelum produksi.
+    jawab: Lihat kode di dinding ban serep, misalnya 265/70 R17. Ring R17 ke atas atau ban berdiameter 80 cm ke atas memakai Ukuran Besar, selebihnya Ukuran Kecil. Bila ragu, tulis tipe mobil di catatan pesanan dan kami pastikan ukurannya sebelum produksi.
   - tanya: Berapa harga cover ban serep premium?
     jawab: Harga ditentukan oleh ukuran cover, Kecil atau Besar. Ukuran Besar untuk ban berdiameter 80 cm ke atas atau velg R17–R20, ukuran Kecil untuk selebihnya. Harga dan total pesanan tampil di form pesanan setelah ukuran terpilih, dan sudah termasuk cetak desain. Pengiriman ke Jawa dan Bali bebas ongkos kirim.
   - tanya: Bisakah cover dicetak dengan logo atau desain sendiri?
@@ -69,4 +69,4 @@ Monogram pemilik, lambang klub, atau logo perusahaan dapat dicetak di atas cover
 
 ## Cara memesan
 
-Pilih mobil atau kode ukuran ban pada form pesanan; ukuran cover dan harganya tampil secara otomatis. Tentukan jumlah, lengkapi data pengiriman, lalu tekan tombol pesan. WhatsApp terbuka dengan pesanan yang sudah tersusun lengkap, dan kami membalas dengan konfirmasi serta rincian pembayaran. Pengiriman ke Jawa dan Bali bebas ongkos kirim.
+Pilih Ukuran Kecil atau Besar pada form pesanan; harganya langsung tampil. Tentukan jumlah, lengkapi data pengiriman, lalu tekan tombol pesan. WhatsApp terbuka dengan pesanan yang sudah tersusun lengkap, dan kami membalas dengan konfirmasi serta rincian pembayaran. Pengiriman ke Jawa dan Bali bebas ongkos kirim.
