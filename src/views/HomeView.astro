@@ -14,6 +14,10 @@ import { getSiteUrl } from '../lib/site';
 import { waOrderText } from '../lib/whatsapp';
 import { ukuranCover } from '../data/ukuran-ban';
 import heroImg from '../assets/home/hero-cover-ban-serep.jpg';
+import LcpPreload from '../components/LcpPreload.astro';
+
+const heroWidths = [480, 720, 982];
+const heroSizes = '(min-width: 1024px) 44rem, 100vw';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -153,6 +157,7 @@ const demoMessage = waOrderText(locale, {
   alternates={{ id: pagePath('home', 'id'), en: pagePath('home', 'en') }}
   jsonld={[websiteJsonLd(site, locale), faqJsonLd(copy.faq)]}
 >
+  <LcpPreload slot="head" src={heroImg} widths={heroWidths} sizes={heroSizes} />
   <!-- Hero -->
   <section class="panel relative overflow-hidden">
     <div class="container-site relative grid gap-6 pt-14 sm:pt-20 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-10 lg:pt-16 lg:pb-16">
@@ -169,8 +174,8 @@ const demoMessage = waOrderText(locale, {
         <Img
           src={heroImg}
           alt=""
-          widths={[480, 720, 982]}
-          sizes="(min-width: 1024px) 44rem, 100vw"
+          widths={heroWidths}
+          sizes={heroSizes}
           loading="eager"
           fetchpriority="high"
           class="block h-auto w-full max-w-[44rem] [mask-image:radial-gradient(closest-side,#000_80%,transparent)]"
