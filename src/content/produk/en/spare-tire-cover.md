@@ -8,10 +8,18 @@ urutan: 1
 ringkasan: A premium spare tire cover in thick synthetic leather with double stitching, patterned to the spare wheel of your SUV or jeep. Available in plain black, with your logo, monogram or club name printed at no extra cost.
 deskripsiMeta: Premium spare tire cover in thick black synthetic leather, in Small and Large. Logo printing at no extra cost, free shipping to Java and Bali.
 gambar:
-  - src: ../../../assets/produk/spare-tire-cover/utama.svg
-    alt: Illustration of a black premium spare tire cover with double stitching and a graphite edge on the rear door of an SUV
-  - src: ../../../assets/produk/custom-print-spare-tire-cover/utama.svg
-    alt: Illustration of a spare tire cover printed with a monogram and mountain scene, next to its design mockup sheet
+  - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
+    alt: Plain black premium spare tire cover in synthetic leather with double stitching and piping
+  - src: ../../../assets/produk/spare-tire-cover/terpasang-suv-kecil.jpg
+    alt: Black spare tire cover fitted on the rear door of a compact SUV in a car park
+  - src: ../../../assets/produk/spare-tire-cover/terpasang-suv-besar.jpg
+    alt: Black spare tire cover fitted on the rear door of a large off-road SUV
+  - src: ../../../assets/produk/spare-tire-cover/ukuran-kecil-dan-besar.jpg
+    alt: The Small and Large spare tire covers side by side
+  - src: ../../../assets/produk/spare-tire-cover/detail-jahitan-piping.jpg
+    alt: Close-up of the textured synthetic leather, double stitching, piping and inner lining
+  - src: ../../../assets/produk/spare-tire-cover/contoh-cetak-desain.jpg
+    alt: Black spare tire cover printed with a white mountain logo
 aplikasi:
   - SUVs and jeeps with a rear-door spare, such as the Jimny, Wrangler, Defender and G-Class
   - Off-road cars that regularly see mud and dust

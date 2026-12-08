@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WaButton from '../components/WaButton.astro';
-import CoverIllustration from '../components/CoverIllustration.astro';
 import PostCard from '../components/PostCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Faq from '../components/Faq.astro';
@@ -14,6 +13,11 @@ import { faqJsonLd, websiteJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { waOrderText } from '../lib/whatsapp';
 import { ukuranCover } from '../data/ukuran-ban';
+import heroImg from '../assets/home/hero-cover-ban-serep.jpg';
+import LcpPreload from '../components/LcpPreload.astro';
+
+const heroWidths = [480, 720, 982];
+const heroSizes = '(min-width: 1024px) 44rem, 100vw';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -153,6 +157,7 @@ const demoMessage = waOrderText(locale, {
   alternates={{ id: pagePath('home', 'id'), en: pagePath('home', 'en') }}
   jsonld={[websiteJsonLd(site, locale), faqJsonLd(copy.faq)]}
 >
+  <LcpPreload slot="head" src={heroImg} widths={heroWidths} sizes={heroSizes} />
   <!-- Hero -->
   <section class="panel relative overflow-hidden">
     <div class="container-site relative grid gap-6 pt-14 sm:pt-20 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-10 lg:pt-16 lg:pb-16">
@@ -165,7 +170,16 @@ const demoMessage = waOrderText(locale, {
         </div>
       </div>
       <div class="relative mx-auto -mb-24 w-[110%] max-w-xl sm:-mb-32 lg:-my-6 lg:mr-[-7rem] lg:ml-0 lg:w-auto lg:max-w-none">
-        <CoverIllustration class="w-full max-w-[44rem]" />
+        <!-- Decorative: the photo's dark backdrop fades into the panel at its edges. -->
+        <Img
+          src={heroImg}
+          alt=""
+          widths={heroWidths}
+          sizes={heroSizes}
+          loading="eager"
+          fetchpriority="high"
+          class="block h-auto w-full max-w-[44rem] [mask-image:radial-gradient(closest-side,#000_80%,transparent)]"
+        />
       </div>
     </div>
     <div class="relative z-10 border-t border-panel-border bg-panel/85 backdrop-blur-sm">

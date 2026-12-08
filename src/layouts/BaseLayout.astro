@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import fontUrl from '../assets/fonts/archivo-subset.woff2?url';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -44,6 +44,7 @@ const ld = [orgJsonLd(site, locale), ...jsonld];
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <slot name="head" />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title={`coverbanserep.id Blog (${locale.toUpperCase()})`} href={locale === 'id' ? '/rss.xml' : '/en/rss.xml'} />
     <Seo

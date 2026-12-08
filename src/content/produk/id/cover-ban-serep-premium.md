@@ -8,10 +8,18 @@ urutan: 1
 ringkasan: Cover ban serep premium dari kulit sintetis tebal dengan jahitan ganda, dipola sesuai ukuran ban serep SUV dan jip Anda. Tersedia dalam hitam polos, dengan opsi cetak logo, monogram, atau nama klub tanpa biaya tambahan.
 deskripsiMeta: Cover ban serep premium hitam dari kulit sintetis tebal, ukuran Kecil dan Besar. Cetak logo tanpa biaya tambahan, gratis ongkir Jawa & Bali.
 gambar:
-  - src: ../../../assets/produk/spare-tire-cover/utama.svg
-    alt: Ilustrasi cover ban serep premium hitam dengan jahitan ganda dan pinggiran grafit pada pintu belakang SUV
-  - src: ../../../assets/produk/custom-print-spare-tire-cover/utama.svg
-    alt: Ilustrasi cover ban serep dengan cetakan monogram dan pemandangan pegunungan, di samping lembar mockup desainnya
+  - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
+    alt: Cover ban serep premium hitam polos dari kulit sintetis dengan jahitan ganda dan piping
+  - src: ../../../assets/produk/spare-tire-cover/terpasang-suv-kecil.jpg
+    alt: Cover ban serep hitam terpasang di pintu belakang SUV kecil di area parkir
+  - src: ../../../assets/produk/spare-tire-cover/terpasang-suv-besar.jpg
+    alt: Cover ban serep hitam terpasang di pintu belakang SUV off-road besar
+  - src: ../../../assets/produk/spare-tire-cover/ukuran-kecil-dan-besar.jpg
+    alt: Perbandingan cover ban serep Ukuran Kecil dan Ukuran Besar
+  - src: ../../../assets/produk/spare-tire-cover/detail-jahitan-piping.jpg
+    alt: Detail kulit sintetis bertekstur, jahitan ganda, piping, dan lapisan dalam cover
+  - src: ../../../assets/produk/spare-tire-cover/contoh-cetak-desain.jpg
+    alt: Contoh cover ban serep hitam dengan cetakan logo gunung berwarna putih
 aplikasi:
   - SUV dan jip dengan ban serep di pintu belakang, seperti Jimny, Wrangler, Defender, dan G-Class
   - Mobil off-road yang sering melewati lumpur dan debu
