@@ -54,7 +54,8 @@ Job Lighthouse di GitHub Actions bersifat advisory (`continue-on-error`): kegaga
 
 1. Simpan foto (JPG/PNG/WebP, sebaiknya lebar ≥ 1600 px) di `src/assets/produk/<kunci>/`, misalnya
    `src/assets/produk/spare-tire-cover/cover-ban-serep-jimny-1.jpg`. `<kunci>` adalah nama folder yang sudah ada
-   (`spare-tire-cover`; folder `custom-print-spare-tire-cover` berisi ilustrasi contoh cetak untuk galeri yang sama).
+   (`spare-tire-cover`). Foto hero beranda ada di `src/assets/home/`, gambar bagikan (Open Graph) di
+   `src/assets/brand/og.jpg`.
 2. Perbarui daftar `gambar` di **kedua** bahasa: `src/content/produk/id/<slug>.md` dan
    `src/content/produk/en/<kunci>.md`. Gambar pertama dipakai sebagai gambar utama.
 
@@ -64,7 +65,7 @@ Job Lighthouse di GitHub Actions bersifat advisory (`continue-on-error`): kegaga
        alt: Cover ban serep hitam terpasang di pintu belakang Jimny   # deskripsikan isi foto (bahasa file ini)
    ```
 
-3. Hapus `utama.svg` (ilustrasi sementara) dari daftar bila sudah ada foto asli. Astro otomatis
+3. Foto pertama di daftar menjadi foto utama (kartu produk dan gambar saat dibagikan). Astro otomatis
    mengompres dan membuat ukuran responsif.
 
 ## Mengubah harga, ukuran, dan warna
