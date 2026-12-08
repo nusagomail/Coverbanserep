@@ -22,8 +22,6 @@ const { data } = entry;
 const d = t(locale);
 const { Content } = await render(entry);
 
-const hargaMulai = Math.min(...data.varian.map((v) => v.harga));
-const hargaTertinggi = Math.max(...data.varian.map((v) => v.harga));
 
 const copy = {
   id: {
@@ -75,8 +73,6 @@ const jsonld = [
     path,
     gambar: data.gambar.map((g) => g.src.src),
     locale,
-    hargaMulai,
-    hargaTertinggi,
   }),
   breadcrumbJsonLd(site, crumbs),
   faqJsonLd(data.faq),

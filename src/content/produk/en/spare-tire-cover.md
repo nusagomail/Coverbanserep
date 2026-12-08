@@ -5,7 +5,6 @@ slug: spare-tire-cover
 nama: Premium Spare Tire Cover
 namaAlternatif: Cover Ban Serep Premium
 urutan: 1
-hargaMulai: 799000
 ringkasan: A premium spare tire cover in thick synthetic leather with double stitching, patterned to the spare wheel of your SUV or jeep. Available in plain black, with your logo, monogram or club name printed at no extra cost.
 deskripsiMeta: Premium spare tire cover in thick black synthetic leather, in Small and Large. Logo printing at no extra cost, free shipping to Java and Bali.
 gambar:

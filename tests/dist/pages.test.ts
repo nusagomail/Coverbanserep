@@ -194,14 +194,12 @@ describe('pages', () => {
       // The small cover is selected by default, with its price in the message.
       expect(text, f).toContain(f.startsWith('en/') ? 'Cover size: Small\n' : 'Ukuran cover: Ukuran Kecil\n');
       expect(text, f).toContain('1 × Rp 799.000');
-      const offers = doc
-        .querySelectorAll('script[type="application/ld+json"]')
-        .map((b) => JSON.parse(b.text))
-        .find((d) => d['@type'] === 'Product')?.offers;
-      expect(offers?.priceCurrency, f).toBe('IDR');
-      expect(offers?.lowPrice, f).toBe(799000);
-      expect(offers?.highPrice, f).toBe(999000);
     }
+    // Structured data and llms files carry no prices either.
+    for (const f of listHtml()) {
+      for (const b of loadHtml(f).querySelectorAll('script[type="application/ld+json"]')) expect(b.text, f).not.toMatch(/Rp \d|"offers"|"lowPrice"|"price"/);
+    }
+    for (const f of ['llms.txt', 'llms-full.txt', 'en/llms-full.txt']) expect(readDist(f), f).not.toMatch(price);
   });
 
   it('old custom print product URLs redirect to the premium cover', () => {

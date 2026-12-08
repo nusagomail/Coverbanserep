@@ -38,23 +38,16 @@ describe('jsonld', () => {
     expect(rt(f)).toEqual(f);
   });
   it('product', () => {
-    const p: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id', hargaMulai: 1399000 });
-    expect(p.offers).toMatchObject({
-      '@type': 'AggregateOffer',
-      priceCurrency: 'IDR',
-      lowPrice: 1399000,
-      url: 'https://x.com/produk/n/',
-    });
-    expect(p.offers).not.toHaveProperty('highPrice');
-    const two: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id', hargaMulai: 799000, hargaTertinggi: 999000 });
-    expect(two.offers).toMatchObject({ lowPrice: 799000, highPrice: 999000, offerCount: 2 });
+    const p: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id' });
+    // Prices are only shown in the order form, so the product carries no offer.
+    expect(p).not.toHaveProperty('offers');
     expect(p.brand['@id']).toBe('https://x.com/#organization');
     expect(p.url).toBe('https://x.com/produk/n/');
     expect(p.image[0]).toBe('https://x.com/a.png');
     expect(rt(p)).toEqual(p);
   });
   it('product and blog images fall back to og-default.png for SVG', () => {
-    const p: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/_astro/p.abc.svg', '/a.png'], locale: 'id', hargaMulai: 1 });
+    const p: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/_astro/p.abc.svg', '/a.png'], locale: 'id' });
     expect(p.image).toEqual(['https://x.com/og-default.png', 'https://x.com/a.png']);
     const b: any = blogPostingJsonLd(site, { judul: 'J', deskripsi: 'D', path: '/blog/j/', terbit: new Date(), gambar: '/_astro/c.def.svg', locale: 'id' });
     expect(b.image).toBe('https://x.com/og-default.png');

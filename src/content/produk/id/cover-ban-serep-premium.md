@@ -5,7 +5,6 @@ slug: cover-ban-serep-premium
 nama: Cover Ban Serep Premium
 namaAlternatif: Premium Spare Tire Cover
 urutan: 1
-hargaMulai: 799000
 ringkasan: Cover ban serep premium dari kulit sintetis tebal dengan jahitan ganda, dipola sesuai ukuran ban serep SUV dan jip Anda. Tersedia dalam hitam polos, dengan opsi cetak logo, monogram, atau nama klub tanpa biaya tambahan.
 deskripsiMeta: Cover ban serep premium hitam dari kulit sintetis tebal, ukuran Kecil dan Besar. Cetak logo tanpa biaya tambahan, gratis ongkir Jawa & Bali.
 gambar:

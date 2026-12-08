@@ -73,7 +73,6 @@ Cover hanya punya dua ukuran dengan harga tetap: **Kecil** dan **Besar**. Hargan
 produk (`src/content/produk/id/*.md` dan `src/content/produk/en/*.md`; ubah **keduanya** agar sama):
 
 ```yaml
-hargaMulai: 799000           # harus sama dengan harga varian termurah (label "Mulai Rp …")
 varian:                      # selalu dua: kecil lalu besar
   - ukuran: kecil
     nama: Ukuran Kecil
@@ -87,7 +86,7 @@ warna: [Hitam]               # satu warna = pilihan warna tidak ditampilkan
 
 Harga sengaja **hanya tampil di form pesanan** (beserta subtotal, ongkir, dan total) dan di pesan WhatsApp; beranda,
 halaman produk di luar form, koleksi, judul, dan deskripsi meta tidak menyebut harga (`npm run test:dist` memeriksa
-ini). Harga tetap ada di `llms.txt` dan data terstruktur (`AggregateOffer` IDR dengan `lowPrice` dan `highPrice`). Nomor WhatsApp, alamat, dan jam buka ada di `src/data/bisnis.ts`.
+ini). Data terstruktur produk (JSON-LD) dan `llms.txt` juga sengaja tidak memuat harga. Nomor WhatsApp, alamat, dan jam buka ada di `src/data/bisnis.ts`.
 
 Daftar mobil di form pesanan ada di `src/data/ukuran-ban.ts` (nama mobil dan ukuran ban standarnya). Saat pembeli
 memilih mobil atau kode ban, form menghitung diameter ban (ring × 25,4 + 2 × lebar × profil %) dan memilih

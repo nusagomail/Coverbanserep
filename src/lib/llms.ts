@@ -1,6 +1,5 @@
 import { bisnis } from '../data/bisnis';
 import type { Locale } from '../i18n/ui';
-import { rupiah } from './format';
 
 export interface LlmsProduct {
   nama: string;
@@ -9,8 +8,7 @@ export interface LlmsProduct {
   path: string;
   aplikasi: string[];
   fitur: string[];
-  hargaMulai: number;
-  varian: { nama: string; catatan?: string; harga: number }[];
+  varian: { nama: string; catatan?: string }[];
   faq: { tanya: string; jawab: string }[];
   /** Markdown body text of the product page. */
   body?: string;
@@ -19,19 +17,18 @@ export interface LlmsProduct {
 const abs = (site: URL, path: string) => new URL(path, site).href;
 
 export function buildLlmsTxt(site: URL, data: Record<Locale, LlmsProduct[]>): string {
-  const list = (items: LlmsProduct[], from: string) =>
-    items.map((p) => `- [${p.nama}](${abs(site, p.path)}): ${p.ringkasan} (${from} ${rupiah(p.hargaMulai)})`).join('\n');
+  const list = (items: LlmsProduct[]) => items.map((p) => `- [${p.nama}](${abs(site, p.path)}): ${p.ringkasan}`).join('\n');
   return `# ${bisnis.nama}
 
-> ${bisnis.nama} membuat cover ban serep premium dan custom print cover ban serep untuk SUV dan jip. Ukuran Kecil Rp 799.000 dan Besar Rp 999.000, hitam polos, gratis desain cetak. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia, gratis ongkir Jawa & Bali. ${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and jeeps: Small Rp 799,000 and Large Rp 999,000, plain black, free print design. Ordered on WhatsApp and shipped across Indonesia, free shipping to Java and Bali.
+> ${bisnis.nama} membuat cover ban serep premium dan custom print cover ban serep untuk SUV dan jip. Ukuran Kecil dan Besar, hitam polos, cetak logo tanpa biaya tambahan; harga tercantum di form pesanan pada halaman produk. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia, gratis ongkir Jawa & Bali. ${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and jeeps: Small and Large, plain black, logo printing at no extra cost; prices are shown in the order form on the product page. Ordered on WhatsApp and shipped across Indonesia, free shipping to Java and Bali.
 
 ## Produk
 
-${list(data.id, 'mulai')}
+${list(data.id)}
 
 ## Products
 
-${list(data.en, 'from')}
+${list(data.en)}
 
 ## Kontak / Contact
 
@@ -49,7 +46,7 @@ const labels: Record<Locale, { uses: string; features: string; prices: string; f
   id: {
     uses: 'Cocok untuk',
     features: 'Fitur',
-    prices: 'Ukuran dan harga',
+    prices: 'Pilihan ukuran',
     faq: 'Pertanyaan umum',
     intro: 'Cover ban serep premium untuk SUV dan jip, hitam polos maupun custom print (desain cetak gratis). Pesan via WhatsApp, kirim ke seluruh Indonesia, gratis ongkir Jawa & Bali.',
   },
@@ -75,7 +72,7 @@ ${p.ringkasan}
 ${body}
 ### ${l.prices}
 
-${p.varian.map((v) => `- ${v.nama}: ${rupiah(v.harga)}${v.catatan ? ` (${v.catatan})` : ''}`).join('\n')}
+${p.varian.map((v) => `- ${v.nama}${v.catatan ? ` (${v.catatan})` : ''}`).join('\n')}
 
 ### ${l.uses}
 
