@@ -32,17 +32,17 @@ Buatkan gambar landscape (rasio 4:3). Macro close-up of the edge of a plain blac
 
 ### 4. Terpasang di SUV kecil
 ```
-Buatkan gambar landscape (rasio 4:3). Rear view of a compact boxy two-door 4x4 SUV in dark grey, parked in a clean modern concrete car park, with a plain black synthetic-leather spare tire cover on its tailgate-mounted spare wheel. Overcast, soft neutral daylight, cool desaturated colour grading, clean architectural lines, minimal composition. Generic vehicle with no badges or brand logos. No text, no watermark.
+Buatkan gambar landscape (rasio 4:3). Rear view of a compact boxy two-door 4x4 SUV in dark grey, parked in a clean modern concrete car park, with a plain black synthetic-leather spare tire cover on its tailgate-mounted spare wheel. IMPORTANT: the cover fully encloses the whole spare tire like a fitted drum-shaped case, wrapping completely around the tread and both sidewalls; the side band of the cover is smooth black leather. No rubber, no tire tread, no tread pattern and no wheel rim visible anywhere. Overcast, soft neutral daylight, cool desaturated colour grading, clean architectural lines, minimal composition. Generic vehicle with no badges or brand logos. No text, no watermark.
 ```
 
 ### 5. Terpasang di SUV besar
 ```
-Buatkan gambar landscape (rasio 4:3). Rear three-quarter view of a large rugged off-road SUV in matte black, with a big tailgate-mounted all-terrain spare wheel wearing a plain black synthetic-leather spare tire cover. Parked against a plain light-grey concrete wall, overcast neutral daylight, cool desaturated colour grading, strong clean composition with empty space. Generic vehicle with no badges or brand logos. No text, no watermark.
+Buatkan gambar landscape (rasio 4:3). Rear three-quarter view of a large rugged off-road SUV in matte black, with a big tailgate-mounted spare wheel wearing a plain black synthetic-leather spare tire cover. IMPORTANT: the cover fully encloses the whole spare tire like a fitted drum-shaped case, wrapping completely around the tread and both sidewalls; the side band of the cover is smooth black leather. No rubber, no tire tread, no tread pattern and no wheel rim visible anywhere. Parked against a plain light-grey concrete wall, overcast neutral daylight, cool desaturated colour grading, strong clean composition with empty space. Generic vehicle with no badges or brand logos. No text, no watermark.
 ```
 
 ### 6. Contoh cetak desain
 ```
-Buatkan gambar landscape (rasio 4:3). Close-up of a plain black synthetic-leather spare tire cover on the tailgate of a dark grey SUV, printed in the centre with a simple, clean white line-art mountain emblem, the design kept well away from the curved edge. Neutral overcast light, cool desaturated colour grading, minimal and premium. Generic vehicle, no badges or brand logos. No text, no watermark.
+Buatkan gambar landscape (rasio 4:3). Close-up of a plain black synthetic-leather spare tire cover on the tailgate of a dark grey SUV, printed in the centre with a simple, clean white line-art mountain emblem, the design kept well away from the curved edge. IMPORTANT: the cover fully encloses the whole spare tire like a fitted drum-shaped case, wrapping completely around the tread and both sidewalls; the side band of the cover is smooth black leather. No rubber, no tire tread, no tread pattern and no wheel rim visible anywhere. Neutral overcast light, cool desaturated colour grading, minimal and premium. Generic vehicle, no badges or brand logos. No text, no watermark.
 ```
 
 ## Sampul artikel (16:9)
@@ -55,29 +55,30 @@ Kode **265/70 R17** sebaiknya ditambahkan sendiri di Canva bila tulisan dari AI 
 
 ### 8. Cara merawat cover
 ```
-Buatkan gambar landscape (rasio 16:9). A hand wiping a plain black synthetic-leather spare tire cover on the back of a dark grey SUV with a light-grey microfiber cloth, fine water droplets on the surface. Clean concrete background, overcast neutral light, cool desaturated colour grading, minimal composition. Generic vehicle, no badges or brand logos. No text, no watermark.
+Buatkan gambar landscape (rasio 16:9). A hand wiping a plain black synthetic-leather spare tire cover on the back of a dark grey SUV with a light-grey microfiber cloth, fine water droplets on the surface. IMPORTANT: the cover fully encloses the whole spare tire like a fitted drum-shaped case, wrapping completely around the tread and both sidewalls; the side band of the cover is smooth black leather. No rubber, no tire tread, no tread pattern and no wheel rim visible anywhere. Clean concrete background, overcast neutral light, cool desaturated colour grading, minimal composition. Generic vehicle, no badges or brand logos. No text, no watermark.
 ```
 
 ### 9. Tips desain cover custom
 ```
-Buatkan gambar landscape (rasio 16:9). Overhead flat lay on a cool light-grey desk (#eceef0): a tablet showing a simple circular white-on-black mountain emblem, a few grey and cobalt-blue (#2453ff) colour swatches, a black pencil, and a plain black spare tire cover printed with the same emblem in its centre. Even soft neutral lighting, very clean and minimal, plenty of empty space. No text, no watermark, no logos.
+Buatkan gambar landscape (rasio 16:9). Overhead flat lay on a cool light-grey desk (#eceef0): a tablet showing a simple circular white-on-black mountain emblem, a few grey and cobalt-blue (#2453ff) colour swatches, a black pencil, and a plain black spare tire cover printed with the same emblem in its centre, shown as a deep round drum-shaped case on its own, with no tire inside visible. Even soft neutral lighting, very clean and minimal, plenty of empty space. No text, no watermark, no logos.
 ```
 
 ## Gambar besar
 
 ### 10. Gambar saat link dibagikan (WhatsApp, Facebook)
 ```
-Buatkan gambar landscape lebar (rasio 16:9). The rear of a dark grey boxy SUV placed in the left third of the frame, with a plain black synthetic-leather spare tire cover on its tailgate, a thin cobalt-blue (#2453ff) rim light along the cover's edge. The right two-thirds is a calm, empty, dark graphite (#0e1012) background. Moody studio lighting, minimal and premium, low saturation. Generic vehicle, no badges or brand logos. No text, no watermark.
+Buatkan gambar landscape lebar (rasio 16:9). The rear of a dark grey boxy SUV placed in the left third of the frame, with a plain black synthetic-leather spare tire cover on its tailgate, a thin cobalt-blue (#2453ff) rim light along the cover's edge. IMPORTANT: the cover fully encloses the whole spare tire like a fitted drum-shaped case, wrapping completely around the tread and both sidewalls; the side band of the cover is smooth black leather. No rubber, no tire tread, no tread pattern and no wheel rim visible anywhere. The right two-thirds is a calm, empty, dark graphite (#0e1012) background. Moody studio lighting, minimal and premium, low saturation. Generic vehicle, no badges or brand logos. No text, no watermark.
 ```
 Tambahkan tulisan "Cover Ban Serep Premium · coverbanserep.id" sendiri di area kosong.
 
 ### 11. Hero beranda (opsional)
 ```
-Buatkan gambar landscape (rasio 16:9). Dramatic low-key studio shot of a plain black synthetic-leather spare tire cover on a spare wheel, placed on the right side of the frame against a deep graphite-black background (#0e1012), lit by a soft top light and a thin cobalt-blue (#2453ff) edge light. Left half of the image is empty dark space. Premium, minimal, modern tech-product aesthetic. No text, no watermark, no logos.
+Buatkan gambar landscape (rasio 16:9). Dramatic low-key studio shot of a plain black synthetic-leather spare tire cover on a spare wheel, placed on the right side of the frame. IMPORTANT: the cover fully encloses the whole spare tire like a fitted drum-shaped case, wrapping completely around the tread and both sidewalls; the side band of the cover is smooth black leather. No rubber, no tire tread, no tread pattern and no wheel rim visible anywhere. Set against a deep graphite-black background (#0e1012), lit by a soft top light and a thin cobalt-blue (#2453ff) edge light. Left half of the image is empty dark space. Premium, minimal, modern tech-product aesthetic. No text, no watermark, no logos.
 ```
 
 ## Jika hasilnya kurang pas
 - Ada logo mobil atau tulisan aneh: balas *"Ulangi tanpa logo dan tanpa tulisan apa pun."*
 - Warna terlalu hangat atau cerah: balas *"Buat lebih dingin dan netral, warna kurang jenuh, seperti foto produk teknologi."*
+- Gerigi atau karet ban masih terlihat: balas *"Cover harus menutup seluruh ban termasuk tapak dan sisi samping, tidak boleh ada gerigi ban yang terlihat."*
 - Cover tidak mirip produk asli: lampirkan foto cover asli dan tulis *"Buat cover seperti di foto ini."*
 - Produk jadi berwarna (piping biru, dll.): balas *"Cover harus hitam polos seluruhnya."*
