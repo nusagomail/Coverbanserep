@@ -49,15 +49,15 @@ export const kataKunciProduk: Record<ProdukKey, PerBahasa> = {
 /** Kunci terjemahan artikel → kata kunci. */
 export const kataKunciArtikel: Record<string, PerBahasa> = {
   'ukuran-ban-serep': {
-    id: { utama: 'ukuran ban serep', pendukung: ['diameter ban', 'kode ukuran ban'] },
-    en: { utama: 'spare tire size', pendukung: ['tire diameter', 'tire size code'] },
+    id: { utama: 'ukuran cover ban serep', pendukung: ['cara membaca ukuran ban', 'kode ukuran ban', '265/70 R17'] },
+    en: { utama: 'spare tire cover size', pendukung: ['how to read your tire size', 'tire size code', '265/70 R17'] },
   },
   'merawat-cover-ban-serep': {
-    id: { utama: 'merawat cover ban serep', pendukung: ['kulit sintetis', 'custom print'] },
-    en: { utama: 'care for a spare tire cover', pendukung: ['synthetic leather', 'custom print'] },
+    id: { utama: 'cara merawat cover ban serep', pendukung: ['membersihkan cover ban', 'perawatan kulit sintetis'] },
+    en: { utama: 'how to care for a spare tire cover', pendukung: ['cleaning the cover', 'synthetic leather care'] },
   },
   'desain-cover-ban-serep': {
-    id: { utama: 'desain cover ban serep', pendukung: ['custom print', 'resolusi file'] },
-    en: { utama: 'spare tire cover design', pendukung: ['custom print', 'file resolution'] },
+    id: { utama: 'cover ban serep custom logo', pendukung: ['desain cover ban serep', 'cetak logo cover ban'] },
+    en: { utama: 'custom logo spare tire cover', pendukung: ['spare tire cover design', 'logo printing'] },
   },
 };
