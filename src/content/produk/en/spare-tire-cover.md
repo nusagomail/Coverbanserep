@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: material and print method are examples; to be checked by the owner. Prices (Small Rp 799,000, Large Rp 999,000), plain black, free print design, free shipping to Java & Bali and no camera cut-out are confirmed by the owner.
+# TODO-KONFIRMASI: material (synthetic leather, double stitching, piping, inner lining), strap and lock, and print method. See docs/fakta-bisnis.md.
 kunci: spare-tire-cover
 slug: spare-tire-cover
 nama: Premium Spare Tire Cover
@@ -12,7 +12,7 @@ pembuka:
 spesifikasi: 
   - k: Material
     v: Thick synthetic leather
-  - k: Base colour
+  - k: Base color
     v: Black
   - k: Stitching
     v: Double stitching
@@ -31,13 +31,13 @@ spesifikasi:
   - k: Free shipping
     v: Java and Bali
 urutan: 1
-ringkasan: A premium spare tire cover for SUVs and jeeps with a rear-door spare. Double-stitched thick synthetic leather shields the tire from sun, rain and mud, and the pattern follows your tire size so it sits tight. Plain black, or with a logo, monogram or club name we print for free.
+ringkasan: A premium spare tire cover for SUVs and Jeeps with a rear-door spare. Double-stitched thick synthetic leather shields the tire from sun, rain and mud, and the pattern follows your tire size so it sits tight. Plain black, or with a logo, monogram or club name we print for free.
 deskripsiMeta: Order a premium car spare tire cover in thick synthetic leather. Small and Large, free custom logo printing, double stitching, free shipping to Java & Bali.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
     alt: Plain black premium spare tire cover in synthetic leather with double stitching and piping
   - src: ../../../assets/produk/spare-tire-cover/terpasang-suv-kecil.jpg
-    alt: Black spare tire cover fitted on the rear door of a compact SUV in a car park
+    alt: Black spare tire cover fitted on the rear door of a compact SUV in a parking lot
   - src: ../../../assets/produk/spare-tire-cover/terpasang-suv-besar.jpg
     alt: Black spare tire cover fitted on the rear door of a large off-road SUV
   - src: ../../../assets/produk/spare-tire-cover/ukuran-kecil-dan-besar.jpg
@@ -47,7 +47,7 @@ gambar:
   - src: ../../../assets/produk/spare-tire-cover/contoh-cetak-desain.jpg
     alt: Black spare tire cover printed with a white mountain logo
 aplikasi:
-  - SUVs and jeeps with a rear-door spare, such as the Jimny, Wrangler, Defender and G-Class
+  - SUVs and Jeeps with a rear-door spare, such as the Jimny, Wrangler, Defender and G-Class
   - Off-road cars that regularly see mud and dust
   - Rarely used spare tires, so the rubber does not turn brittle early
   - A tidier, more consistent look at the rear of the car
@@ -96,7 +96,7 @@ faq:
   - tanya: Can I order a single spare tire cover?
     jawab: Yes. Orders start from 1 unit.
   - tanya: Do you ship outside Java?
-    jawab: We ship anywhere in Indonesia. Shipping is free to Java and Bali. The cost for other regions is confirmed when we confirm your order.
+    jawab: We ship anywhere in Indonesia. Shipping is free to Java and Bali. Shipping costs to other regions are confirmed along with your order.
   - tanya: How do I care for a synthetic leather spare tire cover?
     jawab: Wipe dust and dirt off the surface with a soft cloth. For mud or stuck-on dirt, clean gently and avoid harsh cleaners that can damage the surface or the print.
 ---

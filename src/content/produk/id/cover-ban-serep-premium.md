@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: bahan dan metode cetak masih contoh; mohon dicek pemilik. Harga (Kecil Rp 799.000, Besar Rp 999.000), warna hitam polos, gratis desain cetak, gratis ongkir Jawa & Bali, dan tidak ada potongan kamera mundur sudah dikonfirmasi pemilik.
+# TODO-KONFIRMASI: bahan (kulit sintetis, jahitan ganda, piping, lapisan dalam), tali dan pengunci, dan metode cetak. Lihat docs/fakta-bisnis.md.
 kunci: spare-tire-cover
 slug: cover-ban-serep-premium
 nama: Cover Ban Serep Premium
@@ -31,7 +31,7 @@ spesifikasi:
   - k: Gratis ongkir
     v: Jawa dan Bali
 urutan: 1
-ringkasan: Cover ban serep premium untuk SUV dan jip dengan ban serep di pintu belakang. Kulit sintetis tebal berjahitan ganda melindungi ban dari panas, hujan dan lumpur, dan polanya mengikuti ukuran ban Anda sehingga menempel rapat. Hitam polos, atau dengan logo, monogram dan nama klub yang kami cetak gratis.
+ringkasan: Cover ban serep premium untuk SUV dan Jeep dengan ban serep di pintu belakang. Kulit sintetis tebal berjahitan ganda melindungi ban dari panas, hujan dan lumpur, dan polanya mengikuti ukuran ban Anda sehingga menempel rapat. Hitam polos, atau dengan logo, monogram dan nama klub yang kami cetak gratis.
 deskripsiMeta: Pesan cover ban serep mobil premium berbahan kulit sintetis tebal. Ukuran Kecil dan Besar, gratis cetak logo custom, jahitan ganda, gratis ongkir Jawa & Bali.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
@@ -47,7 +47,7 @@ gambar:
   - src: ../../../assets/produk/spare-tire-cover/contoh-cetak-desain.jpg
     alt: Contoh cover ban serep hitam dengan cetakan logo gunung berwarna putih
 aplikasi:
-  - SUV dan jip dengan ban serep di pintu belakang, seperti Jimny, Wrangler, Defender, dan G-Class
+  - SUV dan Jeep dengan ban serep di pintu belakang, seperti Jimny, Wrangler, Defender, dan G-Class
   - Mobil off-road yang sering melewati lumpur dan debu
   - Ban serep yang jarang dipakai agar karetnya tidak cepat getas
   - Tampilan belakang mobil yang lebih rapi dan konsisten
@@ -63,7 +63,7 @@ fitur:
 varian:
   - ukuran: kecil
     nama: Ukuran Kecil
-    catatan: "Ban di bawah 80 cm, ring R15–R16: mis. Jimny, Katana, Escudo, Grand Vitara, Rush dan Terios lama"
+    catatan: "Ban di bawah 80 cm, ring R15–R16: mis. Jimny, Katana, Escudo, Grand Vitara, Rush lama, dan Terios lama"
     harga: 799000
   - ukuran: besar
     nama: Ukuran Besar
@@ -86,13 +86,13 @@ faq:
   - tanya: Bagaimana cara mengetahui ukuran cover ban serep yang tepat?
     jawab: Periksa kode ukuran pada dinding ban serep, misalnya 265/70 R17. Anda juga dapat mengirim foto kode tersebut melalui WhatsApp agar kami bantu memeriksa pilihan ukuran sebelum produksi.
   - tanya: Apa perbedaan cover ban serep ukuran Kecil dan Besar?
-    jawab: Ukuran Kecil ditujukan untuk ban berdiameter di bawah 80 cm atau umumnya velg R15–R16. Ukuran Besar ditujukan untuk ban berdiameter 80 cm ke atas atau umumnya velg R17–R20. Diameter ban tetap perlu diperiksa untuk memastikan pilihan yang tepat.
+    jawab: Ukuran Kecil ditujukan untuk ban berdiameter di bawah 80 cm, umumnya pada velg R15–R16. Ukuran Besar ditujukan untuk ban berdiameter 80 cm ke atas, umumnya pada velg R17–R20. Diameter ban tetap perlu diperiksa untuk memastikan pilihan yang tepat.
   - tanya: Berapa harga cover ban serep premium?
     jawab: Harga cover ban serep premium adalah Rp 799.000 untuk Ukuran Kecil dan Rp 999.000 untuk Ukuran Besar.
   - tanya: Apakah cover ban serep bisa dicetak dengan logo sendiri?
-    jawab: Bisa. Cover dapat ditambahkan logo komunitas, nama, monogram, atau desain pilihan Anda. Mockup akan dikirim untuk diperiksa sebelum produksi.
+    jawab: Bisa. Cover dapat diberi logo komunitas, nama, monogram, atau desain pilihan Anda. Mockup akan dikirim untuk diperiksa sebelum produksi.
   - tanya: Apakah cetak logo dikenakan biaya tambahan?
-    jawab: Tidak. Cetak logo atau desain custom tersedia tanpa biaya tambahan. Desain akan dibuatkan mockup untuk persetujuan sebelum dicetak.
+    jawab: Tidak. Cetak logo atau desain custom tersedia tanpa biaya tambahan. Kami buatkan mockup desain untuk Anda setujui sebelum dicetak.
   - tanya: Apakah bisa memesan cover ban serep satu unit?
     jawab: Bisa. Pemesanan cover ban serep tersedia mulai dari 1 unit.
   - tanya: Apakah tersedia pengiriman ke luar Pulau Jawa?

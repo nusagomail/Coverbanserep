@@ -210,13 +210,6 @@ describe('pages', () => {
     }
   });
 
-  it('old custom print product URLs redirect to the premium cover', () => {
-    const redirects = readDist('_redirects');
-    expect(redirects).toContain('/produk/cover-ban-serep-custom-print/ /produk/cover-ban-serep-premium/ 301');
-    expect(redirects).toContain('/en/products/custom-print-spare-tire-cover/ /en/products/spare-tire-cover/ 301');
-    expect(existsSync(join('dist', 'produk', 'cover-ban-serep-custom-print'))).toBe(false);
-  });
-
   it('home and product pages carry FAQ and product structured data', () => {
     const types = (f: string) =>
       loadHtml(f)

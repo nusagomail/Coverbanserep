@@ -8,6 +8,7 @@ interface Props { post: PostEntry; locale: Locale; headingLevel?: 'h2' | 'h3' }
 const { post, locale, headingLevel: Heading = 'h3' } = Astro.props;
 const { data } = post;
 const href = blogPath(postSlug(post), locale);
+const tag = data.tag[0] ? data.tag[0].charAt(0).toUpperCase() + data.tag[0].slice(1) : '';
 const date = new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(data.terbit);
 ---
 <article class="group relative flex flex-col">
@@ -21,8 +22,8 @@ const date = new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', { date
     />
   </div>
   <p class="mt-5 text-sm text-muted">
-    {data.tag[0] && <span class="text-accent-text">{data.tag[0]}</span>}
-    {data.tag[0] && <span aria-hidden="true">, </span>}
+    {tag && <span class="text-accent-text">{tag}</span>}
+    {tag && <span aria-hidden="true"> · </span>}
     <time datetime={data.terbit.toISOString()}>{date}</time>
   </p>
   <Heading class="mt-2 text-[1.375rem] leading-snug"><a href={href} class="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-accent group-hover:decoration-1 group-hover:underline-offset-4">{data.judul}</a></Heading>
