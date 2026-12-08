@@ -31,7 +31,7 @@ spesifikasi:
   - k: Free shipping
     v: Java and Bali
 urutan: 1
-ringkasan: A premium spare tire cover for SUVs and jeeps with a rear-door spare. Double-stitched thick synthetic leather shields the tire from sun, rain and mud, and the pattern follows your tire size so it sits tight. Plain black, or with a logo, monogram or club name we print for free.
+ringkasan: A premium spare tire cover for SUVs and Jeeps with a rear-door spare. Double-stitched thick synthetic leather shields the tire from sun, rain and mud, and the pattern follows your tire size so it sits tight. Plain black, or with a logo, monogram or club name we print for free.
 deskripsiMeta: Order a premium car spare tire cover in thick synthetic leather. Small and Large, free custom logo printing, double stitching, free shipping to Java & Bali.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
@@ -47,7 +47,7 @@ gambar:
   - src: ../../../assets/produk/spare-tire-cover/contoh-cetak-desain.jpg
     alt: Black spare tire cover printed with a white mountain logo
 aplikasi:
-  - SUVs and jeeps with a rear-door spare, such as the Jimny, Wrangler, Defender and G-Class
+  - SUVs and Jeeps with a rear-door spare, such as the Jimny, Wrangler, Defender and G-Class
   - Off-road cars that regularly see mud and dust
   - Rarely used spare tires, so the rubber does not turn brittle early
   - A tidier, more consistent look at the rear of the car

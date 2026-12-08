@@ -62,7 +62,7 @@ export const en: Dict = {
     relatedArticles: 'Related articles',
   },
   footer: {
-    tagline: `Premium and custom printed spare tire covers for SUVs and jeeps. Made in ${bisnis.produksi}, free shipping across Java and Bali.`,
+    tagline: `Premium and custom printed spare tire covers for SUVs and Jeeps. Made in ${bisnis.produksi}, free shipping across Java and Bali.`,
     pages: 'Pages',
     hours: 'Business Hours',
     serviceArea: 'Shipping',

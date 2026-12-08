@@ -16,6 +16,8 @@ masuk ke `docs/fakta-bisnis.md`; cara kerja baru masuk ke file ini atau ke skill
 ## Aturan yang paling sering dilanggar
 
 - **Dua bahasa selalu bersamaan.** Setiap perubahan teks, harga, foto, atau FAQ dilakukan di versi ID dan EN.
+- **Istilah pasar** (Jeep, cover, custom, mockup, dll.) dipertahankan; daftarnya di `docs/fakta-bisnis.md` bagian
+  "Gaya bahasa". Jangan diganti padanan Indonesia.
 - **Jangan menulis ulang teks yang tidak diminta.** Teks beranda dan halaman produk ditulis pemilik. Ubah hanya
   kalimat yang diminta, dengan gaya yang sama.
 - **Kata kunci utama** tiap halaman (`src/data/kata-kunci.ts`) wajib ada di `<title>`, H1, meta description, dan

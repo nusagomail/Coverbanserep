@@ -22,6 +22,8 @@ description: Gunakan saat mengubah teks, judul, FAQ, spesifikasi, harga, ukuran,
   untuk kedua bahasa, dengan persetujuan pemilik.
 - Meta description: 50–160 karakter. `ringkasan` produk: maksimal 320 karakter. FAQ produk: 3–12 butir.
 - Gaya: "Anda", kalimat langsung, tanpa emoji, tanpa tanda seru beruntun, tanpa klaim "terbaik/nomor 1".
+- Pertahankan istilah pasar dan teknis yang tercantum di `docs/fakta-bisnis.md` (bagian "Gaya bahasa").
+  Jangan menggantinya dengan padanan Indonesia.
 - YAML: beri tanda kutip pada nilai yang mengandung titik dua.
 
 ## 3. Kasus khusus

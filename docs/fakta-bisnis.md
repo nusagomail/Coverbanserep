@@ -45,8 +45,12 @@ baru, atau dijadikan dasar klaim tambahan.
 
 ## Gaya bahasa
 
-- Bahasa Indonesia sehari-hari yang sopan ("Anda"), langsung, tanpa hiperbola. Versi Inggris setara isinya.
+- Bahasa Indonesia sehari-hari yang sopan ("Anda"), langsung, tanpa hiperbola, mengikuti kaidah baku (EYD). Versi
+  Inggris setara isinya.
+- **Istilah pasar dipertahankan apa adanya**, jangan diganti padanan Indonesia: Jeep, SUV, cover, custom,
+  custom print, premium, logo, monogram, mockup, finishing, piping, off-road, velg, ring, file, form, order,
+  website, via, cookie, material. Tulis "SUV dan Jeep" (J besar), bukan "jip".
 - Tanpa emoji, tanpa tanda seru beruntun, tanpa "terbaik/nomor 1" atau klaim lain yang tidak ada buktinya.
-- Tulis "jip" (bukan "Jeep") untuk jenis mobil; "Jeep" hanya untuk merek. Tombol pesanan: "Kirim pesanan via WhatsApp".
+- Tombol pesanan: "Kirim pesanan via WhatsApp".
 - Ukuran: "di bawah 80 cm, umumnya pada velg R15–R16" (bukan "atau umumnya"). Ring R17 ke atas selalu Ukuran Besar.
 - Versi Inggris memakai ejaan Amerika (tire, color, center, meters) dan tanggal "December 8, 2026".

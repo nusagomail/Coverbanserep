@@ -8,7 +8,7 @@ judul: Jual Cover Ban Serep Mobil Premium, Pas dan Bisa Custom Logo
 kicker: Cover ban serep mobil premium | Custom logo gratis
 pembuka: 
   - Percantik sekaligus lindungi ban serep Anda dengan cover ban serep mobil premium berbahan kulit sintetis tebal. Dibuat mengikuti ukuran diameter ban, dilengkapi jahitan ganda, finishing piping, serta tali elastis dan pengunci agar terpasang lebih rapat.
-  - Tersedia untuk SUV dan jip dengan ban serep di pintu belakang. Tambahkan logo komunitas, nama, monogram, atau desain sendiri tanpa biaya cetak tambahan.
+  - Tersedia untuk SUV dan Jeep dengan ban serep di pintu belakang. Tambahkan logo komunitas, nama, monogram, atau desain sendiri tanpa biaya cetak tambahan.
 spesifikasi: 
   - k: Material
     v: Kulit sintetis tebal
@@ -31,7 +31,7 @@ spesifikasi:
   - k: Gratis ongkir
     v: Jawa dan Bali
 urutan: 1
-ringkasan: Cover ban serep premium untuk SUV dan jip dengan ban serep di pintu belakang. Kulit sintetis tebal berjahitan ganda melindungi ban dari panas, hujan dan lumpur, dan polanya mengikuti ukuran ban Anda sehingga menempel rapat. Hitam polos, atau dengan logo, monogram dan nama klub yang kami cetak gratis.
+ringkasan: Cover ban serep premium untuk SUV dan Jeep dengan ban serep di pintu belakang. Kulit sintetis tebal berjahitan ganda melindungi ban dari panas, hujan dan lumpur, dan polanya mengikuti ukuran ban Anda sehingga menempel rapat. Hitam polos, atau dengan logo, monogram dan nama klub yang kami cetak gratis.
 deskripsiMeta: Pesan cover ban serep mobil premium berbahan kulit sintetis tebal. Ukuran Kecil dan Besar, gratis cetak logo custom, jahitan ganda, gratis ongkir Jawa & Bali.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
@@ -47,7 +47,7 @@ gambar:
   - src: ../../../assets/produk/spare-tire-cover/contoh-cetak-desain.jpg
     alt: Contoh cover ban serep hitam dengan cetakan logo gunung berwarna putih
 aplikasi:
-  - SUV dan jip dengan ban serep di pintu belakang, seperti Jimny, Wrangler, Defender, dan G-Class
+  - SUV dan Jeep dengan ban serep di pintu belakang, seperti Jimny, Wrangler, Defender, dan G-Class
   - Mobil off-road yang sering melewati lumpur dan debu
   - Ban serep yang jarang dipakai agar karetnya tidak cepat getas
   - Tampilan belakang mobil yang lebih rapi dan konsisten
@@ -82,7 +82,7 @@ faq:
   - tanya: Apa fungsi cover ban serep?
     jawab: Cover ban serep membantu melindungi permukaan ban cadangan dari sinar matahari, hujan, debu, dan cipratan lumpur. Cover juga dapat memberikan tampilan yang lebih rapi dan personal pada bagian belakang kendaraan.
   - tanya: Apakah cover ban serep tersedia untuk semua jenis mobil?
-    jawab: Produk ini ditujukan untuk SUV dan jip yang menggunakan ban serep di pintu belakang. Untuk memastikan kesesuaian, kirimkan merek dan tipe mobil serta kode ukuran ban serep melalui WhatsApp.
+    jawab: Produk ini ditujukan untuk SUV dan Jeep yang menggunakan ban serep di pintu belakang. Untuk memastikan kesesuaian, kirimkan merek dan tipe mobil serta kode ukuran ban serep melalui WhatsApp.
   - tanya: Bagaimana cara mengetahui ukuran cover ban serep yang tepat?
     jawab: Periksa kode ukuran pada dinding ban serep, misalnya 265/70 R17. Anda juga dapat mengirim foto kode tersebut melalui WhatsApp agar kami bantu memeriksa pilihan ukuran sebelum produksi.
   - tanya: Apa perbedaan cover ban serep ukuran Kecil dan Besar?

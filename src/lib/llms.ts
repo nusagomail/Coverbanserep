@@ -20,7 +20,7 @@ export function buildLlmsTxt(site: URL, data: Record<Locale, LlmsProduct[]>): st
   const list = (items: LlmsProduct[]) => items.map((p) => `- [${p.nama}](${abs(site, p.path)}): ${p.ringkasan}`).join('\n');
   return `# ${bisnis.nama}
 
-> ${bisnis.nama} membuat cover ban serep premium dan custom print cover ban serep untuk SUV dan jip. Ukuran Kecil dan Besar, hitam polos, cetak logo tanpa biaya tambahan; harga tercantum di form pesanan pada halaman produk. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia, gratis ongkir Jawa & Bali. ${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and jeeps: Small and Large, plain black, logo printing at no extra cost; prices are shown in the order form on the product page. Ordered on WhatsApp and shipped across Indonesia, free shipping to Java and Bali.
+> ${bisnis.nama} membuat cover ban serep premium dan custom print cover ban serep untuk SUV dan Jeep. Ukuran Kecil dan Besar, hitam polos, cetak logo tanpa biaya tambahan; harga tercantum di form pesanan pada halaman produk. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia, gratis ongkir Jawa & Bali. ${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and Jeeps: Small and Large, plain black, logo printing at no extra cost; prices are shown in the order form on the product page. Ordered on WhatsApp and shipped across Indonesia, free shipping to Java and Bali.
 
 ## Produk
 
@@ -48,14 +48,14 @@ const labels: Record<Locale, { uses: string; features: string; prices: string; f
     features: 'Fitur',
     prices: 'Pilihan ukuran',
     faq: 'Pertanyaan umum',
-    intro: 'Cover ban serep premium untuk SUV dan jip, hitam polos maupun custom print (desain cetak gratis). Pesan via WhatsApp, kirim ke seluruh Indonesia, gratis ongkir Jawa & Bali.',
+    intro: 'Cover ban serep premium untuk SUV dan Jeep, hitam polos maupun custom print (desain cetak gratis). Pesan via WhatsApp, kirim ke seluruh Indonesia, gratis ongkir Jawa & Bali.',
   },
   en: {
     uses: 'Suitable for',
     features: 'Features',
     prices: 'Size options',
     faq: 'FAQ',
-    intro: 'Premium spare tire covers for SUVs and jeeps, plain black or custom printed (free print design). Order on WhatsApp, shipped across Indonesia, free shipping to Java and Bali.',
+    intro: 'Premium spare tire covers for SUVs and Jeeps, plain black or custom printed (free print design). Order on WhatsApp, shipped across Indonesia, free shipping to Java and Bali.',
   },
 };
 
