@@ -16,16 +16,19 @@ Nomor WhatsApp dan alamat sama dengan Multitangki (sudah dikonfirmasi). Yang mas
 
 ## Harga dan produk
 
-Situs hanya menampilkan harga mulai, sesuai arahan pemilik:
+Dua ukuran cover dengan harga tetap, sesuai arahan pemilik:
 
 - [x] Bisnis hanya menjual cover ban serep, dengan merek coverbanserep.id.
-- [x] Cover Ban Serep Premium mulai Rp 799.000; Custom Print Cover Ban Serep mulai Rp 999.000.
-- [ ] Ukuran cover menurut diameter ban: S hingga 700 mm, M 701–760 mm, L 761–820 mm, XL 821–900 mm. Batasnya sesuai pola jahit?
+- [x] Satu produk saja (Cover Ban Serep Premium); custom print kini pilihan gratis di produk yang sama.
+- [x] Hanya dua ukuran: Kecil Rp 799.000 dan Besar Rp 999.000.
+- [x] Ukuran Besar untuk ban berdiameter 80 cm (800 mm) ke atas atau ring R17–R20; selain itu Ukuran Kecil.
+- [x] Warna hitam polos, gratis desain cetak.
+- [x] Gratis ongkir se-Jawa & Bali; di luar Jawa & Bali ongkir dikonfirmasi lewat WhatsApp.
 - [ ] Daftar mobil di form order (`src/data/ukuran-ban.ts`, ukuran ban standar pabrik): ada mobil yang perlu ditambah atau dihapus?
 - [ ] Klaim bahan: "kulit sintetis tebal, jahitan ganda, piping, lapisan dalam pelindung velg". Benar?
 - [x] Pilihan warna: hanya hitam (dikonfirmasi pemilik).
 - [ ] Tali elastis dan pengunci di belakang cover: benar ada?
-- [ ] Potongan kamera mundur / lampu rem ketiga: benar bisa dibuat, dan apakah ada biaya tambahan?
+- [x] Tidak ada potongan kamera mundur / lampu rem ketiga (dikonfirmasi pemilik).
 
 ## Custom print
 
@@ -36,7 +39,7 @@ Situs hanya menampilkan harga mulai, sesuai arahan pemilik:
 
 ## Lain-lain
 
-- [ ] "Kirim ke seluruh Indonesia" dan "Bantu cek ukuran gratis": benar?
+- [ ] "Kirim ke seluruh Indonesia" (di luar Jawa & Bali dengan ongkir) dan "Bantu cek ukuran gratis": benar?
 - [ ] Foto produk asli: ilustrasi SVG saat ini hanya sementara (lihat README, bagian "Menambah foto produk").
 - [ ] Cloudflare Web Analytics: aktifkan atau tidak? Bila ya, pasang token sebagai variabel build `CF_ANALYTICS_TOKEN`.
       Kebijakan Privasi sudah menyebut analitik tanpa cookie; bila tidak dipakai, kalimat itu perlu dihapus.

@@ -1,8 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { diameterBan, kodeBan, mobilPreset, pilihanLebar, pilihanProfil, pilihanRing, ukuranCover } from '../../src/data/ukuran-ban';
 
-const covers = [{ diameterMaks: 700 }, { diameterMaks: 760 }, { diameterMaks: 820 }, { diameterMaks: 900 }];
-
 describe('tire sizes', () => {
   it('works out the outer diameter from the size code', () => {
     expect(diameterBan({ lebar: 195, profil: 80, ring: 15 })).toBe(693);
@@ -11,22 +9,26 @@ describe('tire sizes', () => {
     expect(kodeBan({ lebar: 195, profil: 80, ring: 15 })).toBe('195/80 R15');
   });
 
-  it('picks the smallest cover that fits', () => {
-    expect(ukuranCover(covers, 693)).toBe(0);
-    expect(ukuranCover(covers, 700)).toBe(0);
-    expect(ukuranCover(covers, 701)).toBe(1);
-    expect(ukuranCover(covers, 814)).toBe(2);
-    expect(ukuranCover(covers, 831)).toBe(3);
-    expect(ukuranCover(covers, 950)).toBe(-1);
+  it('takes the large cover for tires 80 cm across or more, or on R17–R20 rims', () => {
+    expect(ukuranCover({ lebar: 195, profil: 80, ring: 15 })).toBe('kecil'); // 693 mm
+    expect(ukuranCover({ lebar: 225, profil: 70, ring: 16 })).toBe('kecil'); // 721 mm
+    expect(ukuranCover({ lebar: 285, profil: 75, ring: 16 })).toBe('besar'); // 834 mm on R16
+    expect(ukuranCover({ lebar: 215, profil: 55, ring: 17 })).toBe('besar'); // 668 mm on R17
+    expect(ukuranCover({ lebar: 275, profil: 50, ring: 20 })).toBe('besar');
   });
 
-  it('every car preset fits a cover and can be picked in the size menus', () => {
+  it('every car preset can be picked in the size menus', () => {
     for (const m of mobilPreset) {
       expect(pilihanLebar, m.mobil).toContain(m.lebar);
       expect(pilihanProfil, m.mobil).toContain(m.profil);
       expect(pilihanRing, m.mobil).toContain(m.ring);
-      expect(ukuranCover(covers, diameterBan(m)), m.mobil).toBeGreaterThanOrEqual(0);
     }
+  });
+
+  it('small cars take the small cover and big ones the large cover', () => {
+    const size = (prefix: string) => ukuranCover(mobilPreset.find((m) => m.mobil.startsWith(prefix))!);
+    for (const car of ['Suzuki Jimny', 'Suzuki Katana', 'Suzuki Escudo', 'Suzuki Grand Vitara', 'Toyota Rush']) expect(size(car), car).toBe('kecil');
+    for (const car of ['Jeep Wrangler', 'Land Rover Defender', 'Mercedes-Benz G-Class']) expect(size(car), car).toBe('besar');
   });
 
   it('presets are sorted and unique', () => {

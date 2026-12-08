@@ -1,6 +1,6 @@
 # coverbanserep.id
 
-Situs coverbanserep.id (cover ban serep premium dan custom print cover ban serep),
+Situs coverbanserep.id (satu produk: cover ban serep premium, ukuran Kecil dan Besar, dengan desain cetak gratis),
 dwibahasa Indonesia (`/`) dan Inggris (`/en/`). Situs hanya menampilkan harga mulai. Pemesanan lewat WhatsApp:
 di setiap halaman produk ada form pesanan (ukuran, warna, jumlah) yang otomatis menyusun pesan WhatsApp;
 harga final dikonfirmasi lewat chat.
@@ -54,7 +54,7 @@ Job Lighthouse di GitHub Actions bersifat advisory (`continue-on-error`): kegaga
 
 1. Simpan foto (JPG/PNG/WebP, sebaiknya lebar ≥ 1600 px) di `src/assets/produk/<kunci>/`, misalnya
    `src/assets/produk/spare-tire-cover/cover-ban-serep-jimny-1.jpg`. `<kunci>` adalah nama folder yang sudah ada
-   (`spare-tire-cover`, `custom-print-spare-tire-cover`).
+   (`spare-tire-cover`; folder `custom-print-spare-tire-cover` berisi ilustrasi contoh cetak untuk galeri yang sama).
 2. Perbarui daftar `gambar` di **kedua** bahasa: `src/content/produk/id/<slug>.md` dan
    `src/content/produk/en/<kunci>.md`. Gambar pertama dipakai sebagai gambar utama.
 
@@ -67,29 +67,36 @@ Job Lighthouse di GitHub Actions bersifat advisory (`continue-on-error`): kegaga
 3. Hapus `utama.svg` (ilustrasi sementara) dari daftar bila sudah ada foto asli. Astro otomatis
    mengompres dan membuat ukuran responsif.
 
-## Mengubah harga mulai, ukuran, dan warna
+## Mengubah harga, ukuran, dan warna
 
-Situs sengaja hanya menampilkan **harga mulai**. Nilainya ada di frontmatter tiap file produk
-(`src/content/produk/id/*.md` dan `src/content/produk/en/*.md`; ubah **keduanya** agar sama):
+Cover hanya punya dua ukuran dengan harga tetap: **Kecil** dan **Besar**. Harganya ada di frontmatter tiap file
+produk (`src/content/produk/id/*.md` dan `src/content/produk/en/*.md`; ubah **keduanya** agar sama):
 
 ```yaml
-hargaMulai: 799000           # rupiah, angka bulat tanpa titik
-varian:                      # ukuran cover di form pesanan, tanpa harga, urut dari terkecil
-  - nama: Ukuran S
-    catatan: "Ban hingga 700 mm: Jimny, Katana"   # opsional; pakai tanda kutip bila ada titik dua
-    diameterMaks: 700        # diameter ban terbesar (mm) yang masih pas di ukuran ini
-warna: [Hitam]                # satu warna = pilihan warna tidak ditampilkan
-customPrint: false           # true = pesan WhatsApp menambahkan catatan "desain dikirim lewat chat"
+hargaMulai: 799000           # harus sama dengan harga varian termurah (label "Mulai Rp …")
+varian:                      # selalu dua: kecil lalu besar
+  - ukuran: kecil
+    nama: Ukuran Kecil
+    catatan: "Ban di bawah 80 cm, ring R15–R16"   # opsional; pakai tanda kutip bila ada titik dua
+    harga: 799000            # rupiah, angka bulat tanpa titik
+  - ukuran: besar
+    nama: Ukuran Besar
+    harga: 999000
+warna: [Hitam]               # satu warna = pilihan warna tidak ditampilkan
 ```
 
-`hargaMulai` dipakai untuk label "Mulai Rp …" di semua halaman, judul halaman produk, deskripsi meta (tulis
-manual di `deskripsiMeta`), `llms.txt`, dan data terstruktur (`AggregateOffer` IDR dengan `lowPrice`).
-`npm run test:dist` gagal bila ada harga lain selain harga mulai yang muncul di halaman produk.
-Nomor WhatsApp, alamat, dan jam buka ada di `src/data/bisnis.ts`.
+Harga per ukuran tampil di halaman produk, tabel di halaman koleksi, form pesanan, pesan WhatsApp, `llms.txt`,
+dan data terstruktur (`AggregateOffer` IDR dengan `lowPrice` dan `highPrice`). Deskripsi meta ditulis manual di
+`deskripsiMeta`. Nomor WhatsApp, alamat, dan jam buka ada di `src/data/bisnis.ts`.
 
 Daftar mobil di form pesanan ada di `src/data/ukuran-ban.ts` (nama mobil dan ukuran ban standarnya). Saat pembeli
-memilih mobil atau kode ban, form menghitung diameter ban (ring × 25,4 + 2 × lebar × profil %) dan memilih ukuran
-cover terkecil yang `diameterMaks`-nya cukup. Ban di atas ukuran terbesar tetap bisa dipesan; pesannya minta dicek dulu.
+memilih mobil atau kode ban, form menghitung diameter ban (ring × 25,4 + 2 × lebar × profil %) dan memilih
+**Ukuran Besar** bila diameternya 80 cm (800 mm) ke atas atau ring-nya R17–R20, selain itu **Ukuran Kecil**
+(aturan di `ukuranCover`). Form juga punya centang "Cetak logo atau desain sendiri (gratis)"; bila dicentang,
+pesan WhatsApp menambahkan catatan bahwa desain dikirim lewat chat.
+
+Halaman lama Custom Print (`/produk/cover-ban-serep-custom-print/` dan `/en/products/custom-print-spare-tire-cover/`)
+sudah digabung ke Cover Ban Serep Premium dan dialihkan (301) lewat `public/_redirects`.
 
 ## Desain
 

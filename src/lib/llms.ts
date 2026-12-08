@@ -10,7 +10,7 @@ export interface LlmsProduct {
   aplikasi: string[];
   fitur: string[];
   hargaMulai: number;
-  varian: { nama: string; catatan?: string }[];
+  varian: { nama: string; catatan?: string; harga: number }[];
   faq: { tanya: string; jawab: string }[];
   /** Markdown body text of the product page. */
   body?: string;
@@ -23,7 +23,7 @@ export function buildLlmsTxt(site: URL, data: Record<Locale, LlmsProduct[]>): st
     items.map((p) => `- [${p.nama}](${abs(site, p.path)}): ${p.ringkasan} (${from} ${rupiah(p.hargaMulai)})`).join('\n');
   return `# ${bisnis.nama}
 
-> ${bisnis.nama} membuat cover ban serep premium dan custom print cover ban serep untuk SUV dan jip. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia. ${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and jeeps, ordered on WhatsApp and shipped across Indonesia.
+> ${bisnis.nama} membuat cover ban serep premium dan custom print cover ban serep untuk SUV dan jip. Ukuran Kecil Rp 799.000 dan Besar Rp 999.000, hitam polos, gratis desain cetak. Pemesanan melalui WhatsApp, dikirim ke seluruh Indonesia, gratis ongkir Jawa & Bali. ${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and jeeps: Small Rp 799,000 and Large Rp 999,000, plain black, free print design. Ordered on WhatsApp and shipped across Indonesia, free shipping to Java and Bali.
 
 ## Produk
 
@@ -38,7 +38,7 @@ ${list(data.en, 'from')}
 - WhatsApp: [${bisnis.teleponTampil}](https://wa.me/${bisnis.waNumber})
 - Jam kerja / Hours: ${bisnis.jam.id} / ${bisnis.jam.en}
 - Alamat / Address: ${bisnis.alamatSatuBaris}
-- Area layanan / Service area: seluruh Indonesia / all of Indonesia
+- Area layanan / Service area: seluruh Indonesia, gratis ongkir Jawa & Bali / all of Indonesia, free shipping to Java and Bali
 - Website: ${abs(site, '/')}
 - English: ${abs(site, '/en/')}
 - Teks lengkap / Full text: ${abs(site, '/llms-full.txt')} , ${abs(site, '/en/llms-full.txt')}
@@ -49,16 +49,16 @@ const labels: Record<Locale, { uses: string; features: string; prices: string; f
   id: {
     uses: 'Cocok untuk',
     features: 'Fitur',
-    prices: 'Pilihan ukuran',
+    prices: 'Ukuran dan harga',
     faq: 'Pertanyaan umum',
-    intro: 'Cover ban serep premium untuk SUV dan jip, polos maupun custom print. Pesan via WhatsApp, kirim ke seluruh Indonesia.',
+    intro: 'Cover ban serep premium untuk SUV dan jip, hitam polos maupun custom print (desain cetak gratis). Pesan via WhatsApp, kirim ke seluruh Indonesia, gratis ongkir Jawa & Bali.',
   },
   en: {
     uses: 'Suitable for',
     features: 'Features',
     prices: 'Size options',
     faq: 'FAQ',
-    intro: 'Premium spare tire covers for SUVs and jeeps, plain or custom printed. Order on WhatsApp, shipped across Indonesia.',
+    intro: 'Premium spare tire covers for SUVs and jeeps, plain black or custom printed (free print design). Order on WhatsApp, shipped across Indonesia, free shipping to Java and Bali.',
   },
 };
 
@@ -75,7 +75,7 @@ ${p.ringkasan}
 ${body}
 ### ${l.prices}
 
-${p.varian.map((v) => `- ${v.nama}${v.catatan ? ` (${v.catatan})` : ''}`).join('\n')}
+${p.varian.map((v) => `- ${v.nama}: ${rupiah(v.harga)}${v.catatan ? ` (${v.catatan})` : ''}`).join('\n')}
 
 ### ${l.uses}
 

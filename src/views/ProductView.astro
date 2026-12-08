@@ -23,29 +23,30 @@ const d = t(locale);
 const { Content } = await render(entry);
 
 const from = data.hargaMulai;
+const hargaTertinggi = Math.max(...data.varian.map((v) => v.harga));
 
 const copy = {
   id: {
     title: `Jual ${data.nama}, Harga Mulai ${rupiah(from)} | coverbanserep.id`,
     ask: (p: string) => `Tanya ${p} via WhatsApp`,
-    facts: ['Ukuran dihitung dari kode ban Anda', 'Harga final dikonfirmasi via WhatsApp', 'Kirim ke seluruh Indonesia'],
-    prepareNote: 'Sertakan info ini di chat agar ukuran dan harga final bisa langsung kami konfirmasi.',
+    facts: ['Ukuran dihitung dari kode ban Anda', 'Hitam polos, gratis desain cetak', 'Gratis ongkir se-Jawa & Bali'],
+    prepareNote: 'Sertakan info ini di chat agar ukuran cover bisa langsung kami konfirmasi.',
     order: [
       { title: 'Pilih ukuran', text: 'Pilih mobil atau kode ban dan jumlah di form pesanan.' },
       { title: 'Kirim pesan', text: 'Tekan tombol pesan, lalu kirim chat WhatsApp yang sudah terisi.' },
-      { title: 'Harga final', text: 'Kami hitung dari kode ukuran ban Anda, lalu kirim harga final dan ongkos kirim.' },
+      { title: 'Konfirmasi', text: 'Kami cek ukuran dari kode ban Anda dan kirim total pembayaran. Ongkir gratis se-Jawa & Bali.' },
       { title: 'Dibuat dan dikirim', text: 'Setelah pembayaran, cover dibuat, diperiksa, dan dikirim dengan nomor resi.' },
     ],
   },
   en: {
     title: `${data.nama}, From ${rupiah(from)} | coverbanserep.id`,
     ask: (p: string) => `Ask about the ${p} on WhatsApp`,
-    facts: ['Sized from your tire size code', 'Final price confirmed on WhatsApp', 'Shipping across Indonesia'],
-    prepareNote: 'Include this in your chat so we can confirm the size and final price straight away.',
+    facts: ['Sized from your tire size code', 'Plain black, free print design', 'Free shipping across Java and Bali'],
+    prepareNote: 'Include this in your chat so we can confirm the cover size straight away.',
     order: [
       { title: 'Choose a size', text: 'Pick your car or tire code and quantity in the order form.' },
       { title: 'Send the message', text: 'Press the order button and send the pre-filled WhatsApp chat.' },
-      { title: 'Final price', text: 'We work it out from your tire size code, then send the final price and shipping.' },
+      { title: 'Confirmation', text: 'We check the size from your tire code and send the total to pay. Shipping is free across Java and Bali.' },
       { title: 'Made and shipped', text: 'After payment, your cover is made, checked and shipped with tracking.' },
     ],
   },
@@ -75,6 +76,7 @@ const jsonld = [
     gambar: data.gambar.map((g) => g.src.src),
     locale,
     hargaMulai: from,
+    hargaTertinggi,
   }),
   breadcrumbJsonLd(site, crumbs),
   faqJsonLd(data.faq),
@@ -101,14 +103,21 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
           <p class="kicker">{data.namaAlternatif}</p>
           <h1 class="wide mt-2 text-[2.4rem] leading-[1.02] font-[800] tracking-[-0.03em] sm:text-[3.5rem]">{data.nama}</h1>
           <p class="mt-6 text-lg leading-relaxed text-muted">{data.ringkasan}</p>
-          <p class="mt-7 text-muted">{d.product.from} <span class="price text-[2.5rem] leading-none text-text">{rupiah(from)}</span></p>
+          <dl class="mt-7 flex flex-wrap gap-x-10 gap-y-4">
+            {data.varian.map((v) => (
+              <div>
+                <dt class="text-sm text-muted">{v.nama}</dt>
+                <dd class="price mt-1 text-[2.25rem] leading-none text-text">{rupiah(v.harga)}</dd>
+              </div>
+            ))}
+          </dl>
           <ul class="mt-6 grid gap-2 border-t border-border pt-6 text-[0.9375rem]">
             {copy.facts.map((f) => (
               <li class="flex items-center gap-3"><span class="h-px w-5 bg-accent" aria-hidden="true"></span>{f}</li>
             ))}
           </ul>
           <div class="mt-9">
-            <OrderBox locale={locale} product={productName} from={from} varian={data.varian} warna={data.warna} custom={data.customPrint} />
+            <OrderBox locale={locale} product={productName} from={from} varian={data.varian} warna={data.warna} />
           </div>
           <WaButton locale={locale} productName={productName} variant="ghost" label={copy.ask(productName)} class="mt-4 h-auto w-full whitespace-normal" />
         </div>

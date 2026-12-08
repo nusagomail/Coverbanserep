@@ -22,27 +22,27 @@ describe('waLink', () => {
 });
 
 describe('waOrderText', () => {
-  const order = { product: 'Cover Ban Serep Premium', variant: 'Ukuran L', from: 799000, color: 'Hitam', qty: 2 };
+  const order = { product: 'Cover Ban Serep Premium', variant: 'Ukuran Besar', price: 999000, color: 'Hitam', qty: 2 };
 
   it('leaves car and tire size blank for the customer when not chosen (id)', () => {
     expect(waOrderText('id', order)).toBe(
       [
-        'Halo coverbanserep.id, saya ingin memesan *Cover Ban Serep Premium* (mulai Rp 799.000).',
+        'Halo coverbanserep.id, saya ingin memesan *Cover Ban Serep Premium*.',
         '- Mobil (merek, tipe, tahun): ',
         '- Ukuran ban (mis. 195/80 R15): ',
-        '- Cover: Ukuran L',
+        '- Cover: Ukuran Besar (Rp 999.000)',
         '- Warna: Hitam',
         '- Jumlah: 2',
-        'Mohon info harga final dan ongkos kirim ke alamat saya. Terima kasih.',
+        'Mohon konfirmasi pesanan dan total pembayarannya. Terima kasih.',
       ].join('\n'),
     );
   });
 
   it('includes the chosen car, tire code and diameter', () => {
-    const msg = waOrderText('id', { ...order, car: 'Suzuki Jimny (2018+)', tire: '195/80 R15', diameter: 693, variant: 'Ukuran S' });
-    expect(msg).toContain('- Mobil: Suzuki Jimny (2018+)\n- Ukuran ban: 195/80 R15 (diameter ±693 mm)\n- Cover: Ukuran S');
-    const en = waOrderText('en', { ...order, car: 'Suzuki Jimny (2018+)', tire: '195/80 R15', diameter: 693, variant: 'Size S' });
-    expect(en).toContain('- Car: Suzuki Jimny (2018+)\n- Tire size: 195/80 R15 (diameter ±693 mm)\n- Cover: Size S');
+    const msg = waOrderText('id', { ...order, car: 'Suzuki Jimny (2018+)', tire: '195/80 R15', diameter: 693, variant: 'Ukuran Kecil', price: 799000 });
+    expect(msg).toContain('- Mobil: Suzuki Jimny (2018+)\n- Ukuran ban: 195/80 R15 (diameter ±693 mm)\n- Cover: Ukuran Kecil (Rp 799.000)');
+    const en = waOrderText('en', { ...order, car: 'Suzuki Jimny (2018+)', tire: '195/80 R15', diameter: 693, variant: 'Small', price: 799000 });
+    expect(en).toContain('- Car: Suzuki Jimny (2018+)\n- Tire size: 195/80 R15 (diameter ±693 mm)\n- Cover: Small (Rp 799.000)');
   });
 
   it('asks for a sidewall photo when the tire size is unknown', () => {
@@ -54,7 +54,7 @@ describe('waOrderText', () => {
 
   it('english message and custom-print note', () => {
     const msg = waOrderText('en', { ...order, product: 'Custom Printed Spare Tire Cover', color: undefined, qty: 1, custom: true });
-    expect(msg).toContain('I would like to order *Custom Printed Spare Tire Cover* (from Rp 799.000).');
+    expect(msg).toContain('I would like to order *Custom Printed Spare Tire Cover*.');
     expect(msg).toContain('- Quantity: 1');
     expect(msg).toContain('I will send my design/logo in this chat.');
     expect(msg).not.toContain('Colour');

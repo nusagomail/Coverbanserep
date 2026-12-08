@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { produkKeys } from './lib/content-pure';
+import { ukuranCoverList } from './data/ukuran-ban';
 
 // Keep entry ids as `<locale>/<file>` (e.g. `id/cover-ban-serep-premium`). The glob loader's default
 // generateId would use the frontmatter `slug` field as the id, so we override it.
@@ -22,22 +23,29 @@ const produk = defineCollection({
       gambar: z.array(z.object({ src: image(), alt: z.string().min(5) })).min(1),
       aplikasi: z.array(z.string()).min(3),
       fitur: z.array(z.string()).min(4),
-      /** Harga mulai (Rupiah). Situs hanya menampilkan harga "mulai"; harga final dikonfirmasi via WhatsApp. */
+      /** Harga terendah (Rupiah), dipakai untuk label "Mulai". Harus sama dengan harga varian termurah. */
       hargaMulai: z.number().int().positive(),
-      /** Pilihan ukuran/model. Varian pertama tampil terpilih di form pesanan. */
-      /** Cover sizes, smallest first; each fits tires up to `diameterMaks` mm across (see src/data/ukuran-ban.ts). */
+      /**
+       * Cover sizes with their fixed price: kecil first, then besar. Which size a tire takes is worked out
+       * in src/data/ukuran-ban.ts (ukuranCover). The first entry is selected by default in the order form.
+       */
       varian: z
-        .array(z.object({ nama: z.string(), catatan: z.string().optional(), diameterMaks: z.number().int().positive() }))
-        .min(1)
-        .refine((v) => v.every((x, i) => i === 0 || x.diameterMaks > v[i - 1]!.diameterMaks), 'varian must be sorted by diameterMaks'),
+        .array(
+          z.object({
+            ukuran: z.enum(ukuranCoverList),
+            nama: z.string(),
+            catatan: z.string().optional(),
+            harga: z.number().int().positive(),
+          }),
+        )
+        .refine((v) => v.map((x) => x.ukuran).join() === ukuranCoverList.join(), 'varian must be kecil then besar'),
       warna: z.array(z.string()).min(1),
-      /** Printed with the customer's own design: the order message asks them to send it. */
-      customPrint: z.boolean().default(false),
       infoPesanan: z.array(z.string()).min(3),
       faq: z.array(z.object({ tanya: z.string(), jawab: z.string() })).min(3).max(6),
       youtube: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
       terkait: z.array(z.enum(produkKeys)).max(3).default([]),
-    }),
+    })
+    .refine((d) => d.hargaMulai === Math.min(...d.varian.map((v) => v.harga)), 'hargaMulai must equal the cheapest varian harga'),
 });
 
 const blog = defineCollection({
