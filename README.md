@@ -55,7 +55,8 @@ memblokir semuanya. Bila `CI` atau `WORKERS_CI` aktif tanpa `SITE_URL`, build se
 2. Build command `npm run build`, deploy command `npx wrangler deploy`.
 3. **Build variables** (bukan variabel runtime):
    - `SITE_URL=https://coverbanserep.<subdomain>.workers.dev` (sementara) atau domain final.
-   - Opsional `CF_ANALYTICS_TOKEN=<token Cloudflare Web Analytics>`.
+   - Jangan pasang `CF_ANALYTICS_TOKEN`: situs ini tidak memakai Cloudflare Web Analytics (Kebijakan Privasi
+     menyatakan tanpa analitik).
 4. Branch selain `main` otomatis mendapat preview (`"previews": {}` di `wrangler.jsonc`).
 
 ## Pindah ke domain sendiri
