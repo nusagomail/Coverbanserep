@@ -9,7 +9,7 @@ import Cta from '../components/Cta.astro';
 import Img from '../components/Img.astro';
 import { t, type Locale } from '../i18n/ui';
 import { blogPath, pagePath, productPath } from '../i18n/routes';
-import { getProduk, getPosts, postSlug, rupiah } from '../lib/content';
+import { getProduk, getPosts, postSlug } from '../lib/content';
 import { faqJsonLd, websiteJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { waOrderText } from '../lib/whatsapp';
@@ -28,75 +28,77 @@ const path = pagePath('home', locale);
 
 const copy = {
   id: {
-    title: 'Cover Ban Serep Premium, Gratis Desain Cetak | coverbanserep.id',
+    title: 'Cover Ban Serep Premium untuk SUV dan Jip | coverbanserep.id',
     description:
-      'Cover ban serep premium hitam: Kecil Rp 799.000, Besar Rp 999.000. Gratis desain cetak dan gratis ongkir Jawa & Bali. Jimny sampai Wrangler.',
+      'Cover ban serep premium dari kulit sintetis tebal, dipola sesuai ukuran ban Anda. Cetak logo tanpa biaya tambahan, gratis ongkir Jawa & Bali.',
     h1: 'Cover ban serep premium untuk SUV dan jip',
-    lead: 'Cover ban serep premium dari kulit sintetis tebal, dijahit ganda dan dibuat pas mengikuti kode ukuran ban Anda. Hitam polos, dengan desain cetak gratis bila ingin. Gratis ongkir se-Jawa & Bali.',
-    viewCollection: 'Lihat produk dan harga',
+    lead: 'Cover ban serep premium dari kulit sintetis tebal dengan jahitan ganda, dipola sesuai kode ukuran ban serep Anda. Tersedia dalam hitam polos, dengan opsi cetak logo atau desain tanpa biaya tambahan.',
+    viewCollection: 'Lihat produk',
     specsLabel: 'Spesifikasi',
     specs: [
-      { k: 'Ukuran', v: 'Kecil Rp 799.000, Besar Rp 999.000' },
+      { k: 'Ukuran', v: 'Kecil dan Besar' },
       { k: 'Bahan', v: 'Kulit sintetis tebal' },
       { k: 'Jahitan', v: 'Ganda, dengan piping' },
-      { k: 'Desain cetak', v: 'Gratis' },
+      { k: 'Cetak desain', v: 'Tanpa biaya' },
     ],
-    collectionTitle: 'Satu cover, dua ukuran',
-    collectionLead: 'Ukuran Kecil Rp 799.000, Ukuran Besar Rp 999.000 (ban 80 cm ke atas atau ring R17–R20). Warna hitam polos, desain cetak gratis.',
+    collectionTitle: 'Satu produk, dua ukuran',
+    collectionLead: 'Ukuran Besar untuk ban berdiameter 80 cm ke atas atau velg R17–R20, ukuran Kecil untuk selebihnya. Form pesanan menentukan ukuran secara otomatis dari kode ban Anda.',
+    sizesLabel: 'Ukuran Kecil dan Besar · Hitam polos',
     sizeTitle: 'Ukuran cover dihitung dari kode di dinding ban',
-    sizeLead: 'Cari tulisan seperti ini di sisi ban serep Anda, lalu kirimkan ke kami. Dari kode itu kami menghitung diameter ban, jadi cover pas tanpa perlu Anda mengukur.',
+    sizeLead: 'Kode seperti ini tertera di sisi setiap ban serep. Dari kode tersebut kami menghitung diameter ban, sehingga cover pas tanpa Anda perlu mengukur.',
     sizeParts: [
       { part: '265', text: 'Lebar tapak ban dalam milimeter.' },
       { part: '70', text: 'Tinggi dinding ban, 70 persen dari lebarnya.' },
       { part: 'R17', text: 'Diameter velg dalam inci.' },
     ],
-    sizeResult: 'Hasilnya: diameter ban sekitar 803 mm di ring R17, cocok dengan cover Ukuran Besar.',
+    sizeResult: 'Hasilnya: diameter ban sekitar 803 mm pada velg R17, sesuai untuk cover Ukuran Besar.',
     sizeLink: 'Baca panduan lengkapnya',
     detailsTitle: 'Detail pengerjaan',
     details: [
-      { title: 'Pas, tidak bergetar', text: 'Tali elastis dan pengunci di sisi belakang menahan cover tetap rapat, juga di jalan tol dan jalan rusak.' },
-      { title: 'Jahitan ganda dan piping', text: 'Sambungan dijahit dua baris dan pinggiran diberi piping, sehingga bentuknya tetap bulat setelah bertahun-tahun.' },
-      { title: 'Lapisan pelindung velg', text: 'Bagian dalam cover dilapisi bahan lembut, sehingga velg tidak tergores saat cover dipasang dan dilepas.' },
-      { title: 'Mockup sebelum cetak', text: 'Untuk custom print, Anda menyetujui mockup terlebih dahulu. Cover baru dicetak setelah Anda puas.' },
+      { title: 'Pas dan tidak bergetar', text: 'Tali elastis dan pengunci di sisi belakang menjaga cover tetap rapat, baik di jalan tol maupun jalan rusak.' },
+      { title: 'Jahitan ganda dan piping', text: 'Sambungan dijahit dua baris dan tepinya diberi piping, sehingga bentuk cover tetap bulat dalam pemakaian jangka panjang.' },
+      { title: 'Lapisan pelindung velg', text: 'Bagian dalam cover dilapisi bahan lembut agar velg tidak tergores saat cover dipasang dan dilepas.' },
+      { title: 'Mockup sebelum cetak', text: 'Untuk cover dengan logo atau desain, Anda menyetujui mockup terlebih dahulu. Produksi dimulai setelah desain disetujui.' },
     ],
     flowTitle: 'Cara pesan',
-    flowLead: 'Seluruh pemesanan berlangsung lewat WhatsApp, dari ukuran sampai nomor resi.',
+    flowLead: 'Seluruh pemesanan berlangsung melalui WhatsApp, dari penentuan ukuran hingga nomor resi.',
     flow: [
-      { title: 'Pilih produk', text: 'Pilih mobil atau kode ban dan jumlah di halaman produk.' },
-      { title: 'Kirim via WhatsApp', text: 'Pesan sudah terisi lengkap dengan mobil, ukuran ban, dan ukuran cover.' },
-      { title: 'Konfirmasi pesanan', text: 'Kami cek ukuran, lalu kirim total pembayaran. Ongkir gratis se-Jawa & Bali.' },
-      { title: 'Dibuat dan dikirim', text: 'Cover dijahit, diperiksa, dikemas, dan nomor resi dikirim lewat chat.' },
+      { title: 'Tentukan ukuran', text: 'Pilih mobil atau masukkan kode ban. Ukuran cover dan harganya tampil di form pesanan.' },
+      { title: 'Lengkapi data', text: 'Isi nama dan alamat pengiriman, lalu kirim pesanan yang sudah tersusun lewat WhatsApp.' },
+      { title: 'Konfirmasi', text: 'Kami memeriksa ukuran dan mengirimkan rincian pembayaran. Pengiriman ke Jawa dan Bali bebas ongkir.' },
+      { title: 'Produksi dan pengiriman', text: 'Cover dijahit, diperiksa, dan dikemas. Nomor resi kami kirimkan lewat WhatsApp.' },
     ],
     chatTime: '10.24',
     postsTitle: 'Panduan',
     allPosts: 'Semua artikel',
     faqTitle: 'Pertanyaan umum',
     faq: [
-      { tanya: 'Bagaimana cara memesan cover ban serep di coverbanserep.id?', jawab: 'Pilih produk, pilih mobil atau kode ukuran ban dan jumlah, lalu tekan tombol pesan. Ukuran cover terpilih otomatis dan WhatsApp terbuka dengan pesan yang sudah terisi, tinggal kirim.' },
-      { tanya: 'Di mana saya menemukan ukuran ban serep?', jawab: 'Di dinding samping ban, berupa kode seperti 265/70 R17. Foto saja tulisan itu dan kirim lewat WhatsApp.' },
-      { tanya: 'Berapa harga cover ban serep?', jawab: 'Ukuran Kecil Rp 799.000 dan Ukuran Besar Rp 999.000. Ukuran Besar untuk ban berdiameter 80 cm ke atas atau ber-ring R17–R20, selain itu Ukuran Kecil. Warnanya hitam polos dan desain cetak gratis.' },
-      { tanya: 'Apakah ada ongkos kirim?', jawab: 'Gratis ongkir untuk alamat di seluruh Jawa dan Bali. Untuk alamat di luar Jawa dan Bali, ongkos kirim kami informasikan lewat WhatsApp sebelum pembayaran.' },
-      { tanya: 'Apakah bisa mencetak logo atau desain sendiri?', jawab: 'Bisa, dan desain cetaknya gratis. Centang pilihan cetak desain di form pesanan, lalu kirim logo, monogram, atau ide desain; kami kirim mockup terlebih dahulu dan cover baru dicetak setelah Anda setuju.' },
+      { tanya: 'Bagaimana cara memesan cover ban serep di coverbanserep.id?', jawab: 'Buka halaman produk, pilih mobil atau kode ukuran ban, tentukan jumlah, lalu isi data pengiriman. Setelah tombol pesan ditekan, WhatsApp terbuka dengan pesanan yang sudah lengkap dan siap dikirim.' },
+      { tanya: 'Di mana saya menemukan ukuran ban serep?', jawab: 'Di dinding samping ban, berupa kode seperti 265/70 R17. Bila ragu, centang pilihan "belum tahu ukuran ban" di form pesanan dan kirimkan foto dinding ban lewat WhatsApp.' },
+      { tanya: 'Berapa harga cover ban serep?', jawab: 'Harga ditentukan oleh ukuran cover, Kecil atau Besar. Setelah Anda memilih mobil atau kode ban, ukuran dan harganya tampil di form pesanan pada halaman produk, lengkap dengan total pesanan.' },
+      { tanya: 'Apakah ada ongkos kirim?', jawab: 'Pengiriman ke seluruh Jawa dan Bali bebas ongkos kirim. Untuk alamat di luar Jawa dan Bali, ongkos kirim kami informasikan lewat WhatsApp sebelum pembayaran.' },
+      { tanya: 'Apakah cover bisa dicetak dengan logo atau desain sendiri?', jawab: 'Bisa, tanpa biaya tambahan. Centang pilihan cetak desain di form pesanan, lalu kirimkan logo, monogram, atau ide desain lewat WhatsApp. Kami mengirim mockup terlebih dahulu dan cover dicetak setelah Anda menyetujuinya.' },
     ],
   },
   en: {
-    title: 'Premium Spare Tire Covers, Free Print Design | coverbanserep.id',
+    title: 'Premium Spare Tire Covers for SUVs and Jeeps | coverbanserep.id',
     description:
-      'Premium spare tire covers in black: Small Rp 799,000, Large Rp 999,000. Free print design and free shipping to Java and Bali. Jimny to Wrangler.',
+      'Premium spare tire covers in thick synthetic leather, patterned to your tire size. Logo printing at no extra cost, free shipping to Java and Bali.',
     h1: 'Premium spare tire covers for SUVs and jeeps',
-    lead: 'Our premium spare tire covers are made of thick synthetic leather, double stitched and sized from your tire’s size code. Plain black, with a free print design if you want one. Free shipping across Java and Bali.',
-    viewCollection: 'See products and prices',
+    lead: 'Our premium spare tire covers are made of thick synthetic leather with double stitching and patterned to your spare tire’s size code. Available in plain black, with your logo or design printed at no extra cost.',
+    viewCollection: 'View the product',
     specsLabel: 'Specifications',
     specs: [
-      { k: 'Sizes', v: 'Small Rp 799,000, Large Rp 999,000' },
+      { k: 'Sizes', v: 'Small and Large' },
       { k: 'Material', v: 'Thick synthetic leather' },
       { k: 'Stitching', v: 'Double, with piping' },
-      { k: 'Print design', v: 'Free' },
+      { k: 'Printed design', v: 'No extra cost' },
     ],
-    collectionTitle: 'One cover, two sizes',
-    collectionLead: 'Small Rp 799,000, Large Rp 999,000 (tires 80 cm or more, or on R17–R20 rims). Plain black, with a free print design.',
+    collectionTitle: 'One product, two sizes',
+    collectionLead: 'The Large cover fits tires 80 cm across or more, or on R17–R20 rims; the Small cover fits the rest. The order form picks the size for you from your tire code.',
+    sizesLabel: 'Small and Large · Plain black',
     sizeTitle: 'Your cover is sized from the code on the sidewall',
-    sizeLead: 'Find a code like this on the side of your spare tire and send it to us. From it we work out the tire diameter, so the cover fits without you measuring anything.',
+    sizeLead: 'Every spare tire carries a code like this on its side. From it we work out the tire diameter, so the cover fits without you measuring anything.',
     sizeParts: [
       { part: '265', text: 'Tread width in millimetres.' },
       { part: '70', text: 'Sidewall height, 70 percent of the width.' },
@@ -106,29 +108,29 @@ const copy = {
     sizeLink: 'Read the full guide',
     detailsTitle: 'How they are made',
     details: [
-      { title: 'A snug fit, no rattle', text: 'An elastic strap and a lock at the back keep the cover tight, on the highway and on broken roads.' },
-      { title: 'Double stitching and piping', text: 'Seams are sewn in two rows and the edge is piped, so the cover stays round for years.' },
-      { title: 'A lining that protects the rim', text: 'The inside of the cover is lined with a soft material, so the rim does not get scratched when the cover goes on and off.' },
-      { title: 'A mockup before printing', text: 'For custom prints you approve a mockup first. The cover is only printed once you are happy.' },
+      { title: 'A snug fit, no rattle', text: 'An elastic strap and a fastener at the back keep the cover tight, on the highway and on broken roads alike.' },
+      { title: 'Double stitching and piping', text: 'Seams are sewn in two rows and the edge is piped, so the cover keeps its round shape over years of use.' },
+      { title: 'A lining that protects the rim', text: 'The inside is lined with a soft material, so the rim is not scratched when the cover goes on and off.' },
+      { title: 'A mockup before printing', text: 'For covers with a logo or design, you approve a mockup first. Production starts once the design is approved.' },
     ],
     flowTitle: 'How to order',
-    flowLead: 'Ordering happens entirely on WhatsApp, from sizing to the tracking number.',
+    flowLead: 'Ordering takes place entirely on WhatsApp, from sizing to the tracking number.',
     flow: [
-      { title: 'Choose a product', text: 'Pick your car or tire code and quantity on the product page.' },
-      { title: 'Send on WhatsApp', text: 'The message is pre-filled with your car, tire size and cover size.' },
-      { title: 'Confirm the order', text: 'We check the size, then send the total to pay. Shipping is free across Java and Bali.' },
-      { title: 'Made and shipped', text: 'Your cover is sewn, checked, packed, and the tracking number sent in the chat.' },
+      { title: 'Find your size', text: 'Choose your car or enter your tire code. The cover size and its price appear in the order form.' },
+      { title: 'Add your details', text: 'Enter your name and delivery address, then send the completed order on WhatsApp.' },
+      { title: 'Confirmation', text: 'We check the size and send the payment details. Delivery to Java and Bali is free.' },
+      { title: 'Made and shipped', text: 'Your cover is sewn, checked and packed, and we send the tracking number on WhatsApp.' },
     ],
     chatTime: '10:24',
     postsTitle: 'Guides',
     allPosts: 'All articles',
     faqTitle: 'Frequently asked questions',
     faq: [
-      { tanya: 'How do I order a spare tire cover from coverbanserep.id?', jawab: 'Choose a product, pick your car or tire size code and quantity, then press the order button. The cover size is picked for you and WhatsApp opens with the message pre-filled, ready to send.' },
-      { tanya: 'Where do I find my spare tire size?', jawab: 'On the sidewall of the tire, as a code like 265/70 R17. Just take a photo of it and send it on WhatsApp.' },
-      { tanya: 'How much is a spare tire cover?', jawab: 'The Small cover is Rp 799,000 and the Large cover Rp 999,000. Large is for tires 80 cm across or more, or on R17–R20 rims; everything else takes Small. Covers are plain black and the print design is free.' },
-      { tanya: 'Is shipping included?', jawab: 'Shipping is free to addresses anywhere in Java and Bali. For addresses outside Java and Bali, we tell you the shipping cost on WhatsApp before payment.' },
-      { tanya: 'Can I print my own logo or design?', jawab: 'Yes, and the print design is free. Tick the print option in the order form, then send your logo, monogram or design idea; we send a mockup first and only print once you approve.' },
+      { tanya: 'How do I order a spare tire cover from coverbanserep.id?', jawab: 'Open the product page, choose your car or tire size code and quantity, then fill in your delivery details. When you press the order button, WhatsApp opens with the complete order ready to send.' },
+      { tanya: 'Where do I find my spare tire size?', jawab: 'On the sidewall of the tire, as a code like 265/70 R17. If you are unsure, tick "not sure of the tire size" in the order form and send a photo of the sidewall on WhatsApp.' },
+      { tanya: 'How much is a spare tire cover?', jawab: 'The price depends on the cover size, Small or Large. Once you choose your car or tire code, the size and its price appear in the order form on the product page, together with the order total.' },
+      { tanya: 'Is shipping included?', jawab: 'Delivery anywhere in Java and Bali is free. For addresses outside Java and Bali, we confirm the shipping cost on WhatsApp before payment.' },
+      { tanya: 'Can the cover be printed with my own logo or design?', jawab: 'Yes, at no extra cost. Tick the print option in the order form, then send your logo, monogram or design idea on WhatsApp. We send a mockup first and print once you approve it.' },
     ],
   },
 }[locale];
@@ -143,7 +145,6 @@ const demoMessage = waOrderText(locale, {
   tire: kodeBan(demoCar),
   diameter: demoMm,
   variant: demoVarian.nama,
-  price: demoVarian.harga,
   color: demo.data.warna[0],
   qty: 1,
 });
@@ -208,14 +209,7 @@ const demoMessage = waOrderText(locale, {
               <p class="mt-3 leading-relaxed text-muted">{p.data.ringkasan}</p>
               <span class="min-h-6 flex-1" aria-hidden="true"></span>
               <div class="flex flex-wrap items-end justify-between gap-4 border-t border-border pt-5">
-                <dl class="flex flex-wrap gap-x-8 gap-y-3">
-                  {p.data.varian.map((v) => (
-                    <div>
-                      <dt class="text-sm text-muted">{v.nama}</dt>
-                      <dd class="price mt-0.5 text-3xl text-text">{rupiah(v.harga)}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <p class="text-sm font-semibold">{copy.sizesLabel}</p>
                 <span class="btn btn-primary pointer-events-none" aria-hidden="true">{d.buttons.readMore}</span>
               </div>
             </div>

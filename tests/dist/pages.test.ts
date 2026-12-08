@@ -169,20 +169,31 @@ describe('pages', () => {
     }
   });
 
-  it('product pages show the small and large cover prices and a pre-filled WhatsApp order link', () => {
-    const allowed = new Set(['Rp 799.000', 'Rp 999.000']);
+  it('prices appear only in the product order form, which builds a WhatsApp order link', () => {
+    const price = /Rp \d{1,3}(?:\.\d{3})+/;
+    // No page shows a price outside the order form, and meta descriptions carry none either.
+    for (const f of listHtml()) {
+      const doc = loadHtml(f);
+      for (const box of doc.querySelectorAll('[data-order]')) box.remove();
+      expect(doc.querySelector('main')?.text ?? '', f).not.toMatch(price);
+      expect(doc.querySelector('meta[name="description"]')?.getAttribute('content') ?? '', f).not.toMatch(price);
+      expect(doc.querySelector('title')?.text ?? '', f).not.toMatch(price);
+    }
     for (const f of productFiles) {
       const doc = loadHtml(f);
-      const main = doc.querySelector('main')!.text;
-      for (const p of allowed) expect(main, f).toContain(p);
-      for (const m of main.matchAll(/Rp \d{1,3}(?:\.\d{3})+/g)) expect(allowed.has(m[0]), `${f}: ${m[0]}`).toBe(true);
-      expect(main, f).toMatch(f.startsWith('en/') ? /Free shipping across Java and Bali/ : /Gratis ongkir se-Jawa & Bali/);
+      const form = doc.querySelector('[data-order]')!;
+      expect(form, f).toBeTruthy();
+      for (const p of ['Rp 799.000', 'Rp 999.000']) expect(form.text, f).toContain(p);
+      for (const key of ['nama', 'hp', 'alamat', 'kota', 'provinsi', 'kodePos', 'catatan']) {
+        expect(form.querySelector(`[data-penerima="${key}"]`), `${f}: ${key}`).toBeTruthy();
+      }
       const order = doc.querySelector('a[data-order-link]');
       expect(order, f).toBeTruthy();
       const text = new URL(order!.getAttribute('href')!).searchParams.get('text') ?? '';
-      expect(text, f).toMatch(f.startsWith('en/') ? /I would like to order \*.+\*\./ : /saya ingin memesan \*.+\*\./);
+      expect(text, f).toMatch(f.startsWith('en/') ? /^Hello coverbanserep\.id, I would like to order:/ : /^Halo coverbanserep\.id, saya ingin memesan:/);
       // The small cover is selected by default, with its price in the message.
-      expect(text, f).toContain(f.startsWith('en/') ? '- Cover: Small (Rp 799.000)' : '- Cover: Ukuran Kecil (Rp 799.000)');
+      expect(text, f).toContain(f.startsWith('en/') ? 'Cover size: Small\n' : 'Ukuran cover: Ukuran Kecil\n');
+      expect(text, f).toContain('1 × Rp 799.000');
       const offers = doc
         .querySelectorAll('script[type="application/ld+json"]')
         .map((b) => JSON.parse(b.text))

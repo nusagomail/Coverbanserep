@@ -4,8 +4,8 @@ import PageHeader from '../components/PageHeader.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Cta from '../components/Cta.astro';
 import { t, type Locale } from '../i18n/ui';
-import { pagePath, productPath } from '../i18n/routes';
-import { getProduk, rupiah } from '../lib/content';
+import { pagePath } from '../i18n/routes';
+import { getProduk } from '../lib/content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 
@@ -15,24 +15,26 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Koleksi Cover Ban Serep dan Harga | coverbanserep.id',
+    title: 'Koleksi Cover Ban Serep | coverbanserep.id',
     description:
-      'Koleksi cover ban serep coverbanserep.id: ukuran Kecil Rp 799.000 dan Besar Rp 999.000, hitam polos, gratis desain cetak, gratis ongkir Jawa & Bali.',
+      'Koleksi cover ban serep coverbanserep.id: cover premium hitam polos dalam ukuran Kecil dan Besar, cetak logo tanpa biaya tambahan, gratis ongkir Jawa & Bali.',
     h1: 'Koleksi cover ban serep',
-    lead: 'Koleksi cover ban serep coverbanserep.id kini satu produk: cover ban serep premium hitam polos dalam dua ukuran, dengan desain cetak gratis bila Anda ingin logo atau tulisan sendiri. Pesan lewat WhatsApp.',
-    summary: 'Harga',
-    product: 'Produk',
-    other: 'Ukuran Besar untuk ban berdiameter 80 cm ke atas atau ring R17–R20; selain itu Ukuran Kecil. Ukuran terpilih otomatis di form pesanan. Gratis ongkir se-Jawa & Bali.',
+    lead: 'Koleksi cover ban serep coverbanserep.id berfokus pada satu produk: cover ban serep premium hitam polos dalam dua ukuran, dengan opsi cetak logo atau desain tanpa biaya tambahan.',
+    summary: 'Panduan ukuran',
+    product: 'Ukuran',
+    fits: 'Untuk ban',
+    other: 'Form pesanan di halaman produk menentukan ukuran secara otomatis dari mobil atau kode ban Anda, lengkap dengan harga dan total pesanan.',
   },
   en: {
-    title: 'Spare Tire Cover Collection and Prices | coverbanserep.id',
+    title: 'Spare Tire Cover Collection | coverbanserep.id',
     description:
-      'The coverbanserep.id spare tire cover collection: Small Rp 799,000 and Large Rp 999,000, plain black, free print design, free shipping to Java and Bali.',
+      'The coverbanserep.id spare tire cover collection: a plain black premium cover in Small and Large, logo printing at no extra cost, free shipping to Java & Bali.',
     h1: 'The spare tire cover collection',
-    lead: 'The coverbanserep.id spare tire cover collection is now one product: a plain black premium spare tire cover in two sizes, with a free print design if you want your own logo or text. Order on WhatsApp.',
-    summary: 'Prices',
-    product: 'Product',
-    other: 'The Large cover is for tires 80 cm across or more, or on R17–R20 rims; everything else takes the Small cover. The order form picks the size for you. Free shipping across Java and Bali.',
+    lead: 'The coverbanserep.id spare tire cover collection focuses on one product: a plain black premium spare tire cover in two sizes, with your logo or design printed at no extra cost.',
+    summary: 'Size guide',
+    product: 'Size',
+    fits: 'Fits',
+    other: 'The order form on the product page picks the size for you from your car or tire code, with the price and order total.',
   },
 }[locale];
 
@@ -66,17 +68,15 @@ const crumbs = [
       <table class="w-full self-start text-left">
         <thead>
           <tr class="border-b border-border text-sm text-muted">
-            <th scope="col" class="py-3 font-medium">{copy.product}</th>
-            {produk[0]!.data.varian.map((v) => <th scope="col" class="py-3 pl-3 text-right font-medium sm:pl-4">{v.nama}</th>)}
+            <th scope="col" class="py-3 pr-4 font-medium">{copy.product}</th>
+            <th scope="col" class="py-3 font-medium">{copy.fits}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-border border-b border-border">
-          {produk.map((p) => (
+          {produk[0]!.data.varian.map((v) => (
             <tr>
-              <th scope="row" class="py-5 pr-4 font-normal">
-                <a href={productPath(p.data.slug, locale)} class="wide text-lg sm:text-xl hover:underline hover:decoration-accent hover:decoration-1 hover:underline-offset-4">{p.data.nama}</a>
-              </th>
-              {p.data.varian.map((v) => <td class="price py-5 pl-3 text-right text-base whitespace-nowrap sm:pl-4 sm:text-xl">{rupiah(v.harga)}</td>)}
+              <th scope="row" class="wide py-5 pr-4 align-top text-lg font-semibold whitespace-nowrap sm:text-xl">{v.nama}</th>
+              <td class="py-5 leading-relaxed text-muted">{v.catatan}</td>
             </tr>
           ))}
         </tbody>
