@@ -5,7 +5,7 @@ slug: cover-ban-serep-premium
 nama: Cover Ban Serep Premium
 namaAlternatif: Premium Spare Tire Cover
 urutan: 1
-ringkasan: Cover ban serep premium dari kulit sintetis tebal dengan jahitan ganda, dipola sesuai ukuran ban serep SUV dan jip Anda. Tersedia dalam hitam polos, dengan opsi cetak logo, monogram, atau nama klub tanpa biaya tambahan.
+ringkasan: Cover ban serep premium untuk SUV dan jip dengan ban serep di pintu belakang. Kulit sintetis tebal berjahitan ganda melindungi ban dari panas, hujan dan lumpur, dan polanya mengikuti ukuran ban Anda sehingga menempel rapat. Hitam polos, atau dengan logo, monogram dan nama klub yang kami cetak gratis.
 deskripsiMeta: Cover ban serep premium hitam dari kulit sintetis tebal, ukuran Kecil dan Besar. Cetak logo tanpa biaya tambahan, gratis ongkir Jawa & Bali.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
@@ -51,6 +51,8 @@ infoPesanan:
   - File desain atau logo bila ingin dicetak (PNG, PDF, atau AI beresolusi tinggi)
   - Alamat pengiriman lengkap
 faq:
+  - tanya: Bagaimana kalau saya salah memilih ukuran?
+    jawab: Kami memeriksa ukuran setiap pesanan sebelum produksi. Bila ukuran yang dipilih tidak cocok dengan mobil atau kode ban Anda, kami kabari lewat WhatsApp dan menyesuaikannya sebelum cover dijahit.
   - tanya: Bagaimana memastikan cover ban serep premium pas di ban saya?
     jawab: Lihat kode di dinding ban serep, misalnya 265/70 R17. Ring R17 ke atas atau ban berdiameter 80 cm ke atas memakai Ukuran Besar, selebihnya Ukuran Kecil. Bila ragu, tulis tipe mobil di catatan pesanan dan kami pastikan ukurannya sebelum produksi.
   - tanya: Berapa harga cover ban serep premium?
@@ -65,7 +67,7 @@ faq:
 
 ## Pas mengikuti ukuran ban Anda
 
-Cover ban serep ukuran umum sering terlalu longgar atau terlalu sempit, sehingga bergetar saat mobil melaju dan cepat kendur. Cover ban serep premium kami dipola mengikuti diameter ban Anda, sehingga permukaan depannya rata dan sisinya menempel rapat.
+Cover ban serep ukuran umum sering kelonggaran atau kesempitan. Yang longgar mengepak dan bergetar saat mobil melaju, yang sempit sulit dipasang dan cepat kendur. Cover ban serep premium kami dipola mengikuti diameter ban Anda, sehingga permukaan depannya rata dan sisinya menempel rapat.
 
 ## Bahan yang tahan cuaca jalanan
 

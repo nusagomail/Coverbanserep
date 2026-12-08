@@ -151,7 +151,7 @@ test('language switcher keeps the same product', async ({ page }) => {
 
 test('home shows the one product without prices', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cover ban serep premium untuk SUV dan jip');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cover ban serep premium, pas di ban Anda');
   const rows = page.locator('#produk li');
   await expect(rows).toHaveCount(1);
   await expect(rows.nth(0)).toContainText('Ukuran Kecil dan Besar');
@@ -171,7 +171,7 @@ test('collection page cards are fully clickable', async ({ page }) => {
 
 test('home lists the latest articles', async ({ page }) => {
   await page.goto('/en/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Premium spare tire covers for SUVs and jeeps');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Premium spare tire covers that fit your tire');
   await expect(page.getByRole('heading', { name: 'Guides', exact: true })).toHaveCount(1);
   await expect(
     page.getByRole('link', { name: 'How to read your spare tire size before ordering a cover' }),

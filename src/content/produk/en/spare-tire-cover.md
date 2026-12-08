@@ -5,7 +5,7 @@ slug: spare-tire-cover
 nama: Premium Spare Tire Cover
 namaAlternatif: Cover Ban Serep Premium
 urutan: 1
-ringkasan: A premium spare tire cover in thick synthetic leather with double stitching, patterned to the spare wheel of your SUV or jeep. Available in plain black, with your logo, monogram or club name printed at no extra cost.
+ringkasan: A premium spare tire cover for SUVs and jeeps with a rear-door spare. Double-stitched thick synthetic leather shields the tire from sun, rain and mud, and the pattern follows your tire size so it sits tight. Plain black, or with a logo, monogram or club name we print for free.
 deskripsiMeta: Premium spare tire cover in thick black synthetic leather, in Small and Large. Logo printing at no extra cost, free shipping to Java and Bali.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
@@ -51,6 +51,8 @@ infoPesanan:
   - Your design or logo file if you want it printed (high-resolution PNG, PDF or AI)
   - Full delivery address
 faq:
+  - tanya: What if I pick the wrong size?
+    jawab: We check the size of every order before production. If the size you picked does not match your car or tire code, we let you know on WhatsApp and adjust it before the cover is sewn.
   - tanya: How do you make sure the premium spare tire cover fits my tire?
     jawab: Check the code on the spare tire's sidewall, for example 265/70 R17. R17 rims or larger, or tires 80 cm across or more, take the Large cover; the rest take the Small cover. If unsure, write your car in the order notes and we confirm the size before production.
   - tanya: How much is the premium spare tire cover?
