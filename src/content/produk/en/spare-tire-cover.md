@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: material and print method are examples; to be checked by the owner. Prices (Small Rp 799,000, Large Rp 999,000), plain black, free print design, free shipping to Java & Bali and no camera cut-out are confirmed by the owner.
+# TODO-KONFIRMASI: material (synthetic leather, double stitching, piping, inner lining), strap and lock, and print method. See docs/fakta-bisnis.md.
 kunci: spare-tire-cover
 slug: spare-tire-cover
 nama: Premium Spare Tire Cover

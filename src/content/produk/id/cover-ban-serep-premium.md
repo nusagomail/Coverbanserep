@@ -1,5 +1,5 @@
 ---
-# TODO-KONFIRMASI: bahan dan metode cetak masih contoh; mohon dicek pemilik. Harga (Kecil Rp 799.000, Besar Rp 999.000), warna hitam polos, gratis desain cetak, gratis ongkir Jawa & Bali, dan tidak ada potongan kamera mundur sudah dikonfirmasi pemilik.
+# TODO-KONFIRMASI: bahan (kulit sintetis, jahitan ganda, piping, lapisan dalam), tali dan pengunci, dan metode cetak. Lihat docs/fakta-bisnis.md.
 kunci: spare-tire-cover
 slug: cover-ban-serep-premium
 nama: Cover Ban Serep Premium

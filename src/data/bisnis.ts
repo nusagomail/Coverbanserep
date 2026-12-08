@@ -1,6 +1,6 @@
 /**
  * Satu sumber kebenaran untuk data bisnis (NAP). Semua halaman, JSON-LD, llms.txt dan footer membaca dari sini.
- * Nomor WhatsApp dan alamat sudah dikonfirmasi pemilik (sama dengan Multitangki); jam operasional masih perlu dikonfirmasi: lihat docs/konfirmasi-pemilik.md.
+ * Nomor WhatsApp dan alamat sudah dikonfirmasi pemilik; jam operasional belum (lihat docs/fakta-bisnis.md).
  */
 export const bisnis = {
   nama: 'coverbanserep.id',
