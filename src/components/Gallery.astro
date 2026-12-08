@@ -17,7 +17,7 @@ const { images, priority = false } = Astro.props;
           widths={i === 0 ? galleryWidths : thumbWidths}
           sizes={i === 0 ? gallerySizes : thumbSizes}
           loading={first ? 'eager' : 'lazy'}
-          fetchpriority={first ? 'high' : 'auto'}
+          fetchpriority={first ? 'high' : priority ? 'low' : 'auto'}
           decoding={first ? 'sync' : 'async'}
           class="h-auto w-full object-cover"
         />
