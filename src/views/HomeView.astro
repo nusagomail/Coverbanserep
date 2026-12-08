@@ -13,7 +13,7 @@ import { getProduk, getPosts, postSlug } from '../lib/content';
 import { faqJsonLd, websiteJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 import { waOrderText } from '../lib/whatsapp';
-import { diameterBan, kodeBan, mobilPreset, ukuranCover } from '../data/ukuran-ban';
+import { ukuranCover } from '../data/ukuran-ban';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -42,7 +42,7 @@ const copy = {
       { k: 'Cetak desain', v: 'Tanpa biaya' },
     ],
     collectionTitle: 'Satu produk, dua ukuran',
-    collectionLead: 'Ukuran Besar untuk ban berdiameter 80 cm ke atas atau velg R17–R20, ukuran Kecil untuk selebihnya. Form pesanan menentukan ukuran secara otomatis dari kode ban Anda.',
+    collectionLead: 'Ukuran Besar untuk ban berdiameter 80 cm ke atas atau velg R17–R20, ukuran Kecil untuk selebihnya. Di form pesanan Anda cukup memilih salah satunya.',
     sizesLabel: 'Ukuran Kecil dan Besar · Hitam polos',
     sizeTitle: 'Ukuran cover dihitung dari kode di dinding ban',
     sizeLead: 'Kode seperti ini tertera di sisi setiap ban serep. Dari kode tersebut kami menghitung diameter ban, sehingga cover pas tanpa Anda perlu mengukur.',
@@ -63,7 +63,7 @@ const copy = {
     flowTitle: 'Cara pesan',
     flowLead: 'Seluruh pemesanan berlangsung melalui WhatsApp, dari penentuan ukuran hingga nomor resi.',
     flow: [
-      { title: 'Tentukan ukuran', text: 'Pilih mobil atau masukkan kode ban. Ukuran cover dan harganya tampil di form pesanan.' },
+      { title: 'Pilih ukuran', text: 'Pilih Kecil atau Besar di form pesanan. Harganya langsung tampil bersama total pesanan.' },
       { title: 'Lengkapi data', text: 'Isi nama dan alamat pengiriman, lalu kirim pesanan yang sudah tersusun lewat WhatsApp.' },
       { title: 'Konfirmasi', text: 'Kami memeriksa ukuran dan mengirimkan rincian pembayaran. Pengiriman ke Jawa dan Bali bebas ongkir.' },
       { title: 'Produksi dan pengiriman', text: 'Cover dijahit, diperiksa, dan dikemas. Nomor resi kami kirimkan lewat WhatsApp.' },
@@ -73,9 +73,9 @@ const copy = {
     allPosts: 'Semua artikel',
     faqTitle: 'Pertanyaan umum',
     faq: [
-      { tanya: 'Bagaimana cara memesan cover ban serep di coverbanserep.id?', jawab: 'Buka halaman produk, pilih mobil atau kode ukuran ban, tentukan jumlah, lalu isi data pengiriman. Setelah tombol pesan ditekan, WhatsApp terbuka dengan pesanan yang sudah lengkap dan siap dikirim.' },
-      { tanya: 'Di mana saya menemukan ukuran ban serep?', jawab: 'Di dinding samping ban, berupa kode seperti 265/70 R17. Bila ragu, centang pilihan "belum tahu ukuran ban" di form pesanan dan kirimkan foto dinding ban lewat WhatsApp.' },
-      { tanya: 'Berapa harga cover ban serep?', jawab: 'Harga ditentukan oleh ukuran cover, Kecil atau Besar. Setelah Anda memilih mobil atau kode ban, ukuran dan harganya tampil di form pesanan pada halaman produk, lengkap dengan total pesanan.' },
+      { tanya: 'Bagaimana cara memesan cover ban serep di coverbanserep.id?', jawab: 'Buka halaman produk, pilih ukuran Kecil atau Besar, tentukan jumlah, lalu isi data pengiriman. Setelah tombol pesan ditekan, WhatsApp terbuka dengan pesanan yang sudah lengkap dan siap dikirim.' },
+      { tanya: 'Di mana saya menemukan ukuran ban serep?', jawab: 'Di dinding samping ban, berupa kode seperti 265/70 R17. Ring R17 ke atas atau ban berdiameter 80 cm ke atas memakai Ukuran Besar. Bila ragu, kirimkan foto dinding ban lewat WhatsApp.' },
+      { tanya: 'Berapa harga cover ban serep?', jawab: 'Harga ditentukan oleh ukuran cover, Kecil atau Besar. Harga tampil di form pesanan pada halaman produk setelah Anda memilih ukuran, lengkap dengan total pesanan.' },
       { tanya: 'Apakah ada ongkos kirim?', jawab: 'Pengiriman ke seluruh Jawa dan Bali bebas ongkos kirim. Untuk alamat di luar Jawa dan Bali, ongkos kirim kami informasikan lewat WhatsApp sebelum pembayaran.' },
       { tanya: 'Apakah cover bisa dicetak dengan logo atau desain sendiri?', jawab: 'Bisa, tanpa biaya tambahan. Centang pilihan cetak desain di form pesanan, lalu kirimkan logo, monogram, atau ide desain lewat WhatsApp. Kami mengirim mockup terlebih dahulu dan cover dicetak setelah Anda menyetujuinya.' },
     ],
@@ -95,7 +95,7 @@ const copy = {
       { k: 'Printed design', v: 'No extra cost' },
     ],
     collectionTitle: 'One product, two sizes',
-    collectionLead: 'The Large cover fits tires 80 cm across or more, or on R17–R20 rims; the Small cover fits the rest. The order form picks the size for you from your tire code.',
+    collectionLead: 'The Large cover fits tires 80 cm across or more, or on R17–R20 rims; the Small cover fits the rest. In the order form you simply pick one.',
     sizesLabel: 'Small and Large · Plain black',
     sizeTitle: 'Your cover is sized from the code on the sidewall',
     sizeLead: 'Every spare tire carries a code like this on its side. From it we work out the tire diameter, so the cover fits without you measuring anything.',
@@ -116,7 +116,7 @@ const copy = {
     flowTitle: 'How to order',
     flowLead: 'Ordering takes place entirely on WhatsApp, from sizing to the tracking number.',
     flow: [
-      { title: 'Find your size', text: 'Choose your car or enter your tire code. The cover size and its price appear in the order form.' },
+      { title: 'Choose your size', text: 'Pick Small or Large in the order form. Its price appears straight away with the order total.' },
       { title: 'Add your details', text: 'Enter your name and delivery address, then send the completed order on WhatsApp.' },
       { title: 'Confirmation', text: 'We check the size and send the payment details. Delivery to Java and Bali is free.' },
       { title: 'Made and shipped', text: 'Your cover is sewn, checked and packed, and we send the tracking number on WhatsApp.' },
@@ -126,9 +126,9 @@ const copy = {
     allPosts: 'All articles',
     faqTitle: 'Frequently asked questions',
     faq: [
-      { tanya: 'How do I order a spare tire cover from coverbanserep.id?', jawab: 'Open the product page, choose your car or tire size code and quantity, then fill in your delivery details. When you press the order button, WhatsApp opens with the complete order ready to send.' },
-      { tanya: 'Where do I find my spare tire size?', jawab: 'On the sidewall of the tire, as a code like 265/70 R17. If you are unsure, tick "not sure of the tire size" in the order form and send a photo of the sidewall on WhatsApp.' },
-      { tanya: 'How much is a spare tire cover?', jawab: 'The price depends on the cover size, Small or Large. Once you choose your car or tire code, the size and its price appear in the order form on the product page, together with the order total.' },
+      { tanya: 'How do I order a spare tire cover from coverbanserep.id?', jawab: 'Open the product page, pick the Small or Large size and the quantity, then fill in your delivery details. When you press the order button, WhatsApp opens with the complete order ready to send.' },
+      { tanya: 'Where do I find my spare tire size?', jawab: 'On the sidewall of the tire, as a code like 265/70 R17. R17 rims or larger, or tires 80 cm across or more, take the Large cover. If you are unsure, send a photo of the sidewall on WhatsApp.' },
+      { tanya: 'How much is a spare tire cover?', jawab: 'The price depends on the cover size, Small or Large. The price appears in the order form on the product page once you pick a size, together with the order total.' },
       { tanya: 'Is shipping included?', jawab: 'Delivery anywhere in Java and Bali is free. For addresses outside Java and Bali, we confirm the shipping cost on WhatsApp before payment.' },
       { tanya: 'Can the cover be printed with my own logo or design?', jawab: 'Yes, at no extra cost. Tick the print option in the order form, then send your logo, monogram or design idea on WhatsApp. We send a mockup first and print once you approve it.' },
     ],
@@ -136,14 +136,10 @@ const copy = {
 }[locale];
 
 const demo = produk[0]!;
-const demoCar = mobilPreset.find((m) => m.mobil.startsWith('Jeep Wrangler JL Sahara'))!;
-const demoMm = diameterBan(demoCar);
-const demoVarian = demo.data.varian.find((v) => v.ukuran === ukuranCover(demoCar))!;
+// The tire from the size explainer: 265/70 R17 takes the large cover.
+const demoVarian = demo.data.varian.find((v) => v.ukuran === ukuranCover({ lebar: 265, profil: 70, ring: 17 }))!;
 const demoMessage = waOrderText(locale, {
   product: demo.data.nama,
-  car: demoCar.mobil,
-  tire: kodeBan(demoCar),
-  diameter: demoMm,
   variant: demoVarian.nama,
   color: demo.data.warna[0],
   qty: 1,
