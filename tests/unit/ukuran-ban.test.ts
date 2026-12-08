@@ -27,8 +27,10 @@ describe('tire sizes', () => {
 
   it('small cars take the small cover and big ones the large cover', () => {
     const size = (prefix: string) => ukuranCover(mobilPreset.find((m) => m.mobil.startsWith(prefix))!);
-    for (const car of ['Suzuki Jimny', 'Suzuki Katana', 'Suzuki Escudo', 'Suzuki Grand Vitara', 'Toyota Rush']) expect(size(car), car).toBe('kecil');
-    for (const car of ['Jeep Wrangler', 'Land Rover Defender', 'Mercedes-Benz G-Class']) expect(size(car), car).toBe('besar');
+    const kecil = ['Daihatsu Taft', 'Honda CR-V', 'Jeep Wrangler JK Sport', 'Mitsubishi Pajero', 'Suzuki Jimny', 'Suzuki Katana', 'Suzuki Escudo', 'Suzuki Grand Vitara', 'Toyota Rush'];
+    const besar = ['Jeep Wrangler JK Rubicon', 'Jeep Wrangler JL', 'Land Rover Defender (1990', 'Land Rover Defender (2020', 'Mercedes-Benz G-Class', 'Toyota FJ Cruiser', 'Toyota Land Cruiser Prado', 'Toyota RAV4'];
+    for (const car of kecil) expect(size(car), car).toBe('kecil');
+    for (const car of besar) expect(size(car), car).toBe('besar');
   });
 
   it('presets are sorted and unique', () => {

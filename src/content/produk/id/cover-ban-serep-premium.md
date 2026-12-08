@@ -29,11 +29,11 @@ fitur:
 varian:
   - ukuran: kecil
     nama: Ukuran Kecil
-    catatan: "Ban di bawah 80 cm, ring R15–R16: Jimny, Katana, Escudo, Grand Vitara, Rush dan Terios"
+    catatan: "Ban di bawah 80 cm, ring R15–R16: Jimny, Katana, Escudo, Grand Vitara, Rush, Terios, Taft, Pajero lama, CR-V lama"
     harga: 799000
   - ukuran: besar
     nama: Ukuran Besar
-    catatan: "Ban 80 cm ke atas atau ring R17–R20: Wrangler, Defender, G-Class"
+    catatan: "Ban 80 cm ke atas atau ring R17–R20: Wrangler, Defender, G-Class, FJ Cruiser, Land Cruiser Prado, RAV4"
     harga: 999000
 warna:
   - Hitam

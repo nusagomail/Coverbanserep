@@ -29,11 +29,11 @@ fitur:
 varian:
   - ukuran: kecil
     nama: Small
-    catatan: "Tires under 80 cm on R15–R16 rims: Jimny, Katana, Escudo, Grand Vitara, Rush and Terios"
+    catatan: "Tires under 80 cm on R15–R16 rims: Jimny, Katana, Escudo, Grand Vitara, Rush, Terios, Taft, older Pajero and CR-V"
     harga: 799000
   - ukuran: besar
     nama: Large
-    catatan: "Tires 80 cm or more, or on R17–R20 rims: Wrangler, Defender, G-Class"
+    catatan: "Tires 80 cm or more, or on R17–R20 rims: Wrangler, Defender, G-Class, FJ Cruiser, Land Cruiser Prado, RAV4"
     harga: 999000
 warna:
   - Black

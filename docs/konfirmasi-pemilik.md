@@ -25,6 +25,7 @@ Dua ukuran cover dengan harga tetap, sesuai arahan pemilik:
 - [x] Warna hitam polos, gratis desain cetak.
 - [x] Gratis ongkir se-Jawa & Bali; di luar Jawa & Bali ongkir dikonfirmasi lewat WhatsApp.
 - [ ] Daftar mobil di form order (`src/data/ukuran-ban.ts`, ukuran ban standar pabrik): ada mobil yang perlu ditambah atau dihapus?
+  Ukuran yang sumbernya kurang tegas dan sebaiknya dicek dengan pelanggan: Daihatsu Taft lama (235/70 R15), Mitsubishi Pajero generasi 2 (265/70 R15, data pasar Australia), Honda CR-V 1996–2001 (205/70 R15) dan Rush/Terios 2006–2017 (235/60 R16; sebagian tipe memakai 215/65 R16).
 - [ ] Klaim bahan: "kulit sintetis tebal, jahitan ganda, piping, lapisan dalam pelindung velg". Benar?
 - [x] Pilihan warna: hanya hitam (dikonfirmasi pemilik).
 - [ ] Tali elastis dan pengunci di belakang cover: benar ada?
