@@ -11,7 +11,8 @@ import { blogPath, pagePath, productPath } from '../i18n/routes';
 import { getProduk, getPosts, postSlug } from '../lib/content';
 import { faqJsonLd, websiteJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
-import { waOrderText } from '../lib/whatsapp';
+import { waOrderText, waUrl } from '../lib/whatsapp';
+import PilihanUkuran from '../components/PilihanUkuran.astro';
 import { ukuranCover } from '../data/ukuran-ban';
 import heroImg from '../assets/home/hero-cover-ban-serep.jpg';
 import LcpPreload from '../components/LcpPreload.astro';
@@ -32,110 +33,144 @@ const path = pagePath('home', locale);
 
 const copy = {
   id: {
-    title: 'Cover Ban Serep Premium untuk SUV dan Jip | coverbanserep.id',
+    title: 'Cover Ban Serep Mobil Premium & Custom Logo | coverbanserep.id',
     description:
-      'Cover ban serep premium dari kulit sintetis tebal, dipola sesuai ukuran ban Anda. Cetak logo tanpa biaya tambahan, gratis ongkir Jawa & Bali.',
-    h1: 'Cover ban serep premium untuk SUV dan jip',
-    lead: 'Cover ban serep premium dari kulit sintetis tebal dengan jahitan ganda, dipola sesuai kode ukuran ban serep Anda. Tersedia dalam hitam polos, dengan opsi cetak logo atau desain tanpa biaya tambahan.',
-    viewCollection: 'Lihat produk',
-    specsLabel: 'Spesifikasi',
+      'Jual cover ban serep mobil premium untuk SUV dan Jeep. Bahan kulit sintetis tebal, ukuran disesuaikan, gratis cetak logo, dan gratis ongkir Jawa & Bali.',
+    eyebrow: 'Cover ban serep premium & custom untuk SUV dan Jeep',
+    h1: 'Cover Ban Serep Mobil Premium, Pas Sesuai Ukuran Ban Anda',
+    lead: [
+      'Lindungi ban serep sekaligus rapikan tampilan belakang kendaraan dengan cover ban serep mobil berbahan kulit sintetis tebal dan jahitan ganda. Cover dibuat mengikuti ukuran ban kendaraan Anda agar terpasang lebih rapat dan rapi.',
+      'Tambahkan logo komunitas, nama pribadi, monogram, atau desain pilihan Anda tanpa biaya cetak tambahan. Mockup desain akan dikirim untuk diperiksa sebelum produksi.',
+    ],
+    heroCta: 'Pesan Cover Ban Serep via WhatsApp',
+    viewSizes: 'Lihat Pilihan Ukuran',
+    specsLabel: 'Keunggulan singkat',
     specs: [
-      { k: 'Ukuran', v: 'Kecil dan Besar' },
+      { k: 'Ukuran', v: 'Kecil & Besar' },
       { k: 'Bahan', v: 'Kulit sintetis tebal' },
-      { k: 'Jahitan', v: 'Ganda, dengan piping' },
-      { k: 'Cetak desain', v: 'Tanpa biaya' },
+      { k: 'Cetak logo', v: 'Gratis' },
+      { k: 'Ongkir Jawa & Bali', v: 'Gratis' },
     ],
-    collectionTitle: 'Satu produk, dua ukuran',
-    collectionLead: 'Ukuran Besar untuk ban berdiameter 80 cm ke atas atau velg R17–R20, ukuran Kecil untuk selebihnya. Di form pesanan Anda cukup memilih salah satunya.',
-    sizesLabel: 'Ukuran Kecil dan Besar · Hitam polos',
-    sizeTitle: 'Ukuran cover dihitung dari kode di dinding ban',
-    sizeLead: 'Kode seperti ini tertera di sisi setiap ban serep. Dari kode tersebut kami menghitung diameter ban, sehingga cover pas tanpa Anda perlu mengukur.',
-    sizeParts: [
-      { part: '265', text: 'Lebar tapak ban dalam milimeter.' },
-      { part: '70', text: 'Tinggi dinding ban, 70 persen dari lebarnya.' },
-      { part: 'R17', text: 'Diameter velg dalam inci.' },
+    sizesTitle: 'Pilih Ukuran Cover Ban Serep yang Sesuai dengan Mobil Anda',
+    sizesLead: 'Setiap ban serep memiliki diameter yang berbeda. Karena itu, ukuran cover perlu disesuaikan dengan ukuran ban kendaraan Anda.',
+    sizes: [
+      { title: 'Cover Ban Serep Ukuran Kecil', text: 'Untuk ban berdiameter di bawah 80 cm atau umumnya menggunakan velg R15–R16. Contoh kendaraan: Jimny, Katana, Escudo, Grand Vitara, Rush, dan Terios lama.' },
+      { title: 'Cover Ban Serep Ukuran Besar', text: 'Untuk ban berdiameter 80 cm ke atas atau umumnya menggunakan velg R17–R20. Contoh kendaraan: Wrangler, Defender, G-Class, FJ Cruiser, dan Prado.' },
     ],
-    sizeResult: 'Hasilnya: diameter ban sekitar 803 mm pada velg R17, sesuai untuk cover Ukuran Besar.',
-    sizeLink: 'Baca panduan lengkapnya',
-    detailsTitle: 'Detail pengerjaan',
+    sizesNote: 'Masih ragu menentukan ukuran? Kirim foto kode ukuran pada dinding ban serep melalui WhatsApp. Kami bantu memeriksa ukuran sebelum produksi.',
+    sizesCta: 'Cek Ukuran Cover Ban Saya',
+    sizesWa: 'Halo coverbanserep.id, saya ingin cek ukuran cover ban serep untuk mobil saya. Kode ban serep / tipe mobil saya: ',
+    sizeLink: 'Cara membaca ukuran ban',
+    productTitle: 'Cover Ban Serep Premium dengan Desain Custom',
+    productText: [
+      'Bukan sekadar penutup ban, cover ban serep premium membantu menjaga tampilan ban serep tetap rapi sekaligus memberikan sentuhan personal pada kendaraan Anda.',
+      'Dibuat dari kulit sintetis tebal dengan jahitan ganda, finishing piping, lapisan dalam untuk membantu melindungi velg, serta tali elastis dan pengunci di bagian belakang.',
+      'Pilih tampilan hitam polos atau tambahkan logo, monogram, nama, dan desain custom tanpa biaya cetak tambahan.',
+    ],
+    productCta: 'Lihat Detail Cover Ban Serep',
+    detailsTitle: 'Keunggulan Cover Ban Serep Premium Kami',
     details: [
-      { title: 'Pas dan tidak bergetar', text: 'Tali elastis dan pengunci di sisi belakang menjaga cover tetap rapat, baik di jalan tol maupun jalan rusak.' },
-      { title: 'Jahitan ganda dan piping', text: 'Sambungan dijahit dua baris dan tepinya diberi piping, sehingga bentuk cover tetap bulat dalam pemakaian jangka panjang.' },
-      { title: 'Lapisan pelindung velg', text: 'Bagian dalam cover dilapisi bahan lembut agar velg tidak tergores saat cover dipasang dan dilepas.' },
-      { title: 'Mockup sebelum cetak', text: 'Untuk cover dengan logo atau desain, Anda menyetujui mockup terlebih dahulu. Produksi dimulai setelah desain disetujui.' },
+      { title: 'Ukuran Disesuaikan dengan Ban Kendaraan', text: 'Cover dibuat mengikuti diameter ban serep Anda, bukan hanya mengandalkan ukuran universal. Kami membantu memeriksa ukuran sebelum produksi.' },
+      { title: 'Material Kulit Sintetis Tebal', text: 'Material membantu melindungi permukaan ban serep dari paparan sinar matahari, hujan, debu, dan cipratan lumpur.' },
+      { title: 'Jahitan Ganda dan Finishing Piping', text: 'Jahitan dua baris dan tepian piping memberikan hasil akhir yang terlihat lebih rapi.' },
+      { title: 'Cetak Logo dan Desain Tanpa Biaya Tambahan', text: 'Tambahkan logo klub mobil, monogram, nama pemilik, atau logo perusahaan. Mockup dikirim untuk diperiksa sebelum desain dicetak.' },
+      { title: 'Tali Elastis dan Pengunci', text: 'Tali elastis dan pengunci di bagian belakang membantu menjaga posisi cover tetap rapat pada ban.' },
     ],
-    flowTitle: 'Cara pesan',
-    flowLead: 'Seluruh pemesanan berlangsung melalui WhatsApp, dari penentuan ukuran hingga nomor resi.',
+    flowTitle: 'Pesan Cover Ban Serep dengan Mudah melalui WhatsApp',
+    flowLead: 'Pilih ukuran cover, lengkapi data pengiriman, lalu kirim pesanan melalui WhatsApp. Tim kami akan membantu memeriksa ukuran dan mengirimkan informasi pembayaran.',
     flow: [
-      { title: 'Pilih ukuran', text: 'Pilih Kecil atau Besar di form pesanan. Harganya langsung tampil bersama total pesanan.' },
-      { title: 'Lengkapi data', text: 'Isi nama dan alamat pengiriman, lalu kirim pesanan yang sudah tersusun lewat WhatsApp.' },
-      { title: 'Konfirmasi', text: 'Kami memeriksa ukuran dan mengirimkan rincian pembayaran. Pengiriman ke Jawa dan Bali bebas ongkir.' },
-      { title: 'Produksi dan pengiriman', text: 'Cover dijahit, diperiksa, dan dikemas. Nomor resi kami kirimkan lewat WhatsApp.' },
+      { title: 'Pilih ukuran cover', text: 'Tentukan Ukuran Kecil atau Ukuran Besar.' },
+      { title: 'Lengkapi data pengiriman', text: 'Isi nama penerima, nomor WhatsApp, dan alamat lengkap.' },
+      { title: 'Kirim pesanan', text: 'Website akan menyusun detail pesanan untuk dikirim melalui WhatsApp.' },
+      { title: 'Konfirmasi, produksi, dan pengiriman', text: 'Setelah pembayaran, cover diproduksi, diperiksa, lalu dikirim dengan nomor resi.' },
     ],
+    flowNote: 'Gratis ongkir berlaku untuk pengiriman ke wilayah Jawa dan Bali.',
+    flowCta: 'Pesan via WhatsApp',
     chatTime: '10.24',
     postsTitle: 'Panduan',
     allPosts: 'Semua artikel',
     faqTitle: 'Pertanyaan umum',
     faq: [
-      { tanya: 'Bagaimana cara memesan cover ban serep di coverbanserep.id?', jawab: 'Buka halaman produk, pilih ukuran Kecil atau Besar, tentukan jumlah, lalu isi data pengiriman. Setelah tombol pesan ditekan, WhatsApp terbuka dengan pesanan yang sudah lengkap dan siap dikirim.' },
-      { tanya: 'Di mana saya menemukan ukuran ban serep?', jawab: 'Di dinding samping ban, berupa kode seperti 265/70 R17. Ring R17 ke atas atau ban berdiameter 80 cm ke atas memakai Ukuran Besar. Bila ragu, kirimkan foto dinding ban lewat WhatsApp.' },
-      { tanya: 'Berapa harga cover ban serep?', jawab: 'Harga ditentukan oleh ukuran cover, Kecil atau Besar. Harga tampil di form pesanan pada halaman produk setelah Anda memilih ukuran, lengkap dengan total pesanan.' },
-      { tanya: 'Apakah ada ongkos kirim?', jawab: 'Pengiriman ke seluruh Jawa dan Bali bebas ongkos kirim. Untuk alamat di luar Jawa dan Bali, ongkos kirim kami informasikan lewat WhatsApp sebelum pembayaran.' },
-      { tanya: 'Apakah cover bisa dicetak dengan logo atau desain sendiri?', jawab: 'Bisa, tanpa biaya tambahan. Centang pilihan cetak desain di form pesanan, lalu kirimkan logo, monogram, atau ide desain lewat WhatsApp. Kami mengirim mockup terlebih dahulu dan cover dicetak setelah Anda menyetujuinya.' },
+      { tanya: 'Bagaimana cara mengetahui ukuran cover ban serep yang tepat?', jawab: 'Periksa kode ukuran pada dinding ban serep, misalnya 265/70 R17. Anda juga dapat mengirim foto kode tersebut melalui WhatsApp agar kami bantu memeriksa pilihan ukuran sebelum produksi.' },
+      { tanya: 'Apa perbedaan cover ban serep ukuran Kecil dan Besar?', jawab: 'Ukuran Kecil ditujukan untuk ban berdiameter di bawah 80 cm atau umumnya velg R15–R16. Ukuran Besar ditujukan untuk ban berdiameter 80 cm ke atas atau umumnya velg R17–R20. Diameter ban tetap perlu diperiksa untuk memastikan pilihan yang tepat.' },
+      { tanya: 'Berapa harga cover ban serep premium?', jawab: 'Harga cover ban serep premium adalah Rp 799.000 untuk Ukuran Kecil dan Rp 999.000 untuk Ukuran Besar.' },
+      { tanya: 'Apakah cover ban serep bisa dicetak dengan logo sendiri?', jawab: 'Bisa. Cover dapat ditambahkan logo komunitas, nama, monogram, atau desain pilihan Anda. Mockup akan dikirim untuk diperiksa sebelum produksi.' },
+      { tanya: 'Apakah cetak logo dikenakan biaya tambahan?', jawab: 'Tidak. Cetak logo atau desain custom tersedia tanpa biaya tambahan. Desain akan dibuatkan mockup untuk persetujuan sebelum dicetak.' },
+      { tanya: 'Apakah tersedia pengiriman ke luar Pulau Jawa?', jawab: 'Pengiriman tersedia ke seluruh Indonesia. Gratis ongkir berlaku untuk wilayah Jawa dan Bali. Biaya pengiriman ke wilayah lain akan diinformasikan saat konfirmasi pesanan.' },
     ],
+    ctaTitle: 'Buat Tampilan Belakang Mobil Anda Lebih Rapi dan Personal',
+    ctaText: 'Sedang mencari cover ban serep mobil yang ukurannya sesuai dan bisa dicetak dengan desain sendiri? Kirimkan tipe mobil serta kode ukuran ban serep Anda. Kami bantu memeriksa ukuran sebelum produksi.',
+    ctaLabel: 'Kirim Ukuran Ban via WhatsApp',
   },
   en: {
-    title: 'Premium Spare Tire Covers for SUVs and Jeeps | coverbanserep.id',
+    title: 'Premium Car Spare Tire Covers with Custom Logos | coverbanserep.id',
     description:
-      'Premium spare tire covers in thick synthetic leather, patterned to your tire size. Logo printing at no extra cost, free shipping to Java and Bali.',
-    h1: 'Premium spare tire covers for SUVs and jeeps',
-    lead: 'Our premium spare tire covers are made of thick synthetic leather with double stitching and patterned to your spare tire’s size code. Available in plain black, with your logo or design printed at no extra cost.',
-    viewCollection: 'View the product',
-    specsLabel: 'Specifications',
+      'Premium car spare tire covers for SUVs and Jeeps. Thick synthetic leather, sized to your tire, free logo printing and free shipping to Java & Bali.',
+    eyebrow: 'Premium & custom spare tire covers for SUVs and Jeeps',
+    h1: 'Premium Car Spare Tire Covers, Sized to Fit Your Tire',
+    lead: [
+      'Protect your spare and tidy up the back of your vehicle with car spare tire covers in thick synthetic leather with double stitching. Each cover is made to your tire’s size so it sits tighter and neater.',
+      'Add a club logo, your name, a monogram or a design of your choice at no extra printing cost. We send a design mockup for you to check before production.',
+    ],
+    heroCta: 'Order a Spare Tire Cover on WhatsApp',
+    viewSizes: 'See the Sizes',
+    specsLabel: 'At a glance',
     specs: [
-      { k: 'Sizes', v: 'Small and Large' },
+      { k: 'Sizes', v: 'Small & Large' },
       { k: 'Material', v: 'Thick synthetic leather' },
-      { k: 'Stitching', v: 'Double, with piping' },
-      { k: 'Printed design', v: 'No extra cost' },
+      { k: 'Logo printing', v: 'Free' },
+      { k: 'Shipping, Java & Bali', v: 'Free' },
     ],
-    collectionTitle: 'One product, two sizes',
-    collectionLead: 'The Large cover fits tires 80 cm across or more, or on R17–R20 rims; the Small cover fits the rest. In the order form you simply pick one.',
-    sizesLabel: 'Small and Large · Plain black',
-    sizeTitle: 'Your cover is sized from the code on the sidewall',
-    sizeLead: 'Every spare tire carries a code like this on its side. From it we work out the tire diameter, so the cover fits without you measuring anything.',
-    sizeParts: [
-      { part: '265', text: 'Tread width in millimetres.' },
-      { part: '70', text: 'Sidewall height, 70 percent of the width.' },
-      { part: 'R17', text: 'Rim diameter in inches.' },
+    sizesTitle: 'Choose the Spare Tire Cover Size That Fits Your Car',
+    sizesLead: 'Every spare tire has a different diameter, so the cover size needs to match your vehicle’s tire.',
+    sizes: [
+      { title: 'Small Spare Tire Cover', text: 'For tires under 80 cm across, usually on R15–R16 rims. Example vehicles: Jimny, Katana, Escudo, Grand Vitara, and older Rush and Terios.' },
+      { title: 'Large Spare Tire Cover', text: 'For tires 80 cm across or more, usually on R17–R20 rims. Example vehicles: Wrangler, Defender, G-Class, FJ Cruiser and Prado.' },
     ],
-    sizeResult: 'Result: a tire about 803 mm across on an R17 rim, which takes the Large cover.',
-    sizeLink: 'Read the full guide',
-    detailsTitle: 'How they are made',
+    sizesNote: 'Still unsure which size? Send a photo of the size code on your spare tire’s sidewall on WhatsApp. We help check the size before production.',
+    sizesCta: 'Check My Cover Size',
+    sizesWa: 'Hello coverbanserep.id, I would like to check the spare tire cover size for my car. My spare tire code / car model: ',
+    sizeLink: 'How to read your tire size',
+    productTitle: 'Premium Spare Tire Covers with Custom Designs',
+    productText: [
+      'More than a tire cover, a premium spare tire cover keeps your spare looking tidy and gives your vehicle a personal touch.',
+      'Made of thick synthetic leather with double stitching, piped edges, an inner lining that helps protect the rim, and an elastic strap and fastener at the back.',
+      'Choose plain black or add a logo, monogram, name or custom design at no extra printing cost.',
+    ],
+    productCta: 'View the Spare Tire Cover',
+    detailsTitle: 'Why Choose Our Premium Spare Tire Covers',
     details: [
-      { title: 'A snug fit, no rattle', text: 'An elastic strap and a fastener at the back keep the cover tight, on the highway and on broken roads alike.' },
-      { title: 'Double stitching and piping', text: 'Seams are sewn in two rows and the edge is piped, so the cover keeps its round shape over years of use.' },
-      { title: 'A lining that protects the rim', text: 'The inside is lined with a soft material, so the rim is not scratched when the cover goes on and off.' },
-      { title: 'A mockup before printing', text: 'For covers with a logo or design, you approve a mockup first. Production starts once the design is approved.' },
+      { title: 'Sized to Your Vehicle’s Tire', text: 'Each cover follows the diameter of your spare tire instead of relying on a one-size-fits-all cut. We help check the size before production.' },
+      { title: 'Thick Synthetic Leather', text: 'The material helps protect the spare from sun, rain, dust and mud spray.' },
+      { title: 'Double Stitching and Piped Edges', text: 'Two rows of stitching and a piped edge give a neater finish.' },
+      { title: 'Logo and Design Printing at No Extra Cost', text: 'Add a car club logo, monogram, owner’s name or company logo. We send a mockup for you to check before the design is printed.' },
+      { title: 'Elastic Strap and Fastener', text: 'An elastic strap and fastener at the back help keep the cover snug on the tire.' },
     ],
-    flowTitle: 'How to order',
-    flowLead: 'Ordering takes place entirely on WhatsApp, from sizing to the tracking number.',
+    flowTitle: 'Order Your Spare Tire Cover Easily on WhatsApp',
+    flowLead: 'Choose a cover size, add your delivery details, then send the order on WhatsApp. Our team checks the size and sends you the payment details.',
     flow: [
-      { title: 'Choose your size', text: 'Pick Small or Large in the order form. Its price appears straight away with the order total.' },
-      { title: 'Add your details', text: 'Enter your name and delivery address, then send the completed order on WhatsApp.' },
-      { title: 'Confirmation', text: 'We check the size and send the payment details. Delivery to Java and Bali is free.' },
-      { title: 'Made and shipped', text: 'Your cover is sewn, checked and packed, and we send the tracking number on WhatsApp.' },
+      { title: 'Choose the cover size', text: 'Pick Small or Large.' },
+      { title: 'Add delivery details', text: 'Enter the recipient’s name, WhatsApp number and full address.' },
+      { title: 'Send the order', text: 'The website writes up your order, ready to send on WhatsApp.' },
+      { title: 'Confirmation, production and delivery', text: 'After payment, your cover is made, checked and shipped with a tracking number.' },
     ],
+    flowNote: 'Free shipping applies to deliveries in Java and Bali.',
+    flowCta: 'Order on WhatsApp',
     chatTime: '10:24',
     postsTitle: 'Guides',
     allPosts: 'All articles',
     faqTitle: 'Frequently asked questions',
     faq: [
-      { tanya: 'How do I order a spare tire cover from coverbanserep.id?', jawab: 'Open the product page, pick the Small or Large size and the quantity, then fill in your delivery details. When you press the order button, WhatsApp opens with the complete order ready to send.' },
-      { tanya: 'Where do I find my spare tire size?', jawab: 'On the sidewall of the tire, as a code like 265/70 R17. R17 rims or larger, or tires 80 cm across or more, take the Large cover. If you are unsure, send a photo of the sidewall on WhatsApp.' },
-      { tanya: 'How much is a spare tire cover?', jawab: 'The price depends on the cover size, Small or Large. The price appears in the order form on the product page once you pick a size, together with the order total.' },
-      { tanya: 'Is shipping included?', jawab: 'Delivery anywhere in Java and Bali is free. For addresses outside Java and Bali, we confirm the shipping cost on WhatsApp before payment.' },
-      { tanya: 'Can the cover be printed with my own logo or design?', jawab: 'Yes, at no extra cost. Tick the print option in the order form, then send your logo, monogram or design idea on WhatsApp. We send a mockup first and print once you approve it.' },
+      { tanya: 'How do I find the right spare tire cover size?', jawab: 'Check the size code on your spare tire’s sidewall, for example 265/70 R17. You can also send a photo of the code on WhatsApp and we help check the size before production.' },
+      { tanya: 'What is the difference between the Small and Large covers?', jawab: 'The Small cover is for tires under 80 cm across, usually on R15–R16 rims. The Large cover is for tires 80 cm across or more, usually on R17–R20 rims. The tire diameter still needs checking to be sure of the right choice.' },
+      { tanya: 'How much is the premium spare tire cover?', jawab: 'The premium spare tire cover costs Rp 799.000 for the Small size and Rp 999.000 for the Large size.' },
+      { tanya: 'Can the spare tire cover be printed with my own logo?', jawab: 'Yes. The cover can carry a club logo, a name, a monogram or a design of your choice. We send a mockup for you to check before production.' },
+      { tanya: 'Is there an extra charge for logo printing?', jawab: 'No. Logo and custom design printing comes at no extra cost. We make a mockup of your design for approval before printing.' },
+      { tanya: 'Do you ship outside Java?', jawab: 'We ship anywhere in Indonesia. Shipping is free to Java and Bali. The cost for other regions is confirmed when we confirm your order.' },
     ],
+    ctaTitle: 'Make the Back of Your Car Neater and More Personal',
+    ctaText: 'Looking for a car spare tire cover that fits and can carry your own design? Send us your car model and spare tire size code. We help check the size before production.',
+    ctaLabel: 'Send My Tire Size on WhatsApp',
   },
 }[locale];
 
@@ -162,11 +197,14 @@ const demoMessage = waOrderText(locale, {
   <section class="panel relative overflow-hidden">
     <div class="container-site relative grid gap-6 pt-14 sm:pt-20 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-10 lg:pt-16 lg:pb-16">
       <div class="relative z-10">
-        <h1 class="wide text-[2.6rem] leading-[0.98] font-[800] tracking-[-0.035em] sm:text-7xl lg:text-[4.75rem]">{copy.h1}</h1>
-        <p class="mt-7 max-w-lg text-lg leading-relaxed text-panel-muted">{copy.lead}</p>
+        <p class="kicker text-xs tracking-[0.08em] uppercase sm:text-sm">{copy.eyebrow}</p>
+        <h1 class="wide mt-4 text-[2.3rem] leading-[1.0] font-[800] tracking-[-0.035em] sm:text-6xl lg:text-[3.6rem]">{copy.h1}</h1>
+        {copy.lead.map((para, i) => (
+          <p class:list={['max-w-xl text-lg leading-relaxed text-panel-muted', i === 0 ? 'mt-7' : 'mt-4']}>{para}</p>
+        ))}
         <div class="mt-9 flex flex-wrap gap-3">
-          <WaButton locale={locale} />
-          <a href="#produk" class="btn btn-ghost">{copy.viewCollection}</a>
+          <WaButton locale={locale} label={copy.heroCta} class="h-auto whitespace-normal" />
+          <a href="#ukuran" class="btn btn-ghost">{copy.viewSizes}</a>
         </div>
       </div>
       <div class="relative mx-auto -mb-24 w-[110%] max-w-xl sm:-mb-32 lg:-my-6 lg:mr-[-7rem] lg:ml-0 lg:w-auto lg:max-w-none">
@@ -196,10 +234,23 @@ const demoMessage = waOrderText(locale, {
     <div class="tread" aria-hidden="true"></div>
   </section>
 
-  <!-- Products -->
+  <!-- Sizes and prices -->
+  <PilihanUkuran
+    locale={locale}
+    id="ukuran"
+    title={copy.sizesTitle}
+    lead={copy.sizesLead}
+    sizes={copy.sizes.map((s, i) => ({ ...s, harga: demo.data.varian[i]!.harga }))}
+    note={copy.sizesNote}
+    ctaLabel={copy.sizesCta}
+    ctaHref={waUrl(copy.sizesWa)}
+    link={sizePost && { href: blogPath(postSlug(sizePost), locale), label: copy.sizeLink }}
+  />
+
+  <!-- Product -->
   <section id="produk" aria-labelledby="produk-title" class="scroll-mt-20">
     <div class="container-site py-20 sm:py-28">
-      <SectionHeading id="produk-title" title={copy.collectionTitle} lead={copy.collectionLead} />
+      <SectionHeading id="produk-title" title={copy.productTitle} />
       <ul class="mt-12 grid gap-6">
         {produk.map((p) => (
           <li class="card group relative flex flex-col overflow-hidden lg:flex-row">
@@ -216,11 +267,10 @@ const demoMessage = waOrderText(locale, {
               <h3 class="text-[1.75rem] leading-tight sm:text-[2rem]">
                 <a href={productPath(p.data.slug, locale)} class="after:absolute after:inset-0 after:content-['']">{p.data.nama}</a>
               </h3>
-              <p class="mt-3 leading-relaxed text-muted">{p.data.ringkasan}</p>
+              {copy.productText.map((para) => <p class="mt-3 leading-relaxed text-muted">{para}</p>)}
               <span class="min-h-6 flex-1" aria-hidden="true"></span>
-              <div class="flex flex-wrap items-end justify-between gap-4 border-t border-border pt-5">
-                <p class="text-sm font-semibold">{copy.sizesLabel}</p>
-                <span class="btn btn-primary pointer-events-none" aria-hidden="true">{d.buttons.readMore}</span>
+              <div class="border-t border-border pt-5">
+                <span class="btn btn-primary pointer-events-none" aria-hidden="true">{copy.productCta}</span>
               </div>
             </div>
           </li>
@@ -229,44 +279,18 @@ const demoMessage = waOrderText(locale, {
     </div>
   </section>
 
-  <!-- Reading the size code -->
-  <section aria-labelledby="ukuran-title" class="panel">
-    <div class="tread" aria-hidden="true"></div>
-    <div class="container-site grid gap-12 py-20 sm:py-24 lg:grid-cols-[1fr_1.25fr] lg:items-center">
-      <div>
-        <h2 id="ukuran-title" class="text-[2rem] leading-[1.08] sm:text-[2.75rem]">{copy.sizeTitle}</h2>
-        <p class="mt-5 text-lg leading-relaxed text-panel-muted">{copy.sizeLead}</p>
-        {sizePost && <a href={blogPath(postSlug(sizePost), locale)} class="link mt-7 inline-block">{copy.sizeLink}</a>}
-      </div>
-      <div>
-        <p class="wide text-[2.9rem] leading-none font-[800] min-[400px]:text-[3.4rem] tracking-[-0.03em] whitespace-nowrap sm:text-[5.5rem] lg:text-[6rem]" aria-hidden="true">
-          {copy.sizeParts.map((sp, i) => <><span class="border-b-4 border-accent pb-1">{sp.part}</span>{i === 0 ? '/' : i === 1 ? ' ' : ''}</>)}
-        </p>
-        <dl class="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-3">
-          {copy.sizeParts.map((sp) => (
-            <div class="border-t border-panel-border pt-4">
-              <dt class="price text-xl text-accent-text">{sp.part}</dt>
-              <dd class="mt-1.5 text-[0.9375rem] leading-relaxed text-panel-muted">{sp.text}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="mt-8 text-[0.9375rem] font-semibold">{copy.sizeResult}</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Details -->
-  <section aria-labelledby="detail-title">
+  <!-- Benefits -->
+  <section aria-labelledby="detail-title" class="border-t border-border">
     <div class="container-site grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
       <SectionHeading id="detail-title" title={copy.detailsTitle} />
-      <dl class="grid gap-x-12 sm:grid-cols-2">
+      <div class="grid gap-x-12 sm:grid-cols-2">
         {copy.details.map((w) => (
           <div class="border-t border-border py-7">
-            <dt class="text-xl font-bold [font-stretch:112%]">{w.title}</dt>
-            <dd class="mt-3 leading-relaxed text-muted">{w.text}</dd>
+            <h3 class="text-xl font-bold [font-stretch:112%]">{w.title}</h3>
+            <p class="mt-3 leading-relaxed text-muted">{w.text}</p>
           </div>
         ))}
-      </dl>
+      </div>
     </div>
   </section>
 
@@ -284,6 +308,8 @@ const demoMessage = waOrderText(locale, {
             </li>
           ))}
         </ol>
+        <p class="mt-6 font-semibold">{copy.flowNote}</p>
+        <WaButton locale={locale} label={copy.flowCta} class="mt-7" />
       </div>
       <figure class="rounded-(--radius-card) bg-surface-2 p-4 sm:p-6 lg:mt-24" aria-hidden="true">
         <div class="flex items-center gap-3 rounded-[3px] bg-[#0e1012] px-4 py-3 text-[#eef0f2]">
@@ -320,6 +346,6 @@ const demoMessage = waOrderText(locale, {
   </section>
 
   <div class="container-site pb-20 sm:pb-28">
-    <Cta locale={locale} />
+    <Cta locale={locale} title={copy.ctaTitle} text={copy.ctaText} label={copy.ctaLabel} href={waUrl(copy.sizesWa)} />
   </div>
 </BaseLayout>

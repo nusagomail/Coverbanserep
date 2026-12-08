@@ -1,12 +1,38 @@
 ---
-# TODO-KONFIRMASI: material and print method are examples; to be checked by the owner. Prices (Small Rp 799,000, Large Rp 999,000, shown only in the order form), plain black, free print design, free shipping to Java & Bali and no camera cut-out are confirmed by the owner.
+# TODO-KONFIRMASI: material and print method are examples; to be checked by the owner. Prices (Small Rp 799,000, Large Rp 999,000), plain black, free print design, free shipping to Java & Bali and no camera cut-out are confirmed by the owner.
 kunci: spare-tire-cover
 slug: spare-tire-cover
 nama: Premium Spare Tire Cover
 namaAlternatif: Cover Ban Serep Premium
+judul: Buy a Premium Car Spare Tire Cover That Fits, with Your Own Logo
+kicker: Premium car spare tire cover | Free custom logo
+pembuka: 
+  - Smarten up and protect your spare with a premium car spare tire cover in thick synthetic leather. Made to your tire’s diameter, with double stitching, piped edges, and an elastic strap and fastener so it sits tighter.
+  - Made for SUVs and Jeeps with a rear-door spare. Add a club logo, a name, a monogram or your own design at no extra printing cost.
+spesifikasi: 
+  - k: Material
+    v: Thick synthetic leather
+  - k: Base colour
+    v: Black
+  - k: Stitching
+    v: Double stitching
+  - k: Finish
+    v: Piped edges
+  - k: Inner lining
+    v: Lining that helps protect the rim
+  - k: Fastening
+    v: Elastic strap and fastener
+  - k: Design
+    v: Plain or custom print
+  - k: Minimum order
+    v: 1 unit
+  - k: Delivery
+    v: Anywhere in Indonesia
+  - k: Free shipping
+    v: Java and Bali
 urutan: 1
-ringkasan: A premium spare tire cover in thick synthetic leather with double stitching, patterned to the spare wheel of your SUV or jeep. Available in plain black, with your logo, monogram or club name printed at no extra cost.
-deskripsiMeta: Premium spare tire cover in thick black synthetic leather, in Small and Large. Logo printing at no extra cost, free shipping to Java and Bali.
+ringkasan: A premium spare tire cover for SUVs and jeeps with a rear-door spare. Double-stitched thick synthetic leather shields the tire from sun, rain and mud, and the pattern follows your tire size so it sits tight. Plain black, or with a logo, monogram or club name we print for free.
+deskripsiMeta: Order a premium car spare tire cover in thick synthetic leather. Small and Large, free custom logo printing, double stitching, free shipping to Java & Bali.
 gambar:
   - src: ../../../assets/produk/spare-tire-cover/cover-ban-serep-premium-hitam.jpg
     alt: Plain black premium spare tire cover in synthetic leather with double stitching and piping
@@ -51,30 +77,52 @@ infoPesanan:
   - Your design or logo file if you want it printed (high-resolution PNG, PDF or AI)
   - Full delivery address
 faq:
-  - tanya: How do you make sure the premium spare tire cover fits my tire?
-    jawab: Check the code on the spare tire's sidewall, for example 265/70 R17. R17 rims or larger, or tires 80 cm across or more, take the Large cover; the rest take the Small cover. If unsure, write your car in the order notes and we confirm the size before production.
+  - tanya: What is a car spare tire cover?
+    jawab: A car spare tire cover goes over the spare wheel, usually at the back of the vehicle. It helps protect the tire from the weather, dust and mud spray, and makes the back of the car look tidier.
+  - tanya: What does a spare tire cover do?
+    jawab: A spare tire cover helps protect the spare from sun, rain, dust and mud spray. It can also give the back of your vehicle a neater, more personal look.
+  - tanya: Does the spare tire cover fit every car?
+    jawab: This product is made for SUVs and Jeeps with the spare on the rear door. To be sure it fits, send your car’s make and model and the spare tire size code on WhatsApp.
+  - tanya: How do I find the right spare tire cover size?
+    jawab: Check the size code on your spare tire’s sidewall, for example 265/70 R17. You can also send a photo of the code on WhatsApp and we help check the size before production.
+  - tanya: What is the difference between the Small and Large covers?
+    jawab: The Small cover is for tires under 80 cm across, usually on R15–R16 rims. The Large cover is for tires 80 cm across or more, usually on R17–R20 rims. The tire diameter still needs checking to be sure of the right choice.
   - tanya: How much is the premium spare tire cover?
-    jawab: The price depends on the cover size, Small or Large. Large is for tires 80 cm across or more, or on R17–R20 rims; Small fits the rest. The price and order total appear in the order form once the size is chosen, and include printing. Delivery to Java and Bali is free.
-  - tanya: Can the cover be printed with my own logo or design?
-    jawab: Yes, at no extra cost. Tick the print option in the order form, then send your logo, monogram or design idea on WhatsApp. We send a mockup first and print once you approve it. We only print designs you own or have permission to use.
-  - tanya: What files do you need for a printed design?
-    jawab: High-resolution files give the best result, such as a PNG of at least 2000 pixels, a PDF, or a vector file (AI/SVG). If you only have an idea or a sketch, send it anyway; we help prepare it as a print-ready design.
+    jawab: The premium spare tire cover costs Rp 799.000 for the Small size and Rp 999.000 for the Large size.
+  - tanya: Can the spare tire cover be printed with my own logo?
+    jawab: Yes. The cover can carry a club logo, a name, a monogram or a design of your choice. We send a mockup for you to check before production.
+  - tanya: Is there an extra charge for logo printing?
+    jawab: No. Logo and custom design printing comes at no extra cost. We make a mockup of your design for approval before printing.
+  - tanya: Can I order a single spare tire cover?
+    jawab: Yes. Orders start from 1 unit.
+  - tanya: Do you ship outside Java?
+    jawab: We ship anywhere in Indonesia. Shipping is free to Java and Bali. The cost for other regions is confirmed when we confirm your order.
   - tanya: How do I care for a synthetic leather spare tire cover?
-    jawab: Wipe it with a damp cloth and mild soap, then let it dry. Avoid harsh solvents and stiff brushes to keep the surface in good condition.
+    jawab: Wipe dust and dirt off the surface with a soft cloth. For mud or stuck-on dirt, clean gently and avoid harsh cleaners that can damage the surface or the print.
 ---
 
-## Made to your tire's size
+## A Car Spare Tire Cover for Protection and a Neater Look
 
-Generic spare tire covers are often too loose or too tight, so they flap at speed and sag quickly. Our premium spare tire cover is patterned to your tire's diameter, so the face sits flat and the sides wrap snugly.
+A spare tire at the back of the vehicle is exposed to the weather and the road. A spare tire cover helps protect the tire from sun, rain, dust and mud spray.
 
-## Built for the road
+Our premium spare tire cover is made to your vehicle’s tire diameter. As well as extra protection, it helps the back of your car look cleaner and neater.
 
-Thick synthetic leather stands up to sun, rain, dust and mud spray. Double stitching and piped edges keep the cover's shape crisp, even after time on off-road tracks.
+### Sized to the Tire Diameter
 
-## Printed designs at no extra cost
+The cover size is checked against your spare tire’s code or diameter so it is neither too loose nor too tight.
 
-An owner's monogram, a club crest or a company logo can be printed on the plain black cover at no extra cost. You review the position, size and colours on a mockup first, and the cover is printed once the design is approved.
+### Thick Synthetic Leather
 
-## How to order
+The textured surface is easy to clean and suits everyday driving as well as vehicles that go off-road.
 
-Pick the Small or Large size in the order form; its price appears straight away. Set the quantity, add your delivery details and press the order button. WhatsApp opens with the complete order, and we reply with a confirmation and the payment details. Delivery to Java and Bali is free.
+### Double Stitching and Piping
+
+Two rows of stitching and a finished edge help give the cover a neat shape.
+
+### Inner Lining That Helps Protect the Rim
+
+The inside of the cover is lined with a soft material to help reduce the risk of scratching the rim when the cover goes on and off.
+
+### Elastic Strap and Fastener
+
+An elastic strap and fastener at the back help keep the cover in place on the tire.

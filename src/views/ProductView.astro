@@ -12,6 +12,10 @@ import ProductCard from '../components/ProductCard.astro';
 import PostCard from '../components/PostCard.astro';
 import OrderBox from '../components/OrderBox.astro';
 import WaButton from '../components/WaButton.astro';
+import PilihanUkuran from '../components/PilihanUkuran.astro';
+import Img from '../components/Img.astro';
+import { waUrl } from '../lib/whatsapp';
+import { rupiah } from '../lib/format';
 import { t, type Locale } from '../i18n/ui';
 import { pagePath, productPath } from '../i18n/routes';
 import { getPosts, getProdukByKey, produkAlternates, type ProdukEntry } from '../lib/content';
@@ -27,28 +31,82 @@ const { Content } = await render(entry);
 
 const copy = {
   id: {
-    title: `Jual ${data.nama} untuk SUV dan Jip | coverbanserep.id`,
+    title: 'Jual Cover Ban Serep Mobil Premium Custom Logo | coverbanserep.id',
     ask: (p: string) => `Tanya ${p} via WhatsApp`,
-    facts: ['Dipola sesuai kode ukuran ban Anda', 'Hitam polos, cetak desain tanpa biaya tambahan', 'Gratis ongkir ke seluruh Jawa dan Bali'],
-    prepareNote: 'Informasi berikut membantu kami memastikan ukuran cover sebelum produksi.',
-    order: [
-      { title: 'Pilih ukuran', text: 'Pilih Kecil atau Besar di form pesanan; harganya langsung tampil.' },
-      { title: 'Lengkapi data', text: 'Isi nama dan alamat pengiriman, lalu tekan tombol pesan.' },
-      { title: 'Kirim pesanan', text: 'WhatsApp terbuka dengan pesanan yang sudah lengkap. Tekan kirim, dan kami kirimkan rincian pembayaran.' },
-      { title: 'Produksi dan pengiriman', text: 'Setelah pembayaran, cover dijahit, diperiksa, dan dikirim dengan nomor resi.' },
+    facts: ['Gratis cetak logo dan desain custom', 'Gratis ongkir ke Jawa dan Bali'],
+    specTitle: 'Spesifikasi Cover Ban Serep Premium',
+    specHead: ['Detail', 'Spesifikasi'],
+    customTitle: 'Cover Ban Serep Custom Logo Tanpa Biaya Tambahan',
+    customText: [
+      'Ingin cover ban serep dengan identitas sendiri? Tambahkan logo komunitas otomotif, lambang klub mobil, monogram, nama pribadi, atau logo perusahaan.',
+      'Cetak logo dan desain tidak dikenakan biaya tambahan. Kirimkan file desain melalui WhatsApp, lalu kami siapkan mockup untuk Anda periksa. Produksi dimulai setelah desain disetujui.',
     ],
+    customListTitle: 'Pilihan Desain Custom',
+    customList: ['Logo komunitas atau klub mobil.', 'Nama pemilik dan monogram.', 'Logo perusahaan atau armada kendaraan.', 'Tulisan atau desain pribadi.'],
+    customCta: 'Konsultasikan Desain Custom Saya',
+    customWa: (p: string) => `Halo coverbanserep.id, saya ingin konsultasi desain custom untuk *${p}*.`,
+    sizesTitle: 'Cara Memilih Ukuran Cover Ban Serep Mobil',
+    sizesLead: 'Agar cover terpasang dengan tepat, tersedia dua pilihan ukuran berdasarkan diameter ban.',
+    sizes: [
+      { title: 'Ukuran Kecil', text: 'Untuk ban berdiameter di bawah 80 cm atau umumnya velg R15–R16. Contoh kendaraan: Jimny, Katana, Escudo, Grand Vitara, Rush, dan Terios lama.' },
+      { title: 'Ukuran Besar', text: 'Untuk ban berdiameter 80 cm ke atas atau umumnya velg R17–R20. Contoh kendaraan: Wrangler, Defender, G-Class, FJ Cruiser, dan Prado.' },
+    ],
+    sizesNote: 'Ukuran velg bukan satu-satunya penentu diameter keseluruhan ban. Jika masih ragu, kirim kode ukuran ban serep, misalnya 265/70 R17, atau foto dinding ban melalui WhatsApp. Kami bantu memeriksa ukuran sebelum produksi.',
+    sizesCta: 'Cek Ukuran Ban via WhatsApp',
+    sizesWa: 'Halo coverbanserep.id, saya ingin cek ukuran cover ban serep untuk mobil saya. Kode ban serep / tipe mobil saya: ',
+    orderTitle: 'Cara Pesan Cover Ban Serep Premium',
+    orderLead: 'Pemesanan dapat dilakukan melalui form di website dan dilanjutkan melalui WhatsApp.',
+    order: [
+      'Pilih ukuran cover Kecil atau Besar.',
+      'Tentukan jumlah pesanan.',
+      'Isi nama penerima, nomor HP/WhatsApp, dan alamat pengiriman.',
+      'Klik tombol Kirim Pesanan via WhatsApp.',
+      'Tim kami memeriksa ukuran dan mengirimkan informasi pembayaran.',
+      'Setelah pembayaran, cover diproduksi, diperiksa, dan dikirim dengan nomor resi.',
+    ],
+    orderNote: 'Pemesanan tersedia mulai 1 unit. Gratis ongkir berlaku untuk pengiriman ke Jawa dan Bali.',
+    ctaTitle: 'Pesan Cover Ban Serep yang Pas untuk Mobil Anda',
+    ctaText: 'Jangan menebak ukuran cover ban serep. Kirimkan merek, tipe kendaraan, dan kode ukuran ban kepada kami. Tim kami akan membantu memeriksa ukuran sebelum cover masuk proses produksi.',
+    ctaLabel: 'Kirim Ukuran Ban via WhatsApp',
   },
   en: {
-    title: `${data.nama} for SUVs and Jeeps | coverbanserep.id`,
+    title: 'Buy a Premium Car Spare Tire Cover with a Custom Logo | coverbanserep.id',
     ask: (p: string) => `Ask about the ${p} on WhatsApp`,
-    facts: ['Patterned to your tire size code', 'Plain black, printed design at no extra cost', 'Free shipping anywhere in Java and Bali'],
-    prepareNote: 'These details help us confirm the cover size before production.',
-    order: [
-      { title: 'Choose your size', text: 'Pick Small or Large in the order form; its price appears straight away.' },
-      { title: 'Add your details', text: 'Enter your name and delivery address, then press the order button.' },
-      { title: 'Send the order', text: 'WhatsApp opens with the complete order. Press send, and we reply with the payment details.' },
-      { title: 'Made and shipped', text: 'After payment, your cover is sewn, checked and shipped with a tracking number.' },
+    facts: ['Free logo and custom design printing', 'Free shipping to Java and Bali'],
+    specTitle: 'Premium Spare Tire Cover Specifications',
+    specHead: ['Detail', 'Specification'],
+    customTitle: 'Custom Logo Spare Tire Covers at No Extra Cost',
+    customText: [
+      'Want a spare tire cover with your own identity? Add an automotive community logo, a car club crest, a monogram, your name or a company logo.',
+      'Logo and design printing comes at no extra cost. Send your design file on WhatsApp and we prepare a mockup for you to check. Production starts once the design is approved.',
     ],
+    customListTitle: 'Custom Design Options',
+    customList: ['Community or car club logos.', 'Owner names and monograms.', 'Company or fleet logos.', 'Your own lettering or design.'],
+    customCta: 'Discuss My Custom Design',
+    customWa: (p: string) => `Hello coverbanserep.id, I would like to discuss a custom design for the *${p}*.`,
+    sizesTitle: 'How to Choose Your Car Spare Tire Cover Size',
+    sizesLead: 'To make sure the cover fits properly, there are two sizes based on the tire diameter.',
+    sizes: [
+      { title: 'Small', text: 'For tires under 80 cm across, usually on R15–R16 rims. Example vehicles: Jimny, Katana, Escudo, Grand Vitara, and older Rush and Terios.' },
+      { title: 'Large', text: 'For tires 80 cm across or more, usually on R17–R20 rims. Example vehicles: Wrangler, Defender, G-Class, FJ Cruiser and Prado.' },
+    ],
+    sizesNote: 'The rim size is not the only thing that sets a tire’s overall diameter. If you are unsure, send your spare tire size code, for example 265/70 R17, or a photo of the sidewall on WhatsApp. We help check the size before production.',
+    sizesCta: 'Check My Tire Size on WhatsApp',
+    sizesWa: 'Hello coverbanserep.id, I would like to check the spare tire cover size for my car. My spare tire code / car model: ',
+    orderTitle: 'How to Order the Premium Spare Tire Cover',
+    orderLead: 'Order through the form on the website, then continue on WhatsApp.',
+    order: [
+      'Choose the Small or Large cover.',
+      'Set the quantity.',
+      'Enter the recipient’s name, phone/WhatsApp number and delivery address.',
+      'Click the Send order on WhatsApp button.',
+      'Our team checks the size and sends the payment details.',
+      'After payment, your cover is made, checked and shipped with a tracking number.',
+    ],
+    orderNote: 'Orders start from 1 unit. Shipping is free to Java and Bali.',
+    ctaTitle: 'Order a Spare Tire Cover That Fits Your Car',
+    ctaText: 'Don’t guess your spare tire cover size. Send us your car’s make and model and the tire size code. Our team helps check the size before your cover goes into production.',
+    ctaLabel: 'Send My Tire Size on WhatsApp',
   },
 }[locale];
 
@@ -75,6 +133,7 @@ const jsonld = [
     path,
     gambar: data.gambar.map((g) => g.src.src),
     locale,
+    harga: data.varian.map((v) => ({ nama: v.nama, harga: v.harga })),
   }),
   breadcrumbJsonLd(site, crumbs),
   faqJsonLd(data.faq),
@@ -99,10 +158,15 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
           <Gallery images={data.gambar} priority />
         </div>
         <div>
-          <p class="kicker">{data.namaAlternatif}</p>
-          <h1 class="wide mt-2 text-[2.4rem] leading-[1.02] font-[800] tracking-[-0.03em] sm:text-[3.5rem]">{data.nama}</h1>
-          <p class="mt-6 text-lg leading-relaxed text-muted">{data.ringkasan}</p>
+          <p class="kicker text-xs tracking-[0.08em] uppercase sm:text-sm">{data.kicker}</p>
+          <h1 class="wide mt-3 text-[2.1rem] leading-[1.04] font-[800] tracking-[-0.03em] sm:text-[2.75rem]">{data.judul}</h1>
+          {data.pembuka.map((para, i) => (
+            <p class:list={['text-lg leading-relaxed text-muted', i === 0 ? 'mt-6' : 'mt-4']}>{para}</p>
+          ))}
           <ul class="mt-7 grid gap-2 border-t border-border pt-6 text-[0.9375rem]">
+            {data.varian.map((v) => (
+              <li class="flex items-center gap-3"><span class="h-px w-5 bg-accent" aria-hidden="true"></span><span>{v.nama}: <strong class="price">{rupiah(v.harga)}</strong></span></li>
+            ))}
             {copy.facts.map((f) => (
               <li class="flex items-center gap-3"><span class="h-px w-5 bg-accent" aria-hidden="true"></span>{f}</li>
             ))}
@@ -117,51 +181,74 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
   </section>
 
   <div class="container-site grid gap-20 pb-20 sm:gap-28 sm:pb-28 [&>*]:min-w-0">
-    <div class="grid gap-x-16 gap-y-14 border-t border-border pt-16 sm:pt-20 lg:grid-cols-2">
-      <section aria-labelledby="fitur">
-        <h2 id="fitur" class={h2}>{d.product.features}</h2>
-        <ul class="mt-8 border-t border-border">
-          {data.fitur.map((a) => (
-            <li class="flex gap-4 border-b border-border py-4 leading-relaxed"><span class="mt-[0.8rem] h-px w-4 shrink-0 bg-accent" aria-hidden="true"></span><span>{a}</span></li>
-          ))}
-        </ul>
+    <div class="grid gap-x-16 gap-y-14 border-t border-border pt-16 sm:pt-20 lg:grid-cols-[1fr_1.25fr]">
+      <section aria-labelledby="spesifikasi" class="lg:sticky lg:top-28 lg:self-start">
+        <h2 id="spesifikasi" class={h2}>{copy.specTitle}</h2>
+        <table class="mt-8 w-full border-t border-border text-left text-[0.9375rem]">
+          <thead class="sr-only"><tr><th scope="col">{copy.specHead[0]}</th><th scope="col">{copy.specHead[1]}</th></tr></thead>
+          <tbody>
+            {data.spesifikasi.map((r) => (
+              <tr class="border-b border-border">
+                <th scope="row" class="w-[42%] py-3.5 pr-4 align-top font-normal text-muted">{r.k}</th>
+                <td class="py-3.5 align-top font-semibold">{r.v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
-
-      <section aria-labelledby="kegunaan">
-        <h2 id="kegunaan" class={h2}>{d.product.uses}</h2>
-        <ul class="mt-8 border-t border-border">
-          {data.aplikasi.map((a) => (
-            <li class="flex gap-4 border-b border-border py-4 leading-relaxed"><span class="mt-[0.8rem] h-px w-4 shrink-0 bg-accent" aria-hidden="true"></span><span>{a}</span></li>
-          ))}
-        </ul>
-      </section>
-    </div>
-
-    <div class="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
       <div class="prose-mc"><Content /></div>
-      <aside aria-labelledby="siapkan" class="panel self-start rounded-(--radius-card) p-8">
-        <h2 id="siapkan" class="text-2xl leading-tight">{d.product.prepare}</h2>
-        <p class="mt-3 text-sm leading-relaxed text-panel-muted">{copy.prepareNote}</p>
-        <ul class="mt-6 border-t border-panel-border text-sm">
-          {data.infoPesanan.map((a) => (
-            <li class="border-b border-panel-border py-3 leading-relaxed">{a}</li>
+    </div>
+  </div>
+
+  <section aria-labelledby="custom" class="border-t border-border bg-surface">
+    <div class="container-site grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <div>
+        <h2 id="custom" class={h2}>{copy.customTitle}</h2>
+        {copy.customText.map((para) => <p class="mt-5 text-lg leading-relaxed text-muted">{para}</p>)}
+        <h3 class="mt-9 text-xl">{copy.customListTitle}</h3>
+        <ul class="mt-4 border-t border-border">
+          {copy.customList.map((a) => (
+            <li class="flex gap-4 border-b border-border py-3.5 leading-relaxed"><span class="mt-[0.8rem] h-px w-4 shrink-0 bg-accent" aria-hidden="true"></span><span>{a}</span></li>
           ))}
         </ul>
-        <WaButton locale={locale} productName={productName} variant="primary" class="mt-7 w-full" />
-      </aside>
+        <WaButton locale={locale} label={copy.customCta} href={waUrl(copy.customWa(productName))} class="mt-8 h-auto whitespace-normal" />
+      </div>
+      {data.gambar[5] && (
+        <Img
+          src={data.gambar[5].src}
+          alt={data.gambar[5].alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 36rem, 100vw"
+          class="aspect-[4/3] w-full rounded-(--radius-card) object-cover"
+        />
+      )}
     </div>
+  </section>
 
+  <PilihanUkuran
+    locale={locale}
+    id="ukuran"
+    title={copy.sizesTitle}
+    lead={copy.sizesLead}
+    sizes={copy.sizes.map((s, i) => ({ ...s, harga: data.varian[i]!.harga }))}
+    note={copy.sizesNote}
+    ctaLabel={copy.sizesCta}
+    ctaHref={waUrl(copy.sizesWa)}
+  />
+
+  <div class="container-site grid gap-20 py-20 sm:gap-28 sm:py-28 [&>*]:min-w-0">
     <section aria-labelledby="alur">
-      <h2 id="alur" class={h2}>{d.product.orderFlow}</h2>
-      <ol class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+      <h2 id="alur" class={h2}>{copy.orderTitle}</h2>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{copy.orderLead}</p>
+      <ol class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {copy.order.map((s, i) => (
           <li class="border-t border-border py-6">
             <span class="price text-lg text-accent-text" aria-hidden="true">{i + 1}</span>
-            <h3 class="mt-1 text-xl">{s.title}</h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
+            <p class="mt-1 leading-relaxed">{s}</p>
           </li>
         ))}
       </ol>
+      <p class="mt-4 font-semibold">{copy.orderNote}</p>
     </section>
 
     {data.youtube && (
@@ -196,6 +283,6 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
       </section>
     )}
 
-    <Cta locale={locale} productName={productName} />
+    <Cta locale={locale} productName={productName} title={copy.ctaTitle} text={copy.ctaText} label={copy.ctaLabel} href={waUrl(copy.sizesWa)} />
   </div>
 </BaseLayout>

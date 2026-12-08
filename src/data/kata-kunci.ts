@@ -18,8 +18,8 @@ type PerBahasa = Record<Locale, KataKunci>;
 
 export const kataKunciHalaman: Record<'home' | 'products' | 'about' | 'contact' | 'blog', PerBahasa> = {
   home: {
-    id: { utama: 'cover ban serep premium', pendukung: ['custom print cover ban serep', 'sarung ban serep', 'cover ban serep SUV'] },
-    en: { utama: 'premium spare tire covers', pendukung: ['custom printed spare tire cover', 'spare wheel cover'] },
+    id: { utama: 'cover ban serep mobil', pendukung: ['jual cover ban serep', 'sarung ban serep mobil', 'cover ban serep SUV'] },
+    en: { utama: 'car spare tire covers', pendukung: ['buy a spare tire cover', 'spare wheel cover', 'SUV spare tire cover'] },
   },
   products: {
     id: { utama: 'koleksi cover ban serep', pendukung: ['harga cover ban serep', 'cover ban serep custom'] },
@@ -41,8 +41,8 @@ export const kataKunciHalaman: Record<'home' | 'products' | 'about' | 'contact' 
 
 export const kataKunciProduk: Record<ProdukKey, PerBahasa> = {
   'spare-tire-cover': {
-    id: { utama: 'cover ban serep premium', pendukung: ['sarung ban serep', 'cover ban serep custom', 'cover ban serep logo'] },
-    en: { utama: 'premium spare tire cover', pendukung: ['spare wheel cover', 'custom spare tire cover', 'logo spare tire cover'] },
+    id: { utama: 'cover ban serep mobil premium', pendukung: ['jual cover ban serep premium', 'cover ban serep custom', 'cover ban serep custom logo', 'cover ban serep Jeep'] },
+    en: { utama: 'premium car spare tire cover', pendukung: ['custom spare tire cover', 'custom logo spare tire cover', 'Jeep spare tire cover'] },
   },
 };
 

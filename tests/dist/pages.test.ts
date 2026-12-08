@@ -119,8 +119,8 @@ describe('pages', () => {
   it('product pages have a WhatsApp link naming the product', () => {
     for (const f of productFiles) {
       const doc = loadHtml(f);
-      const h1 = doc.querySelector('h1')!.text.trim();
-      const name = h1;
+      // The product's name is the last breadcrumb; the h1 is a longer sales heading.
+      const name = doc.querySelector('nav [aria-current="page"]')!.text.trim();
       expect(name.length, f).toBeGreaterThan(3);
       const links = doc.querySelectorAll(WA);
       const naming = links.filter(
@@ -169,13 +169,15 @@ describe('pages', () => {
     }
   });
 
-  it('prices appear only in the product order form, which builds a WhatsApp order link', () => {
+  it('prices show on the home and product pages only, and the order form builds a WhatsApp order link', () => {
     const price = /Rp \d{1,3}(?:\.\d{3})+/;
-    // No page shows a price outside the order form, and meta descriptions carry none either.
+    const withPrices = new Set(['index.html', 'en/index.html', ...productFiles]);
     for (const f of listHtml()) {
       const doc = loadHtml(f);
       for (const box of doc.querySelectorAll('[data-order]')) box.remove();
-      expect(doc.querySelector('main')?.text ?? '', f).not.toMatch(price);
+      const main = doc.querySelector('main')?.text ?? '';
+      if (withPrices.has(f)) for (const p of ['Rp 799.000', 'Rp 999.000']) expect(main, f).toContain(p);
+      else expect(main, f).not.toMatch(price);
       expect(doc.querySelector('meta[name="description"]')?.getAttribute('content') ?? '', f).not.toMatch(price);
       expect(doc.querySelector('title')?.text ?? '', f).not.toMatch(price);
     }
@@ -196,11 +198,16 @@ describe('pages', () => {
       expect(text, f).not.toContain('Rp ');
       expect(form.querySelectorAll('input[name$="-varian"][checked]').length, f).toBe(0);
     }
-    // Structured data and llms files carry no prices either.
+    // Only the Product structured data carries prices, as IDR offers per size.
     for (const f of listHtml()) {
-      for (const b of loadHtml(f).querySelectorAll('script[type="application/ld+json"]')) expect(b.text, f).not.toMatch(/Rp \d|"offers"|"lowPrice"|"price"/);
+      for (const b of loadHtml(f).querySelectorAll('script[type="application/ld+json"]')) {
+        const data = JSON.parse(b.text);
+        if (data['@type'] === 'Product') {
+          expect(data.offers.map((o: { price: number }) => o.price), f).toEqual([799000, 999000]);
+          expect(data.offers.every((o: { priceCurrency: string }) => o.priceCurrency === 'IDR'), f).toBe(true);
+        } else expect(b.text, f).not.toMatch(/"offers"|"price"/);
+      }
     }
-    for (const f of ['llms.txt', 'llms-full.txt', 'en/llms-full.txt']) expect(readDist(f), f).not.toMatch(price);
   });
 
   it('old custom print product URLs redirect to the premium cover', () => {

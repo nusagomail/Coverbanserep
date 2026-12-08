@@ -3,7 +3,7 @@ import type { Locale } from '../i18n/ui';
 import { rupiah } from './format';
 import { gratisOngkir } from '../data/provinsi';
 
-const waUrl = (text: string): string => `https://wa.me/${bisnis.waNumber}?text=${encodeURIComponent(text)}`;
+export const waUrl = (text: string): string => `https://wa.me/${bisnis.waNumber}?text=${encodeURIComponent(text)}`;
 
 /** General enquiry, or an enquiry about one product. */
 export function waLink(locale: Locale, productName?: string): string {
