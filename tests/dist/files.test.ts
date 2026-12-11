@@ -25,7 +25,7 @@ describe('production build', () => {
   it('robots allows, no X-Robots-Tag, no noindex meta', () => {
     const r = readDist('robots.txt', PROD);
     expect(r).toContain('Allow: /');
-    expect(r).toContain('Sitemap: https://coverbanserep.id/sitemap-index.xml');
+    expect(r).toContain('Sitemap: https://coverbanserep.com/sitemap-index.xml');
     expect(readDist('_headers', PROD)).not.toContain('X-Robots-Tag');
     for (const f of listHtml(PROD)) {
       const m = loadHtml(f, PROD).querySelector('meta[name=robots]');
@@ -46,22 +46,22 @@ describe('production build', () => {
       expect(m, loc).not.toBeNull();
       return m![0];
     };
-    const solar = entry('https://coverbanserep.id/produk/cover-ban-serep-premium/');
-    expect(solar).toContain('<xhtml:link rel="alternate" hreflang="en" href="https://coverbanserep.id/en/products/spare-tire-cover/"/>');
-    expect(solar).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://coverbanserep.id/produk/cover-ban-serep-premium/"/>');
-    expect(entry('https://coverbanserep.id/en/privacy-policy/')).toContain(
-      'hreflang="id" href="https://coverbanserep.id/kebijakan-privasi/"',
+    const solar = entry('https://coverbanserep.com/produk/cover-ban-serep-premium/');
+    expect(solar).toContain('<xhtml:link rel="alternate" hreflang="en" href="https://coverbanserep.com/en/products/spare-tire-cover/"/>');
+    expect(solar).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://coverbanserep.com/produk/cover-ban-serep-premium/"/>');
+    expect(entry('https://coverbanserep.com/en/privacy-policy/')).toContain(
+      'hreflang="id" href="https://coverbanserep.com/kebijakan-privasi/"',
     );
-    expect(entry('https://coverbanserep.id/blog/cara-membaca-ukuran-ban-serep/')).toContain(
-      'hreflang="en" href="https://coverbanserep.id/en/blog/how-to-read-spare-tire-size/"',
+    expect(entry('https://coverbanserep.com/blog/cara-membaca-ukuran-ban-serep/')).toContain(
+      'hreflang="en" href="https://coverbanserep.com/en/blog/how-to-read-spare-tire-size/"',
     );
   });
   it('emits llms and icon files', () => {
     for (const f of ['llms.txt', 'llms-full.txt', 'en/llms-full.txt', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-default.png', 'site.webmanifest']) {
       expect(existsSync(join(process.cwd(), PROD, f)), f).toBe(true);
     }
-    expect(readDist('llms.txt', PROD)).toContain('https://coverbanserep.id/produk/cover-ban-serep-premium/');
-    expect(JSON.parse(readDist('site.webmanifest', PROD)).name).toBe('coverbanserep.id');
+    expect(readDist('llms.txt', PROD)).toContain('https://coverbanserep.com/produk/cover-ban-serep-premium/');
+    expect(JSON.parse(readDist('site.webmanifest', PROD)).name).toBe('coverbanserep.com');
   });
   it('og-default.png is 1200x630', async () => {
     const sharp = (await import('sharp')).default;
@@ -140,8 +140,8 @@ describe('sitemap lastmod (production build)', () => {
     const sm = readDist('sitemap-0.xml', PROD);
     const lastmod = (loc: string) =>
       new RegExp(`<url><loc>${loc}</loc>[\\s\\S]*?</url>`).exec(sm)?.[0].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
-    expect(lastmod('https://coverbanserep.id/blog/cara-membaca-ukuran-ban-serep/')).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-    expect(lastmod('https://coverbanserep.id/blog/')).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-    expect(lastmod('https://coverbanserep.id/tentang-kami/')).toBeUndefined();
+    expect(lastmod('https://coverbanserep.com/blog/cara-membaca-ukuran-ban-serep/')).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(lastmod('https://coverbanserep.com/blog/')).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(lastmod('https://coverbanserep.com/tentang-kami/')).toBeUndefined();
   });
 });

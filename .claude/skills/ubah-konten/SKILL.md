@@ -1,6 +1,6 @@
 ---
 name: ubah-konten
-description: Gunakan saat mengubah teks, judul, FAQ, spesifikasi, harga, ukuran, atau foto di situs coverbanserep.id (beranda, halaman produk, tentang, kontak, privasi, koleksi). Memastikan ID dan EN berubah bersamaan, kata kunci dan aturan harga tetap terpenuhi, dan tidak ada klaim baru di luar docs/fakta-bisnis.md.
+description: Gunakan saat mengubah teks, judul, FAQ, spesifikasi, harga, ukuran, atau foto di situs coverbanserep.com (beranda, halaman produk, tentang, kontak, privasi, koleksi). Memastikan ID dan EN berubah bersamaan, kata kunci dan aturan harga tetap terpenuhi, dan tidak ada klaim baru di luar docs/fakta-bisnis.md.
 ---
 
 # Mengubah konten situs
@@ -29,7 +29,7 @@ description: Gunakan saat mengubah teks, judul, FAQ, spesifikasi, harga, ukuran,
 ## 3. Kasus khusus
 
 **Harga atau ukuran.** Ubah `varian[].harga` (rupiah, angka bulat) di kedua file produk. Lalu cari teks harga yang
-ditulis manual: `grep -rn "799\|999" src tests` (FAQ beranda di `HomeView.astro`, FAQ produk, dan tes di
+ditulis manual: `grep -rn "549\|659" src tests` (FAQ beranda di `HomeView.astro`, FAQ produk, dan tes di
 `tests/dist/pages.test.ts` serta `tests/e2e/product.spec.ts`). Perbarui `docs/fakta-bisnis.md`.
 Harga tidak boleh muncul di title, meta description, halaman koleksi, blog, atau `llms.txt`.
 

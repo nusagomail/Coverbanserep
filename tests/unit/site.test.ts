@@ -4,7 +4,7 @@ import { getSiteUrl, isIndexable } from '../../src/lib/site';
 describe('site', () => {
   it('getSiteUrl default and env', () => {
     expect(getSiteUrl({}).href).toBe('http://localhost:4321/');
-    expect(getSiteUrl({ SITE_URL: 'https://coverbanserep.id' }).href).toBe('https://coverbanserep.id/');
+    expect(getSiteUrl({ SITE_URL: 'https://coverbanserep.com' }).href).toBe('https://coverbanserep.com/');
     expect(() => getSiteUrl({ SITE_URL: 'bukan-url' })).toThrow();
   });
   it('fails loudly when CI/WORKERS_CI is set without SITE_URL', () => {
@@ -12,12 +12,12 @@ describe('site', () => {
     expect(() => getSiteUrl({ WORKERS_CI: '1' })).toThrow(/SITE_URL/);
     expect(() => getSiteUrl({ CI: 'true', SITE_URL: '  ' })).toThrow(/SITE_URL/);
     expect(getSiteUrl({ CI: 'true', SITE_URL: 'http://localhost:8787' }).href).toBe('http://localhost:8787/');
-    expect(getSiteUrl({ WORKERS_CI: '1', SITE_URL: 'https://coverbanserep.id' }).hostname).toBe('coverbanserep.id');
+    expect(getSiteUrl({ WORKERS_CI: '1', SITE_URL: 'https://coverbanserep.com' }).hostname).toBe('coverbanserep.com');
   });
   it('isIndexable', () => {
     expect(isIndexable(new URL('https://coverbanserep.abc.workers.dev'))).toBe(false);
     expect(isIndexable(new URL('http://localhost:4321'))).toBe(false);
     expect(isIndexable(new URL('http://127.0.0.1:4321'))).toBe(false);
-    expect(isIndexable(new URL('https://coverbanserep.id'))).toBe(true);
+    expect(isIndexable(new URL('https://coverbanserep.com'))).toBe(true);
   });
 });

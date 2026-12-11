@@ -1,6 +1,6 @@
 ---
 name: cek-situs
-description: Gunakan sebelum commit, sebelum push, atau sebelum menyatakan perubahan di situs coverbanserep.id selesai. Menjalankan tes unit, tes hasil build, dan tes end-to-end, lalu melaporkan hasilnya apa adanya.
+description: Gunakan sebelum commit, sebelum push, atau sebelum menyatakan perubahan di situs coverbanserep.com selesai. Menjalankan tes unit, tes hasil build, dan tes end-to-end, lalu melaporkan hasilnya apa adanya.
 ---
 
 # Verifikasi sebelum selesai

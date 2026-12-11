@@ -1,7 +1,6 @@
 import { bisnis } from '../data/bisnis';
 import type { Locale } from '../i18n/ui';
 import { rupiah } from './format';
-import { gratisOngkir } from '../data/provinsi';
 
 export const waUrl = (text: string): string => `https://wa.me/${bisnis.waNumber}?text=${encodeURIComponent(text)}`;
 
@@ -10,91 +9,59 @@ export function waLink(locale: Locale, productName?: string): string {
   const text =
     locale === 'id'
       ? productName
-        ? `Halo coverbanserep.id, saya tertarik dengan *${productName}*. Mohon info lebih lanjut.`
-        : 'Halo coverbanserep.id, saya ingin bertanya tentang cover ban serep.'
+        ? `Halo coverbanserep.com, saya tertarik dengan *${productName}*. Mohon info lebih lanjut.`
+        : 'Halo coverbanserep.com, saya ingin bertanya tentang cover ban serep.'
       : productName
-        ? `Hello coverbanserep.id, I'm interested in *${productName}*. Please send more information.`
-        : 'Hello coverbanserep.id, I would like to ask about your spare tire covers.';
+        ? `Hello coverbanserep.com, I'm interested in *${productName}*. Please send more information.`
+        : 'Hello coverbanserep.com, I would like to ask about your spare tire covers.';
   return waUrl(text);
-}
-
-export interface Penerima {
-  nama?: string;
-  hp?: string;
-  alamat?: string;
-  kota?: string;
-  provinsi?: string;
-  kodePos?: string;
-  catatan?: string;
 }
 
 export interface OrderInput {
   product: string;
   /** Cover size name, e.g. "Ukuran Besar". */
   variant: string;
-  /** Price of one cover of that size in IDR; leave out to omit prices from the message. */
+  /** Price of one cover of that size in IDR; leave out to omit the price from the message. */
   price?: number;
   color?: string;
-  qty: number;
-  /** The customer wants their own design printed (free) and will send it in the chat. */
-  custom?: boolean;
-  /** Delivery details; empty fields stay as blanks for the customer to fill in. */
-  penerima?: Penerima;
 }
 
-const clean = (v?: string): string => (v ?? '').replace(/\s+/g, ' ').trim();
-
 /**
- * Pre-filled, ready-to-send order message: the order (product, size, colour, print, quantity, price
- * and total), then the delivery details. Shipping is free to Java and Bali.
+ * Pre-filled order message for one cover size, opened straight from a "Pesan Ukuran ... via WhatsApp" button.
+ * The site has no order form: the buyer fills in quantity, print and delivery details in the chat, so those
+ * lines are left blank. Shipping is free to Java and Bali; elsewhere it is subsidized and the rest is confirmed in the chat.
  */
 export function waOrderText(locale: Locale, o: OrderInput): string {
-  const qty = Math.min(99, Math.max(1, Math.floor(o.qty) || 1));
-  const id = locale === 'id';
-  const p = o.penerima ?? {};
-  const prov = clean(p.provinsi);
-  const L = id
-    ? {
-        hello: 'Halo coverbanserep.id, saya ingin memesan:',
-        size: 'Ukuran cover', color: 'Warna',
-        print: 'Cetak desain', printYes: 'Ya (gratis), desain/logo saya kirim di chat ini', qty: 'Jumlah', price: 'Harga', total: 'Total',
-        ship: 'Ongkir', shipFree: 'Gratis (Jawa & Bali)', shipLater: 'Mohon diinformasikan',
-        delivery: '*Data pengiriman*', name: 'Nama penerima', phone: 'No. HP', address: 'Alamat', city: 'Kecamatan, kota/kabupaten',
-        prov: 'Provinsi', zip: 'Kode pos', note: 'Catatan', close: 'Mohon konfirmasi pesanan dan informasi pembayarannya. Terima kasih.',
-      }
-    : {
-        hello: 'Hello coverbanserep.id, I would like to order:',
-        size: 'Cover size', color: 'Colour',
-        print: 'Printed design', printYes: "Yes (free), I'll send my design/logo in this chat", qty: 'Quantity', price: 'Price', total: 'Total',
-        ship: 'Shipping', shipFree: 'Free (Java & Bali)', shipLater: 'Please let me know',
-        delivery: '*Delivery details*', name: 'Recipient name', phone: 'Phone', address: 'Address', city: 'District, city/regency',
-        prov: 'Province', zip: 'Postcode', note: 'Notes', close: 'Please confirm the order and the payment details. Thank you.',
-      };
-  const priced = o.price
-    ? [
-        `${L.price}: ${qty} × ${rupiah(o.price)}`,
-        `${L.ship}: ${prov ? (gratisOngkir(prov) ? L.shipFree : L.shipLater) : ''}`,
-        `*${L.total}: ${rupiah(o.price * qty)}*${prov && !gratisOngkir(prov) ? (id ? ' + ongkir' : ' + shipping') : ''}`,
-      ]
-    : [`${L.qty}: ${qty}`];
-  const note = clean(p.catatan);
+  const L =
+    locale === 'id'
+      ? {
+          hello: 'Halo coverbanserep.com, saya ingin memesan:',
+          size: 'Ukuran cover', color: 'Warna', price: 'Harga', qty: 'Jumlah',
+          print: 'Cetak logo/desain (gratis): ya/tidak',
+          delivery: '*Data pengiriman*',
+          fields: ['Nama penerima', 'No. HP', 'Alamat lengkap', 'Kecamatan, kota/kabupaten', 'Provinsi', 'Kode pos'],
+          close: 'Mohon konfirmasi pesanan, ongkir, dan informasi pembayarannya. Terima kasih.',
+        }
+      : {
+          hello: 'Hello coverbanserep.com, I would like to order:',
+          size: 'Cover size', color: 'Color', price: 'Price', qty: 'Quantity',
+          print: 'Printed logo/design (free): yes/no',
+          delivery: '*Delivery details*',
+          fields: ['Recipient name', 'Phone', 'Full address', 'District, city/regency', 'Province', 'Postcode'],
+          close: 'Please confirm the order, shipping and the payment details. Thank you.',
+        };
   return [
     L.hello,
     '',
     `*${o.product}*`,
     `${L.size}: ${o.variant}`,
     ...(o.color ? [`${L.color}: ${o.color}`] : []),
-    ...(o.custom ? [`${L.print}: ${L.printYes}`] : []),
-    ...priced,
+    ...(o.price ? [`${L.price}: ${rupiah(o.price)}`] : []),
+    `${L.qty}: 1`,
+    L.print,
     '',
     L.delivery,
-    `${L.name}: ${clean(p.nama)}`,
-    `${L.phone}: ${clean(p.hp)}`,
-    `${L.address}: ${clean(p.alamat)}`,
-    `${L.city}: ${clean(p.kota)}`,
-    `${L.prov}: ${prov}`,
-    `${L.zip}: ${clean(p.kodePos)}`,
-    ...(note ? [`${L.note}: ${note}`] : []),
+    ...L.fields.map((f) => `${f}: `),
     '',
     L.close,
   ].join('\n');

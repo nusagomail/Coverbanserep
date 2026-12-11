@@ -4,7 +4,7 @@ export function getSiteUrl(
   const configured = env.SITE_URL?.trim();
   if (!configured && (env.CI || env.WORKERS_CI)) {
     throw new Error(
-      'SITE_URL is not set but CI/WORKERS_CI is. Set SITE_URL as a *build* variable (e.g. https://coverbanserep.id) ' +
+      'SITE_URL is not set but CI/WORKERS_CI is. Set SITE_URL as a *build* variable (e.g. https://coverbanserep.com) ' +
         'so canonical URLs and the sitemap never point at localhost.',
     );
   }

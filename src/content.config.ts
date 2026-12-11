@@ -32,7 +32,7 @@ const produk = defineCollection({
       fitur: z.array(z.string()).min(4),
       /**
        * Cover sizes with their fixed price: kecil first, then besar. Which size a tire takes is worked out
-       * in src/data/ukuran-ban.ts (ukuranCover). The first entry is selected by default in the order form.
+       * in src/data/ukuran-ban.ts (ukuranCover). Each size gets its own WhatsApp order button.
        */
       varian: z
         .array(

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { alternateGroups, readBlogMeta, sitemapLinks } from '../../src/lib/sitemap-alternates';
 
-const site = new URL('https://coverbanserep.id');
+const site = new URL('https://coverbanserep.com');
 
 describe('sitemap alternates', () => {
   const groups = alternateGroups([
@@ -13,18 +13,18 @@ describe('sitemap alternates', () => {
 
   it('pairs products by slugId with hreflang id/en/x-default', () => {
     expect(links('/produk/cover-ban-serep-premium/')).toEqual([
-      { lang: 'id', url: 'https://coverbanserep.id/produk/cover-ban-serep-premium/' },
-      { lang: 'en', url: 'https://coverbanserep.id/en/products/spare-tire-cover/' },
-      { lang: 'x-default', url: 'https://coverbanserep.id/produk/cover-ban-serep-premium/' },
+      { lang: 'id', url: 'https://coverbanserep.com/produk/cover-ban-serep-premium/' },
+      { lang: 'en', url: 'https://coverbanserep.com/en/products/spare-tire-cover/' },
+      { lang: 'x-default', url: 'https://coverbanserep.com/produk/cover-ban-serep-premium/' },
     ]);
-    expect(links('/en/products/spare-tire-cover/')?.[0]?.url).toBe('https://coverbanserep.id/produk/cover-ban-serep-premium/');
+    expect(links('/en/products/spare-tire-cover/')?.[0]?.url).toBe('https://coverbanserep.com/produk/cover-ban-serep-premium/');
   });
   it('pairs static pages with different slugs', () => {
-    expect(links('/en/privacy-policy/')?.map((l) => l.url)).toContain('https://coverbanserep.id/kebijakan-privasi/');
-    expect(links('/tentang-kami/')?.map((l) => l.url)).toContain('https://coverbanserep.id/en/about/');
+    expect(links('/en/privacy-policy/')?.map((l) => l.url)).toContain('https://coverbanserep.com/kebijakan-privasi/');
+    expect(links('/tentang-kami/')?.map((l) => l.url)).toContain('https://coverbanserep.com/en/about/');
   });
   it('pairs blog posts by kunci, skips unpaired posts', () => {
-    expect(links('/blog/artikel-a/')?.map((l) => l.url)).toContain('https://coverbanserep.id/en/blog/article-a/');
+    expect(links('/blog/artikel-a/')?.map((l) => l.url)).toContain('https://coverbanserep.com/en/blog/article-a/');
     expect(links('/blog/hanya-id/')).toBeUndefined();
   });
   it('pairs blog pagination only when both locales have the page', () => {
@@ -35,8 +35,8 @@ describe('sitemap alternates', () => {
         { locale: 'en' as const, slug: `b${i}`, kunci: `k${i}` },
       ]).flat(),
     );
-    expect(sitemapLinks('https://coverbanserep.id/blog/halaman/2/', site, many)?.map((l) => l.url)).toContain(
-      'https://coverbanserep.id/en/blog/page/2/',
+    expect(sitemapLinks('https://coverbanserep.com/blog/halaman/2/', site, many)?.map((l) => l.url)).toContain(
+      'https://coverbanserep.com/en/blog/page/2/',
     );
   });
   it('reads blog frontmatter and skips drafts', () => {

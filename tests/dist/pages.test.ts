@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { listHtml, loadHtml, readDist } from './helpers';
 
-const SITE = 'https://coverbanserep.id';
+const SITE = 'https://coverbanserep.com';
 const WA = 'a[href*="wa.me/6285186800193"]';
 
 const slugs: Record<string, string> = {
@@ -169,41 +169,41 @@ describe('pages', () => {
     }
   });
 
-  it('prices show on the home and product pages only, and the order form builds a WhatsApp order link', () => {
+  it('prices show on the home and product pages only, and each size has its own WhatsApp order button', () => {
     const price = /Rp \d{1,3}(?:\.\d{3})+/;
     const withPrices = new Set(['index.html', 'en/index.html', ...productFiles]);
     for (const f of listHtml()) {
       const doc = loadHtml(f);
+      // No order form anywhere: orders go straight to WhatsApp.
+      expect(doc.querySelectorAll('form, input, select, textarea').length, f).toBe(0);
       for (const box of doc.querySelectorAll('[data-order]')) box.remove();
       const main = doc.querySelector('main')?.text ?? '';
-      if (withPrices.has(f)) for (const p of ['Rp 799.000', 'Rp 999.000']) expect(main, f).toContain(p);
+      if (withPrices.has(f)) for (const p of ['Rp 549.000', 'Rp 659.000']) expect(main, f).toContain(p);
       else expect(main, f).not.toMatch(price);
       expect(doc.querySelector('meta[name="description"]')?.getAttribute('content') ?? '', f).not.toMatch(price);
       expect(doc.querySelector('title')?.text ?? '', f).not.toMatch(price);
     }
     for (const f of productFiles) {
       const doc = loadHtml(f);
-      const form = doc.querySelector('[data-order]')!;
-      expect(form, f).toBeTruthy();
-      for (const p of ['Rp 799.000', 'Rp 999.000']) expect(form.text, f).toContain(p);
-      for (const key of ['nama', 'hp', 'alamat', 'kota', 'provinsi', 'kodePos', 'catatan']) {
-        expect(form.querySelector(`[data-penerima="${key}"]`), `${f}: ${key}`).toBeTruthy();
+      const en = f.startsWith('en/');
+      const box = doc.querySelector('[data-order]')!;
+      expect(box, f).toBeTruthy();
+      for (const [ukuran, harga] of [['kecil', 'Rp 549.000'], ['besar', 'Rp 659.000']]) {
+        const card = box.querySelector(`[data-ukuran="${ukuran}"]`)!;
+        expect(card.text, `${f}: ${ukuran}`).toContain(harga);
+        const link = card.querySelector('a[href^="https://wa.me/"]')!;
+        expect(link.text, `${f}: ${ukuran}`).toMatch(en ? /^\s*Order the (Small|Large) cover on WhatsApp\s*$/ : /^\s*Pesan Ukuran (Kecil|Besar) via WhatsApp\s*$/);
+        const text = new URL(link.getAttribute('href')!).searchParams.get('text') ?? '';
+        expect(text, f).toMatch(en ? /^Hello coverbanserep\.com, I would like to order:/ : /^Halo coverbanserep\.com, saya ingin memesan:/);
+        expect(text, f).toContain(`${en ? 'Price' : 'Harga'}: ${harga}`);
       }
-      const order = doc.querySelector('a[data-order-link]');
-      expect(order, f).toBeTruthy();
-      const text = new URL(order!.getAttribute('href')!).searchParams.get('text') ?? '';
-      expect(text, f).toMatch(f.startsWith('en/') ? /^Hello coverbanserep\.id, I would like to order:/ : /^Halo coverbanserep\.id, saya ingin memesan:/);
-      // No size is chosen until the buyer picks one, so the plain link leaves it blank and has no price.
-      expect(text, f).toContain(f.startsWith('en/') ? 'Cover size: \n' : 'Ukuran cover: \n');
-      expect(text, f).not.toContain('Rp ');
-      expect(form.querySelectorAll('input[name$="-varian"][checked]').length, f).toBe(0);
     }
     // Only the Product structured data carries prices, as IDR offers per size.
     for (const f of listHtml()) {
       for (const b of loadHtml(f).querySelectorAll('script[type="application/ld+json"]')) {
         const data = JSON.parse(b.text);
         if (data['@type'] === 'Product') {
-          expect(data.offers.map((o: { price: number }) => o.price), f).toEqual([799000, 999000]);
+          expect(data.offers.map((o: { price: number }) => o.price), f).toEqual([549000, 659000]);
           expect(data.offers.every((o: { priceCurrency: string }) => o.priceCurrency === 'IDR'), f).toBe(true);
         } else expect(b.text, f).not.toMatch(/"offers"|"price"/);
       }
@@ -231,7 +231,7 @@ describe('pages', () => {
       const raw = readDist(f);
       expect(doc.querySelector('main a[href="tel:+6285186800193"]'), f).toBeTruthy();
       expect(doc.querySelector(`main ${WA}`), f).toBeTruthy();
-      expect(doc.querySelector('main')!.text).toContain('Jl. Intan 1, Cidokom, Gunung Sindur, Kabupaten Bogor, Jawa Barat');
+      expect(doc.querySelector('main')!.text).toContain('Jl. Ry. Bani Arsyad No.10, Margasari, Kec. Karawaci, Kota Tangerang, Banten 15114');
       
       expect(raw).not.toContain('<iframe');
     }

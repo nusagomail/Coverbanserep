@@ -30,8 +30,8 @@ export const kataKunciHalaman: Record<'home' | 'products' | 'about' | 'contact' 
     en: { utama: 'spare tire cover specialist', pendukung: ['premium spare tire cover', 'Indonesia'] },
   },
   contact: {
-    id: { utama: 'order cover ban serep via WhatsApp', pendukung: ['pesan cover ban serep', 'kontak coverbanserep.id'] },
-    en: { utama: 'order spare tire covers on WhatsApp', pendukung: ['buy a spare tire cover', 'contact coverbanserep.id'] },
+    id: { utama: 'order cover ban serep via WhatsApp', pendukung: ['pesan cover ban serep', 'kontak coverbanserep.com'] },
+    en: { utama: 'order spare tire covers on WhatsApp', pendukung: ['buy a spare tire cover', 'contact coverbanserep.com'] },
   },
   blog: {
     id: { utama: 'panduan cover ban serep', pendukung: ['ukuran ban serep', 'merawat cover ban serep'] },

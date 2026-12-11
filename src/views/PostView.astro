@@ -19,8 +19,8 @@ const d = t(locale);
 const { Content, headings } = await render(entry);
 
 const copy = {
-  id: { author: 'Tim coverbanserep.id', by: 'Oleh', published: 'Diterbitkan', updated: 'Diperbarui' },
-  en: { author: 'coverbanserep.id Team', by: 'By', published: 'Published', updated: 'Updated' },
+  id: { author: 'Tim coverbanserep.com', by: 'Oleh', published: 'Diterbitkan', updated: 'Diperbarui' },
+  en: { author: 'coverbanserep.com Team', by: 'By', published: 'Published', updated: 'Updated' },
 }[locale];
 
 const fmt = (date: Date) =>
@@ -52,7 +52,7 @@ const jsonld = [
 const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 3;
 ---
 <BaseLayout
-  title={`${data.judul} | coverbanserep.id`}
+  title={`${data.judul} | coverbanserep.com`}
   description={data.deskripsi}
   locale={locale}
   path={path}

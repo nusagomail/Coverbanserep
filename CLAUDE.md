@@ -1,4 +1,4 @@
-# coverbanserep.id: aturan kerja untuk Claude Code
+# coverbanserep.com: aturan kerja untuk Claude Code
 
 Situs toko satu produk (cover ban serep premium), dwibahasa ID (`/`) dan EN (`/en/`), pemesanan lewat WhatsApp.
 Astro 7 statis + Tailwind 4 + MDX, di-hosting sebagai static assets di Cloudflare Workers (`wrangler.jsonc`).
@@ -22,7 +22,7 @@ masuk ke `docs/fakta-bisnis.md`; cara kerja baru masuk ke file ini atau ke skill
   kalimat yang diminta, dengan gaya yang sama.
 - **Kata kunci utama** tiap halaman (`src/data/kata-kunci.ts`) wajib ada di `<title>`, H1, meta description, dan
   paragraf pembuka. Mengubah salah satunya berarti mengecek kata kuncinya.
-- **Harga** (Rp 799.000 / Rp 999.000) hanya tampil di beranda, halaman produk (termasuk form pesanan dan FAQ), dan
+- **Harga** (Rp 549.000 / Rp 659.000) hanya tampil di beranda, halaman produk (termasuk tombol pesan per ukuran dan FAQ), dan
   JSON-LD Product. Tidak boleh di `<title>`, meta description, halaman koleksi, blog, halaman lain, atau `llms.txt`.
   Angka harga diambil dari `varian` di frontmatter produk.
 - **Data usaha** (WhatsApp, alamat, jam) hanya di `src/data/bisnis.ts`. Jangan menulis nomor atau alamat langsung.
@@ -40,8 +40,7 @@ masuk ke `docs/fakta-bisnis.md`; cara kerja baru masuk ke file ini atau ke skill
 | Artikel | `src/content/blog/{id,en}/*.mdx` |
 | Kata kunci per halaman | `src/data/kata-kunci.ts` |
 | Aturan ukuran Kecil/Besar | `src/data/ukuran-ban.ts` |
-| Daftar provinsi dan gratis ongkir | `src/data/provinsi.ts` |
-| Form pesanan dan pesan WhatsApp | `src/components/OrderBox.astro`, `src/components/PilihanUkuran.astro`, `src/lib/whatsapp.ts` |
+| Tombol pesan per ukuran dan pesan WhatsApp | `src/components/OrderWa.astro`, `src/components/PilihanUkuran.astro`, `src/lib/whatsapp.ts` |
 | Label UI bersama (menu, tombol) | `src/i18n/id.ts`, `src/i18n/en.ts`; URL halaman di `src/i18n/routes.ts` |
 | SEO, JSON-LD, sitemap, llms.txt, robots | `src/components/Seo.astro`, `src/lib/*.ts` |
 | Warna dan gaya | `src/styles/global.css` (token `--color-*`, mode terang/gelap) |
@@ -64,6 +63,13 @@ Sebelum menyatakan pekerjaan selesai, jalankan skill `cek-situs`. Jangan bilang 
 - `ubah-konten`: mengubah teks halaman, produk, harga, FAQ, atau foto.
 - `tulis-artikel`: menulis artikel blog baru (ID dan EN).
 - `cek-situs`: verifikasi wajib sebelum commit.
+
+## Infrastruktur
+
+Cloudflare, domain, variabel build, deploy, rollback, dan pemantauan ada di `docs/infrastruktur.md` (strukturnya sama
+di semua repo situs pemilik). Domain produksi didefinisikan di `wrangler.jsonc` (`routes`, Custom Domain); jangan
+menyalakan lagi `workers_dev`. Bila domain atau Worker berubah, perbarui `wrangler.jsonc`, `SITE_URL` di
+`.github/workflows/ci.yml`, dan `docs/infrastruktur.md` bersamaan (dijaga `tests/unit/infrastruktur.test.ts`).
 
 ## Git
 

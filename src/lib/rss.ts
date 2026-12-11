@@ -5,8 +5,8 @@ import { getPosts, postSlug } from './content';
 import { getSiteUrl } from './site';
 
 const feed = {
-  id: { title: 'Blog coverbanserep.id', description: 'Panduan memilih, mendesain, dan merawat cover ban serep dari coverbanserep.id.' },
-  en: { title: 'coverbanserep.id Blog', description: 'Guides to choosing, designing and caring for spare tire covers from coverbanserep.id.' },
+  id: { title: 'Blog coverbanserep.com', description: 'Panduan memilih, mendesain, dan merawat cover ban serep dari coverbanserep.com.' },
+  en: { title: 'coverbanserep.com Blog', description: 'Guides to choosing, designing and caring for spare tire covers from coverbanserep.com.' },
 };
 
 /** RSS feed of published posts for a locale, with absolute links. */

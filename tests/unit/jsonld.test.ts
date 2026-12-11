@@ -14,7 +14,7 @@ describe('jsonld', () => {
     expect(o.telephone).toBe('+6285186800193');
     expect(o.openingHours).toBe('Mo-Sa 08:00-17:00');
     expect(o.logo).toBe('https://x.com/icon-512.png');
-    expect(o.address.addressLocality).toBe('Gunung Sindur');
+    expect(o.address.addressLocality).toBe('Karawaci');
     expect(o).not.toHaveProperty('geo');
     expect(o).not.toHaveProperty('sameAs');
     expect(rt(o)).toEqual(o);
@@ -55,12 +55,12 @@ describe('jsonld', () => {
     expect(b.image).toBe('https://x.com/og-default.png');
   });
   it('org description derives the production city from bisnis', () => {
-    expect((orgJsonLd(site, 'id') as any).description).toContain('dibuat di Bogor');
+    expect((orgJsonLd(site, 'id') as any).description).toContain('dibuat di Tangerang');
   });
   it('blog', () => {
     const d = new Date('2026-01-02T00:00:00Z');
     const b: any = blogPostingJsonLd(site, { judul: 'J', deskripsi: 'D', path: '/blog/j/', terbit: d, gambar: '/i.png', locale: 'id' });
-    expect(b.author.name).toBe('Tim coverbanserep.id');
+    expect(b.author.name).toBe('Tim coverbanserep.com');
     expect(b.datePublished).toBe(d.toISOString());
     expect(b.dateModified).toBe(d.toISOString());
     expect(b.inLanguage).toBe('id');
