@@ -9,8 +9,8 @@ const imageUrl = (site: URL, p: string): string =>
   /\.svg(\?|#|$)/i.test(p) ? abs(site, '/og-default.png') : abs(site, p);
 
 const orgDesc: Record<Locale, string> = {
-  id: `${bisnis.nama} adalah spesialis cover ban serep premium dan custom print cover ban serep untuk SUV dan Jeep, dibuat di ${bisnis.produksi} dan dikirim ke seluruh Indonesia.`,
-  en: `${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and Jeeps, made in ${bisnis.produksi} and shipped across Indonesia.`,
+  id: `${bisnis.nama} adalah spesialis cover ban serep premium dan custom print cover ban serep untuk SUV dan Jeep, dikirim ke seluruh Indonesia.`,
+  en: `${bisnis.nama} makes premium spare tire covers and custom printed spare tire covers for SUVs and Jeeps, shipped across Indonesia.`,
 };
 
 export function orgJsonLd(site: URL, locale: Locale): object {

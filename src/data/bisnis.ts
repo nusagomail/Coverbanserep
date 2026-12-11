@@ -17,7 +17,6 @@ export const bisnis = {
   },
   alamatSatuBaris: 'Jl. Ry. Bani Arsyad No.10, Margasari, Kec. Karawaci, Kota Tangerang, Banten 15114',
   /** Kota tempat cover dijahit dan dikirim. */
-  produksi: 'Tangerang',
   jam: {
     schema: 'Mo-Sa 08:00-17:00',
     id: 'Senin–Sabtu 08.00–17.00 WIB',

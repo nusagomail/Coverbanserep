@@ -6,7 +6,6 @@ import { t, type Locale } from '../i18n/ui';
 import { pagePath } from '../i18n/routes';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
-import { bisnis } from '../data/bisnis';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -29,7 +28,7 @@ const copy = {
         text: 'Tanpa akun dan tanpa proses yang berbelit. Pesanan dikirim langsung lewat WhatsApp, lalu satu orang dari tim kami mendampingi Anda lewat WhatsApp, dari konfirmasi ukuran dan mockup hingga nomor resi.',
       },
       {
-        title: 'Dibuat di ' + bisnis.produksi + ', dikirim ke seluruh Indonesia',
+        title: 'Dikirim ke seluruh Indonesia',
         text: 'Setiap cover diperiksa sebelum dikemas, lalu dikirim lewat ekspedisi pilihan Anda ke seluruh Indonesia.',
       },
     ],
@@ -57,7 +56,7 @@ const copy = {
         text: 'No account and no complicated process. Your order goes directly to WhatsApp, then one person from our team looks after you on WhatsApp, from confirming the size and mockup to the tracking number.',
       },
       {
-        title: 'Made in ' + bisnis.produksi + ', shipped across Indonesia',
+        title: 'Shipped across Indonesia',
         text: 'Every cover is checked before it is packed, then sent with your preferred courier anywhere in Indonesia.',
       },
     ],
