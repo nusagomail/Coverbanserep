@@ -54,8 +54,12 @@ describe('jsonld', () => {
     const b: any = blogPostingJsonLd(site, { judul: 'J', deskripsi: 'D', path: '/blog/j/', terbit: new Date(), gambar: '/_astro/c.def.svg', locale: 'id' });
     expect(b.image).toBe('https://x.com/og-default.png');
   });
-  it('org description derives the production city from bisnis', () => {
-    expect((orgJsonLd(site, 'id') as any).description).toContain('dibuat di Tangerang');
+  it('org description tidak menyebut kota produksi (alamat ada di footer)', () => {
+    for (const l of ['id', 'en'] as const) {
+      const d = (orgJsonLd(site, l) as any).description;
+      expect(d).not.toMatch(/dibuat di|made in/i);
+    }
+    expect((orgJsonLd(site, 'id') as any).description).toContain('dikirim ke seluruh Indonesia');
   });
   it('blog', () => {
     const d = new Date('2026-01-02T00:00:00Z');

@@ -1,4 +1,3 @@
-import { bisnis } from '../data/bisnis';
 
 export const id = {
   meta: { skipToContent: 'Lewati ke konten utama' },
@@ -61,13 +60,11 @@ export const id = {
     relatedArticles: 'Artikel terkait',
   },
   footer: {
-    tagline: `Cover ban serep premium dan custom print untuk SUV dan Jeep. Dibuat di ${bisnis.produksi}, gratis ongkir se-Jawa & Bali.`,
+    tagline: `Cover ban serep premium dan custom print untuk SUV dan Jeep. Gratis ongkir se-Jawa & Bali.`,
     pages: 'Halaman',
     hours: 'Jam Operasional',
     serviceArea: 'Pengiriman',
     serviceAreaValue: 'Seluruh Indonesia, gratis ongkir Jawa & Bali',
-    workshop: 'Produksi',
-    workshopValue: bisnis.produksi,
     address: 'Alamat',
     contact: 'Kontak',
     rights: 'Hak cipta dilindungi.',

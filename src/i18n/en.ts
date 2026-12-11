@@ -1,4 +1,3 @@
-import { bisnis } from '../data/bisnis';
 import type { Dict } from './id';
 
 export const en: Dict = {
@@ -62,13 +61,11 @@ export const en: Dict = {
     relatedArticles: 'Related articles',
   },
   footer: {
-    tagline: `Premium and custom printed spare tire covers for SUVs and Jeeps. Made in ${bisnis.produksi}, free shipping across Java and Bali.`,
+    tagline: `Premium and custom printed spare tire covers for SUVs and Jeeps. Free shipping across Java and Bali.`,
     pages: 'Pages',
     hours: 'Business Hours',
     serviceArea: 'Shipping',
     serviceAreaValue: 'All of Indonesia, free to Java and Bali',
-    workshop: 'Production',
-    workshopValue: bisnis.produksi,
     address: 'Address',
     contact: 'Contact',
     rights: 'All rights reserved.',

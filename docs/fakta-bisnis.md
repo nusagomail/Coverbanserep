@@ -40,7 +40,6 @@ Sebagian poin ini sudah muncul di teks situs. Biarkan apa adanya, tapi jangan di
 baru, atau dijadikan dasar klaim tambahan.
 
 - Jam operasional (sekarang tertulis Senin–Sabtu 08.00–17.00 WIB).
-- Kota produksi "dibuat di Tangerang" (mengikuti alamat baru; sebelumnya "Bogor").
 - Bahan: kulit sintetis tebal, jahitan ganda, piping, lapisan dalam pelindung velg. Tali elastis dan pengunci.
 - Metode cetak (sekarang "cetak full color", tanpa teknik tertentu); mockup sebelum cetak dan revisi kecil gratis;
   bantuan merapikan logo.
