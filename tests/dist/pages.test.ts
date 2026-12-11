@@ -178,7 +178,7 @@ describe('pages', () => {
       expect(doc.querySelectorAll('form, input, select, textarea').length, f).toBe(0);
       for (const box of doc.querySelectorAll('[data-order]')) box.remove();
       const main = doc.querySelector('main')?.text ?? '';
-      if (withPrices.has(f)) for (const p of ['Rp 799.000', 'Rp 999.000']) expect(main, f).toContain(p);
+      if (withPrices.has(f)) for (const p of ['Rp 549.000', 'Rp 659.000']) expect(main, f).toContain(p);
       else expect(main, f).not.toMatch(price);
       expect(doc.querySelector('meta[name="description"]')?.getAttribute('content') ?? '', f).not.toMatch(price);
       expect(doc.querySelector('title')?.text ?? '', f).not.toMatch(price);
@@ -188,7 +188,7 @@ describe('pages', () => {
       const en = f.startsWith('en/');
       const box = doc.querySelector('[data-order]')!;
       expect(box, f).toBeTruthy();
-      for (const [ukuran, harga] of [['kecil', 'Rp 799.000'], ['besar', 'Rp 999.000']]) {
+      for (const [ukuran, harga] of [['kecil', 'Rp 549.000'], ['besar', 'Rp 659.000']]) {
         const card = box.querySelector(`[data-ukuran="${ukuran}"]`)!;
         expect(card.text, `${f}: ${ukuran}`).toContain(harga);
         const link = card.querySelector('a[href^="https://wa.me/"]')!;
@@ -203,7 +203,7 @@ describe('pages', () => {
       for (const b of loadHtml(f).querySelectorAll('script[type="application/ld+json"]')) {
         const data = JSON.parse(b.text);
         if (data['@type'] === 'Product') {
-          expect(data.offers.map((o: { price: number }) => o.price), f).toEqual([799000, 999000]);
+          expect(data.offers.map((o: { price: number }) => o.price), f).toEqual([549000, 659000]);
           expect(data.offers.every((o: { priceCurrency: string }) => o.priceCurrency === 'IDR'), f).toBe(true);
         } else expect(b.text, f).not.toMatch(/"offers"|"price"/);
       }
@@ -231,7 +231,7 @@ describe('pages', () => {
       const raw = readDist(f);
       expect(doc.querySelector('main a[href="tel:+6285186800193"]'), f).toBeTruthy();
       expect(doc.querySelector(`main ${WA}`), f).toBeTruthy();
-      expect(doc.querySelector('main')!.text).toContain('Jl. Intan 1, Cidokom, Gunung Sindur, Kabupaten Bogor, Jawa Barat');
+      expect(doc.querySelector('main')!.text).toContain('Jl. Ry. Bani Arsyad No.10, Margasari, Kec. Karawaci, Kota Tangerang, Banten 15114');
       
       expect(raw).not.toContain('<iframe');
     }

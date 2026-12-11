@@ -64,11 +64,11 @@ varian:
   - ukuran: kecil
     nama: Ukuran Kecil
     catatan: "Ban di bawah 80 cm, ring R15–R16: mis. Jimny, Katana, Escudo, Grand Vitara, Rush lama, dan Terios lama"
-    harga: 799000
+    harga: 549000
   - ukuran: besar
     nama: Ukuran Besar
     catatan: "Ban 80 cm ke atas atau ring R17–R20: mis. Wrangler, Defender, G-Class, FJ Cruiser, Prado"
-    harga: 999000
+    harga: 659000
 warna:
   - Hitam
 infoPesanan:
@@ -88,7 +88,7 @@ faq:
   - tanya: Apa perbedaan cover ban serep ukuran Kecil dan Besar?
     jawab: Ukuran Kecil ditujukan untuk ban berdiameter di bawah 80 cm, umumnya pada velg R15–R16. Ukuran Besar ditujukan untuk ban berdiameter 80 cm ke atas, umumnya pada velg R17–R20. Diameter ban tetap perlu diperiksa untuk memastikan pilihan yang tepat.
   - tanya: Berapa harga cover ban serep premium?
-    jawab: Harga cover ban serep premium adalah Rp 799.000 untuk Ukuran Kecil dan Rp 999.000 untuk Ukuran Besar.
+    jawab: Harga cover ban serep premium adalah Rp 549.000 untuk Ukuran Kecil dan Rp 659.000 untuk Ukuran Besar.
   - tanya: Apakah cover ban serep bisa dicetak dengan logo sendiri?
     jawab: Bisa. Cover dapat diberi logo komunitas, nama, monogram, atau desain pilihan Anda. Mockup akan dikirim untuk diperiksa sebelum produksi.
   - tanya: Apakah cetak logo dikenakan biaya tambahan?
@@ -96,7 +96,7 @@ faq:
   - tanya: Apakah bisa memesan cover ban serep satu unit?
     jawab: Bisa. Pemesanan cover ban serep tersedia mulai dari 1 unit.
   - tanya: Apakah tersedia pengiriman ke luar Pulau Jawa?
-    jawab: Pengiriman tersedia ke seluruh Indonesia. Gratis ongkir berlaku untuk wilayah Jawa dan Bali. Biaya pengiriman ke wilayah lain akan diinformasikan saat konfirmasi pesanan.
+    jawab: Pengiriman tersedia ke seluruh Indonesia. Gratis ongkir berlaku untuk wilayah Jawa dan Bali. Di luar Jawa dan Bali, ongkir disubsidi Rp 25.000 dan sisanya diinformasikan saat konfirmasi pesanan.
   - tanya: Bagaimana cara merawat cover ban serep berbahan kulit sintetis?
     jawab: Bersihkan debu dan kotoran pada permukaan cover menggunakan kain lembut. Untuk lumpur atau kotoran yang menempel, bersihkan secara perlahan dan hindari penggunaan bahan pembersih keras yang dapat merusak permukaan atau cetakan.
 ---

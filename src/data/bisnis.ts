@@ -8,15 +8,16 @@ export const bisnis = {
   teleponTampil: '+62 851-8680-0193',
   teleponHref: 'tel:+6285186800193',
   alamat: {
-    jalan: 'Jl. Intan 1, Cidokom',
-    kecamatan: 'Gunung Sindur',
-    kabupaten: 'Kabupaten Bogor',
-    provinsi: 'Jawa Barat',
+    jalan: 'Jl. Ry. Bani Arsyad No.10, Margasari',
+    kecamatan: 'Karawaci',
+    kabupaten: 'Kota Tangerang',
+    provinsi: 'Banten',
+    kodePos: '15114',
     negara: 'ID',
   },
-  alamatSatuBaris: 'Jl. Intan 1, Cidokom, Gunung Sindur, Kabupaten Bogor, Jawa Barat',
+  alamatSatuBaris: 'Jl. Ry. Bani Arsyad No.10, Margasari, Kec. Karawaci, Kota Tangerang, Banten 15114',
   /** Kota tempat cover dijahit dan dikirim. */
-  produksi: 'Bogor',
+  produksi: 'Tangerang',
   jam: {
     schema: 'Mo-Sa 08:00-17:00',
     id: 'Senin–Sabtu 08.00–17.00 WIB',

@@ -22,7 +22,7 @@ describe('waLink', () => {
 });
 
 describe('waOrderText', () => {
-  const order = { product: 'Cover Ban Serep Premium', variant: 'Ukuran Besar', price: 999000, color: 'Hitam' };
+  const order = { product: 'Cover Ban Serep Premium', variant: 'Ukuran Besar', price: 659000, color: 'Hitam' };
 
   it('writes a ready-to-send order for one size, with blanks for the buyer to fill in the chat (id)', () => {
     expect(waOrderText('id', order)).toBe(
@@ -32,7 +32,7 @@ describe('waOrderText', () => {
         '*Cover Ban Serep Premium*',
         'Ukuran cover: Ukuran Besar',
         'Warna: Hitam',
-        'Harga: Rp 999.000',
+        'Harga: Rp 659.000',
         'Jumlah: 1',
         'Cetak logo/desain (gratis): ya/tidak',
         '',
@@ -56,7 +56,7 @@ describe('waOrderText', () => {
     expect(msg).toContain('*Delivery details*\nRecipient name: ');
     expect(msg).not.toContain('Rp');
     expect(msg).not.toContain('Color');
-    expect(waOrderText('en', { ...order, variant: 'Large', color: 'Black' })).toContain('Color: Black\nPrice: Rp 999.000');
+    expect(waOrderText('en', { ...order, variant: 'Large', color: 'Black' })).toContain('Color: Black\nPrice: Rp 659.000');
   });
 
   it('builds an encoded wa.me link', () => {

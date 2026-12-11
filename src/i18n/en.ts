@@ -54,7 +54,7 @@ export const en: Dict = {
     order: 'Order on WhatsApp',
     orderTitle: 'Order now',
     orderNote: 'Choose a size. WhatsApp opens with your order already written; add the quantity, design and delivery details in the chat.',
-    shippingNote: 'Free shipping across Java and Bali. Outside Java and Bali, shipping is confirmed on WhatsApp.',
+    shippingNote: 'Free shipping across Java and Bali. Outside Java and Bali, we cover Rp 25.000 of the shipping cost and confirm the rest on WhatsApp.',
     prepare: 'What to send us',
     orderFlow: 'How to order',
     faq: 'Frequently asked questions',

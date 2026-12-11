@@ -53,7 +53,7 @@ export const id = {
     order: 'Pesan via WhatsApp',
     orderTitle: 'Pesan sekarang',
     orderNote: 'Pilih ukuran. WhatsApp terbuka dengan pesan pesanan yang sudah terisi; jumlah, desain, dan data pengiriman dilengkapi di chat.',
-    shippingNote: 'Gratis ongkir se-Jawa & Bali. Di luar Jawa & Bali, ongkir dikonfirmasi lewat WhatsApp.',
+    shippingNote: 'Gratis ongkir se-Jawa & Bali. Di luar Jawa & Bali, ongkir disubsidi Rp 25.000 dan sisanya dikonfirmasi lewat WhatsApp.',
     prepare: 'Info yang perlu dikirim',
     orderFlow: 'Cara pesan',
     faq: 'Pertanyaan umum',

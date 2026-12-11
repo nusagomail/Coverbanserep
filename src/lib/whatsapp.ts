@@ -29,7 +29,7 @@ export interface OrderInput {
 /**
  * Pre-filled order message for one cover size, opened straight from a "Pesan Ukuran ... via WhatsApp" button.
  * The site has no order form: the buyer fills in quantity, print and delivery details in the chat, so those
- * lines are left blank. Shipping is free to Java and Bali; elsewhere it is confirmed in the chat.
+ * lines are left blank. Shipping is free to Java and Bali; elsewhere it is subsidized and the rest is confirmed in the chat.
  */
 export function waOrderText(locale: Locale, o: OrderInput): string {
   const L =

@@ -29,12 +29,12 @@ test('each size opens WhatsApp with a pre-filled order, without a form', async (
   const besar = box.locator('[data-ukuran="besar"]').getByRole('link', { name: 'Pesan Ukuran Besar via WhatsApp' });
   await expect(kecil).toBeVisible();
   await expect(besar).toHaveAttribute('target', '_blank');
-  await expect(box.locator('[data-ukuran="kecil"]')).toContainText('Rp 799.000');
-  await expect(box.locator('[data-ukuran="besar"]')).toContainText('Rp 999.000');
+  await expect(box.locator('[data-ukuran="kecil"]')).toContainText('Rp 549.000');
+  await expect(box.locator('[data-ukuran="besar"]')).toContainText('Rp 659.000');
 
-  expect(await waText(kecil)).toContain('*Cover Ban Serep Premium*\nUkuran cover: Ukuran Kecil\nWarna: Hitam\nHarga: Rp 799.000\nJumlah: 1');
+  expect(await waText(kecil)).toContain('*Cover Ban Serep Premium*\nUkuran cover: Ukuran Kecil\nWarna: Hitam\nHarga: Rp 549.000\nJumlah: 1');
   const msg = await waText(besar);
-  expect(msg).toContain('Ukuran cover: Ukuran Besar\nWarna: Hitam\nHarga: Rp 999.000');
+  expect(msg).toContain('Ukuran cover: Ukuran Besar\nWarna: Hitam\nHarga: Rp 659.000');
   expect(msg).toContain('*Data pengiriman*\nNama penerima: ');
 });
 
@@ -77,8 +77,8 @@ test('home shows both sizes with prices and the one product', async ({ page }) =
   await expect(page).toHaveURL(/#ukuran$/);
   const sizes = page.locator('#ukuran li');
   await expect(sizes).toHaveCount(2);
-  await expect(sizes.nth(0)).toContainText('Rp 799.000');
-  await expect(sizes.nth(1)).toContainText('Rp 999.000');
+  await expect(sizes.nth(0)).toContainText('Rp 549.000');
+  await expect(sizes.nth(1)).toContainText('Rp 659.000');
   const rows = page.locator('#produk li');
   await expect(rows).toHaveCount(1);
   await rows.nth(0).getByRole('link', { name: 'Cover Ban Serep Premium', exact: true }).click();
@@ -117,7 +117,7 @@ test('contact page offers WhatsApp and phone without a map', async ({ page }) =>
   await page.goto('/kontak/');
   await expect(page.locator(`main ${WA}`)).toBeVisible();
   await expect(page.locator('main a[href="tel:+6285186800193"]')).toBeVisible();
-  await expect(page.locator('main address')).toContainText('Gunung Sindur');
+  await expect(page.locator('main address')).toContainText('Karawaci');
   await expect(page.locator('iframe')).toHaveCount(0);
 });
 

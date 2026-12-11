@@ -22,7 +22,7 @@ masuk ke `docs/fakta-bisnis.md`; cara kerja baru masuk ke file ini atau ke skill
   kalimat yang diminta, dengan gaya yang sama.
 - **Kata kunci utama** tiap halaman (`src/data/kata-kunci.ts`) wajib ada di `<title>`, H1, meta description, dan
   paragraf pembuka. Mengubah salah satunya berarti mengecek kata kuncinya.
-- **Harga** (Rp 799.000 / Rp 999.000) hanya tampil di beranda, halaman produk (termasuk tombol pesan per ukuran dan FAQ), dan
+- **Harga** (Rp 549.000 / Rp 659.000) hanya tampil di beranda, halaman produk (termasuk tombol pesan per ukuran dan FAQ), dan
   JSON-LD Product. Tidak boleh di `<title>`, meta description, halaman koleksi, blog, halaman lain, atau `llms.txt`.
   Angka harga diambil dari `varian` di frontmatter produk.
 - **Data usaha** (WhatsApp, alamat, jam) hanya di `src/data/bisnis.ts`. Jangan menulis nomor atau alamat langsung.
