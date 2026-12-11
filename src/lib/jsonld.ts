@@ -124,7 +124,7 @@ export function blogPostingJsonLd(
     datePublished: p.terbit.toISOString(),
     dateModified: (p.diperbarui ?? p.terbit).toISOString(),
     inLanguage: p.locale,
-    author: { '@type': 'Organization', name: 'Tim coverbanserep.id' },
+    author: { '@type': 'Organization', name: 'Tim coverbanserep.com' },
     publisher: { '@id': orgId(site) },
   };
 }

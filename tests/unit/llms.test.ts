@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { buildLlmsTxt, buildLlmsFull, type LlmsProduct } from '../../src/lib/llms';
 import { produkKeys, slugId } from '../../src/lib/content-pure';
 
-const site = new URL('https://coverbanserep.id');
+const site = new URL('https://coverbanserep.com');
 const mk = (locale: 'id' | 'en'): LlmsProduct[] =>
   produkKeys.map((k) => ({
     nama: `Nama ${k}`,
@@ -18,13 +18,13 @@ const mk = (locale: 'id' | 'en'): LlmsProduct[] =>
 describe('buildLlmsTxt', () => {
   const txt = buildLlmsTxt(site, { id: mk('id'), en: mk('en') });
   it('has heading and sections', () => {
-    expect(txt.startsWith('# coverbanserep.id')).toBe(true);
+    expect(txt.startsWith('# coverbanserep.com')).toBe(true);
     expect(txt).toContain('## Produk');
     expect(txt).toContain('## Products');
   });
   it('links every ID and EN product with absolute urls and no prices', () => {
-    expect(txt.match(/\]\(https:\/\/coverbanserep\.id\/produk\//g)).toHaveLength(produkKeys.length);
-    expect(txt.match(/\]\(https:\/\/coverbanserep\.id\/en\/products\//g)).toHaveLength(produkKeys.length);
+    expect(txt.match(/\]\(https:\/\/coverbanserep\.com\/produk\//g)).toHaveLength(produkKeys.length);
+    expect(txt.match(/\]\(https:\/\/coverbanserep\.com\/en\/products\//g)).toHaveLength(produkKeys.length);
     expect(txt).not.toContain('Rp ');
   });
   it('contains contact info', () => {
@@ -35,7 +35,7 @@ describe('buildLlmsTxt', () => {
 describe('buildLlmsFull', () => {
   it('renders each product with size options, features and faq', () => {
     const out = buildLlmsFull(site, 'id', mk('id'));
-    expect(out).toContain('# coverbanserep.id');
+    expect(out).toContain('# coverbanserep.com');
     expect(out.match(/^## /gm)).toHaveLength(produkKeys.length);
     expect(out).toContain('- Kecil (Ring 15)');
     expect(out).toContain('- Besar\n');
@@ -43,6 +43,6 @@ describe('buildLlmsFull', () => {
     expect(out).toContain('- F1');
     expect(out).toContain('Q?');
     expect(out).toContain('Isi badan spare-tire-cover.');
-    expect(out).toContain('https://coverbanserep.id/produk/cover-ban-serep-premium/');
+    expect(out).toContain('https://coverbanserep.com/produk/cover-ban-serep-premium/');
   });
 });

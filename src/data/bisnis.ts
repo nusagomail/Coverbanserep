@@ -3,7 +3,7 @@
  * Nomor WhatsApp dan alamat sudah dikonfirmasi pemilik; jam operasional belum (lihat docs/fakta-bisnis.md).
  */
 export const bisnis = {
-  nama: 'coverbanserep.id',
+  nama: 'coverbanserep.com',
   waNumber: '6285186800193',
   teleponTampil: '+62 851-8680-0193',
   teleponHref: 'tel:+6285186800193',

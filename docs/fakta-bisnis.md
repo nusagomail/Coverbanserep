@@ -1,4 +1,4 @@
-# Fakta bisnis coverbanserep.id
+# Fakta bisnis coverbanserep.com
 
 Satu-satunya daftar fakta yang boleh dipakai di teks situs. Yang tidak ada di sini jangan ditulis atau dikarang.
 Bila pemilik menjawab pertanyaan terbuka, pindahkan jawabannya ke bagian "Sudah pasti" dan hapus pertanyaannya.
@@ -6,7 +6,8 @@ Bila pemilik menjawab pertanyaan terbuka, pindahkan jawabannya ke bagian "Sudah 
 ## Sudah pasti (dari pemilik)
 
 **Usaha**
-- Merek: coverbanserep.id. Hanya menjual cover ban serep.
+- Merek dan domain: coverbanserep.com (pemilik, 11 Desember 2026; sebelumnya ditulis coverbanserep.id). Hanya menjual
+  cover ban serep.
 - WhatsApp order: +62 851-8680-0193. Alamat: Jl. Intan 1, Cidokom, Gunung Sindur, Kabupaten Bogor, Jawa Barat.
   Data ini ada di `src/data/bisnis.ts`.
 - Tidak memakai Cloudflare Web Analytics. Variabel build `CF_ANALYTICS_TOKEN` tidak dipasang, dan Kebijakan
@@ -22,8 +23,9 @@ Bila pemilik menjawab pertanyaan terbuka, pindahkan jawabannya ke bagian "Sudah 
 - Gratis ongkir ke seluruh Jawa dan Bali; di luar itu ongkir dikonfirmasi lewat WhatsApp.
 
 **Pemesanan**
-- Form pesanan di halaman produk: pembeli memilih Kecil atau Besar (tanpa memilih mobil atau ukuran ban), centang
-  cetak desain bila perlu, isi data pengiriman, lalu pesan terkirim lewat WhatsApp.
+- Tanpa form pesanan (pemilik, 11 Desember 2026). Di halaman produk setiap ukuran punya tombol WhatsApp sendiri yang
+  membuka pesan pesanan terisi (produk, ukuran, warna, harga). Jumlah, cetak desain, dan data pengiriman dilengkapi
+  pembeli di chat. Situs tidak menyimpan data apa pun.
 
 **Teks**
 - Teks beranda dan halaman produk ditulis oleh pemilik. Jangan ditulis ulang kecuali diminta.
@@ -51,6 +53,6 @@ baru, atau dijadikan dasar klaim tambahan.
   custom print, premium, logo, monogram, mockup, finishing, piping, off-road, velg, ring, file, form, order,
   website, via, cookie, material. Tulis "SUV dan Jeep" (J besar), bukan "jip".
 - Tanpa emoji, tanpa tanda seru beruntun, tanpa "terbaik/nomor 1" atau klaim lain yang tidak ada buktinya.
-- Tombol pesanan: "Kirim pesanan via WhatsApp".
+- Tombol pesanan: "Pesan Ukuran Kecil via WhatsApp" dan "Pesan Ukuran Besar via WhatsApp".
 - Ukuran: "di bawah 80 cm, umumnya pada velg R15–R16" (bukan "atau umumnya"). Ring R17 ke atas selalu Ukuran Besar.
 - Versi Inggris memakai ejaan Amerika (tire, color, center, meters) dan tanggal "December 8, 2026".

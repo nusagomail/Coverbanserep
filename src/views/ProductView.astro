@@ -10,7 +10,7 @@ import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import ProductCard from '../components/ProductCard.astro';
 import PostCard from '../components/PostCard.astro';
-import OrderBox from '../components/OrderBox.astro';
+import OrderWa from '../components/OrderWa.astro';
 import WaButton from '../components/WaButton.astro';
 import PilihanUkuran from '../components/PilihanUkuran.astro';
 import Img from '../components/Img.astro';
@@ -31,7 +31,7 @@ const { Content } = await render(entry);
 
 const copy = {
   id: {
-    title: 'Jual Cover Ban Serep Mobil Premium Custom Logo | coverbanserep.id',
+    title: 'Jual Cover Ban Serep Mobil Premium Custom Logo | coverbanserep.com',
     ask: (p: string) => `Tanya ${p} via WhatsApp`,
     facts: ['Gratis cetak logo dan desain custom', 'Gratis ongkir ke Jawa dan Bali'],
     specTitle: 'Spesifikasi Cover Ban Serep Premium',
@@ -44,7 +44,7 @@ const copy = {
     customListTitle: 'Pilihan Desain Custom',
     customList: ['Logo komunitas atau klub mobil.', 'Nama pemilik dan monogram.', 'Logo perusahaan atau armada kendaraan.', 'Tulisan atau desain pribadi.'],
     customCta: 'Konsultasikan Desain Custom Saya',
-    customWa: (p: string) => `Halo coverbanserep.id, saya ingin konsultasi desain custom untuk *${p}*.`,
+    customWa: (p: string) => `Halo coverbanserep.com, saya ingin konsultasi desain custom untuk *${p}*.`,
     sizesTitle: 'Cara Memilih Ukuran Cover Ban Serep Mobil',
     sizesLead: 'Agar cover terpasang dengan tepat, tersedia dua pilihan ukuran berdasarkan diameter ban.',
     sizes: [
@@ -53,14 +53,13 @@ const copy = {
     ],
     sizesNote: 'Ukuran velg bukan satu-satunya penentu diameter keseluruhan ban. Jika masih ragu, kirim kode ukuran ban serep, misalnya 265/70 R17, atau foto dinding ban melalui WhatsApp. Kami bantu memeriksa ukuran sebelum produksi.',
     sizesCta: 'Cek Ukuran Ban via WhatsApp',
-    sizesWa: 'Halo coverbanserep.id, saya ingin cek ukuran cover ban serep untuk mobil saya. Kode ban serep / tipe mobil saya: ',
+    sizesWa: 'Halo coverbanserep.com, saya ingin cek ukuran cover ban serep untuk mobil saya. Kode ban serep / tipe mobil saya: ',
     orderTitle: 'Cara Pesan Cover Ban Serep Premium',
-    orderLead: 'Pemesanan dapat dilakukan melalui form di website dan dilanjutkan melalui WhatsApp.',
+    orderLead: 'Pemesanan dilakukan langsung melalui WhatsApp.',
     order: [
       'Pilih ukuran cover Kecil atau Besar.',
-      'Tentukan jumlah pesanan.',
-      'Isi nama penerima, nomor HP/WhatsApp, dan alamat pengiriman.',
-      'Klik tombol “Kirim pesanan via WhatsApp”.',
+      'Klik tombol “Pesan Ukuran Kecil via WhatsApp” atau “Pesan Ukuran Besar via WhatsApp”.',
+      'Kirim pesan pesanan yang sudah terisi, lalu lengkapi jumlah, desain, dan data pengiriman di chat.',
       'Tim kami memeriksa ukuran dan mengirimkan informasi pembayaran.',
       'Setelah pembayaran, cover diproduksi, diperiksa, dan dikirim dengan nomor resi.',
     ],
@@ -70,7 +69,7 @@ const copy = {
     ctaLabel: 'Kirim Ukuran Ban via WhatsApp',
   },
   en: {
-    title: 'Buy a Premium Car Spare Tire Cover with a Custom Logo | coverbanserep.id',
+    title: 'Buy a Premium Car Spare Tire Cover with a Custom Logo | coverbanserep.com',
     ask: (p: string) => `Ask about the ${p} on WhatsApp`,
     facts: ['Free logo and custom design printing', 'Free shipping to Java and Bali'],
     specTitle: 'Premium Spare Tire Cover Specifications',
@@ -83,7 +82,7 @@ const copy = {
     customListTitle: 'Custom Design Options',
     customList: ['Community or car club logos.', 'Owner names and monograms.', 'Company or fleet logos.', 'Your own lettering or design.'],
     customCta: 'Discuss My Custom Design',
-    customWa: (p: string) => `Hello coverbanserep.id, I would like to discuss a custom design for the *${p}*.`,
+    customWa: (p: string) => `Hello coverbanserep.com, I would like to discuss a custom design for the *${p}*.`,
     sizesTitle: 'How to Choose Your Car Spare Tire Cover Size',
     sizesLead: 'To make sure the cover fits properly, there are two sizes based on the tire diameter.',
     sizes: [
@@ -92,14 +91,13 @@ const copy = {
     ],
     sizesNote: 'The rim size is not the only thing that sets a tire’s overall diameter. If you are unsure, send your spare tire size code, for example 265/70 R17, or a photo of the sidewall on WhatsApp. We help check the size before production.',
     sizesCta: 'Check My Tire Size on WhatsApp',
-    sizesWa: 'Hello coverbanserep.id, I would like to check the spare tire cover size for my car. My spare tire code / car model: ',
+    sizesWa: 'Hello coverbanserep.com, I would like to check the spare tire cover size for my car. My spare tire code / car model: ',
     orderTitle: 'How to Order the Premium Spare Tire Cover',
-    orderLead: 'Order through the form on the website, then continue on WhatsApp.',
+    orderLead: 'Orders are placed directly on WhatsApp.',
     order: [
       'Choose the Small or Large cover.',
-      'Set the quantity.',
-      'Enter the recipient’s name, phone/WhatsApp number and delivery address.',
-      'Click the “Send order on WhatsApp” button.',
+      'Click “Order the Small cover on WhatsApp” or “Order the Large cover on WhatsApp”.',
+      'Send the pre-filled order message, then add the quantity, design and delivery details in the chat.',
       'Our team checks the size and sends the payment details.',
       'After payment, your cover is made, checked and shipped with a tracking number.',
     ],
@@ -172,7 +170,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
             ))}
           </ul>
           <div class="mt-9">
-            <OrderBox locale={locale} product={productName} varian={data.varian} warna={data.warna} />
+            <OrderWa locale={locale} product={productName} varian={data.varian} warna={data.warna} />
           </div>
           <WaButton locale={locale} productName={productName} variant="ghost" label={copy.ask(productName)} class="mt-4 h-auto w-full whitespace-normal" />
         </div>

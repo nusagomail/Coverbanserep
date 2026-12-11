@@ -33,7 +33,7 @@ const path = pagePath('home', locale);
 
 const copy = {
   id: {
-    title: 'Cover Ban Serep Mobil Premium & Custom Logo | coverbanserep.id',
+    title: 'Cover Ban Serep Mobil Premium & Custom Logo | coverbanserep.com',
     description:
       'Jual cover ban serep mobil premium untuk SUV dan Jeep. Bahan kulit sintetis tebal, ukuran disesuaikan, gratis cetak logo, dan gratis ongkir Jawa & Bali.',
     eyebrow: 'Cover ban serep premium & custom untuk SUV dan Jeep',
@@ -59,7 +59,7 @@ const copy = {
     ],
     sizesNote: 'Masih ragu menentukan ukuran? Kirim foto kode ukuran pada dinding ban serep melalui WhatsApp. Kami bantu memeriksa ukuran sebelum produksi.',
     sizesCta: 'Cek Ukuran Cover Ban Saya',
-    sizesWa: 'Halo coverbanserep.id, saya ingin cek ukuran cover ban serep untuk mobil saya. Kode ban serep / tipe mobil saya: ',
+    sizesWa: 'Halo coverbanserep.com, saya ingin cek ukuran cover ban serep untuk mobil saya. Kode ban serep / tipe mobil saya: ',
     sizeLink: 'Cara membaca ukuran ban',
     productTitle: 'Cover Ban Serep Premium dengan Desain Custom',
     productText: [
@@ -77,11 +77,11 @@ const copy = {
       { title: 'Tali Elastis dan Pengunci', text: 'Tali elastis dan pengunci di bagian belakang membantu menjaga posisi cover tetap rapat pada ban.' },
     ],
     flowTitle: 'Pesan Cover Ban Serep dengan Mudah melalui WhatsApp',
-    flowLead: 'Pilih ukuran cover, lengkapi data pengiriman, lalu kirim pesanan melalui WhatsApp. Tim kami akan membantu memeriksa ukuran dan mengirimkan informasi pembayaran.',
+    flowLead: 'Pilih ukuran cover, lalu kirim pesanan langsung melalui WhatsApp. Tim kami akan membantu memeriksa ukuran dan mengirimkan informasi pembayaran.',
     flow: [
       { title: 'Pilih ukuran cover', text: 'Tentukan Ukuran Kecil atau Ukuran Besar.' },
-      { title: 'Lengkapi data pengiriman', text: 'Isi nama penerima, nomor WhatsApp, dan alamat lengkap.' },
-      { title: 'Kirim pesanan', text: 'Website akan menyusun detail pesanan untuk dikirim melalui WhatsApp.' },
+      { title: 'Kirim pesanan via WhatsApp', text: 'Tombol pesan membuka WhatsApp dengan detail pesanan yang sudah terisi.' },
+      { title: 'Lengkapi data pengiriman', text: 'Tulis nama penerima, nomor WhatsApp, dan alamat lengkap di chat.' },
       { title: 'Konfirmasi, produksi, dan pengiriman', text: 'Setelah pembayaran, cover diproduksi, diperiksa, lalu dikirim dengan nomor resi.' },
     ],
     flowNote: 'Gratis ongkir berlaku untuk pengiriman ke wilayah Jawa dan Bali.',
@@ -103,7 +103,7 @@ const copy = {
     ctaLabel: 'Kirim Ukuran Ban via WhatsApp',
   },
   en: {
-    title: 'Premium Car Spare Tire Covers with Custom Logos | coverbanserep.id',
+    title: 'Premium Car Spare Tire Covers with Custom Logos | coverbanserep.com',
     description:
       'Premium car spare tire covers for SUVs and Jeeps. Thick synthetic leather, sized to your tire, free logo printing and free shipping to Java & Bali.',
     eyebrow: 'Premium & custom spare tire covers for SUVs and Jeeps',
@@ -129,7 +129,7 @@ const copy = {
     ],
     sizesNote: 'Still unsure which size? Send a photo of the size code on your spare tire’s sidewall on WhatsApp. We help check the size before production.',
     sizesCta: 'Check My Cover Size',
-    sizesWa: 'Hello coverbanserep.id, I would like to check the spare tire cover size for my car. My spare tire code / car model: ',
+    sizesWa: 'Hello coverbanserep.com, I would like to check the spare tire cover size for my car. My spare tire code / car model: ',
     sizeLink: 'How to read your tire size',
     productTitle: 'Premium Spare Tire Covers with Custom Designs',
     productText: [
@@ -147,11 +147,11 @@ const copy = {
       { title: 'Elastic Strap and Fastener', text: 'An elastic strap and fastener at the back help keep the cover snug on the tire.' },
     ],
     flowTitle: 'Order Your Spare Tire Cover Easily on WhatsApp',
-    flowLead: 'Choose a cover size, add your delivery details, then send the order on WhatsApp. Our team checks the size and sends you the payment details.',
+    flowLead: 'Choose a cover size, then send your order directly on WhatsApp. Our team checks the size and sends you the payment details.',
     flow: [
       { title: 'Choose the cover size', text: 'Pick Small or Large.' },
-      { title: 'Add delivery details', text: 'Enter the recipient’s name, WhatsApp number and full address.' },
-      { title: 'Send the order', text: 'The website writes up your order, ready to send on WhatsApp.' },
+      { title: 'Send the order on WhatsApp', text: 'The order button opens WhatsApp with your order details already written.' },
+      { title: 'Add delivery details', text: 'Write the recipient’s name, WhatsApp number and full address in the chat.' },
       { title: 'Confirmation, production and delivery', text: 'After payment, your cover is made, checked and shipped with a tracking number.' },
     ],
     flowNote: 'Free shipping applies to deliveries in Java and Bali.',
@@ -180,8 +180,8 @@ const demoVarian = demo.data.varian.find((v) => v.ukuran === ukuranCover({ lebar
 const demoMessage = waOrderText(locale, {
   product: demo.data.nama,
   variant: demoVarian.nama,
+  price: demoVarian.harga,
   color: demo.data.warna[0],
-  qty: 1,
 });
 ---
 <BaseLayout
@@ -314,7 +314,7 @@ const demoMessage = waOrderText(locale, {
       <figure class="rounded-(--radius-card) bg-surface-2 p-4 sm:p-6 lg:mt-24" aria-hidden="true">
         <div class="flex items-center gap-3 rounded-[3px] bg-[#0e1012] px-4 py-3 text-[#eef0f2]">
           <svg class="size-9" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.2" fill="none" stroke="#eef0f2" stroke-width="5" stroke-dasharray="3.1 1.25" /><circle cx="18" cy="18" r="9.5" fill="none" stroke="#eef0f2" stroke-width="1.7" /><circle cx="18" cy="18" r="5" fill="#2453ff" /></svg>
-          <span class="text-sm font-semibold">coverbanserep.id</span>
+          <span class="text-sm font-semibold">coverbanserep.com</span>
         </div>
         <div class="mt-4 ml-auto max-w-[92%] rounded-[6px] rounded-tr-none bg-[#d9fdd3] p-4 text-sm leading-relaxed whitespace-pre-line text-[#111b21] shadow-sm dark:bg-[#005c4b] dark:text-[#e9edef]">
           {demoMessage}

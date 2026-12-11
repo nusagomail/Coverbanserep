@@ -60,7 +60,7 @@ describe('jsonld', () => {
   it('blog', () => {
     const d = new Date('2026-01-02T00:00:00Z');
     const b: any = blogPostingJsonLd(site, { judul: 'J', deskripsi: 'D', path: '/blog/j/', terbit: d, gambar: '/i.png', locale: 'id' });
-    expect(b.author.name).toBe('Tim coverbanserep.id');
+    expect(b.author.name).toBe('Tim coverbanserep.com');
     expect(b.datePublished).toBe(d.toISOString());
     expect(b.dateModified).toBe(d.toISOString());
     expect(b.inLanguage).toBe('id');

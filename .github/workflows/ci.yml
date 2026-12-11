@@ -57,7 +57,7 @@ jobs:
       - name: Build production
         run: npm run build
         env:
-          SITE_URL: https://coverbanserep.id
+          SITE_URL: https://coverbanserep.com
       - name: Start local server
         run: |
           nohup npx wrangler dev --port 8787 > wrangler.log 2>&1 &

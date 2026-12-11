@@ -20,110 +20,31 @@ test('product page asks about the product on WhatsApp', async ({ page }) => {
   await expect(hero).toHaveAttribute('fetchpriority', 'high');
 });
 
-test('order form shows prices, totals and shipping, and writes them into the message', async ({ page }) => {
+test('each size opens WhatsApp with a pre-filled order, without a form', async ({ page }) => {
   await page.goto('/produk/cover-ban-serep-premium/');
   const box = page.locator('[data-order]');
-  const link = box.locator('[data-order-link]');
+  await expect(box.locator('input, select, textarea')).toHaveCount(0);
 
-  // No size is chosen up front: the buyer picks Small or Large, nothing about the car is asked.
-  await expect(box.getByRole('radio', { name: /Ukuran Kecil/ })).not.toBeChecked();
-  await expect(box.getByRole('radio', { name: /Ukuran Besar/ })).not.toBeChecked();
-  await expect(box.locator('[data-sum-total]')).toHaveText('–');
-  await expect(box.getByLabel('Mobil', { exact: true })).toHaveCount(0);
-  await expect(box.locator('select')).toHaveCount(1); // provinsi only
+  const kecil = box.locator('[data-ukuran="kecil"]').getByRole('link', { name: 'Pesan Ukuran Kecil via WhatsApp' });
+  const besar = box.locator('[data-ukuran="besar"]').getByRole('link', { name: 'Pesan Ukuran Besar via WhatsApp' });
+  await expect(kecil).toBeVisible();
+  await expect(besar).toHaveAttribute('target', '_blank');
+  await expect(box.locator('[data-ukuran="kecil"]')).toContainText('Rp 799.000');
+  await expect(box.locator('[data-ukuran="besar"]')).toContainText('Rp 999.000');
 
-  await box.locator('label', { hasText: 'Ukuran Kecil' }).click();
-  await expect(box.locator('[data-sum-total]')).toHaveText('Rp 799.000');
-  let msg = await waText(link);
-  expect(msg).toContain('Ukuran cover: Ukuran Kecil\n');
-  expect(msg).not.toMatch(/Mobil|Ukuran ban/);
-
-  await box.locator('label', { hasText: 'Ukuran Besar' }).click();
-  // Only black: no colour choice is shown, but the message names it.
-  await expect(box.getByRole('radiogroup', { name: 'Warna' })).toHaveCount(0);
-  await box.getByRole('button', { name: 'Tambah jumlah' }).click();
-  await expect(box.locator('[data-sum-subtotal]')).toHaveText('2 × Rp 999.000');
-  await expect(box.locator('[data-sum-total]')).toHaveText('Rp 1.998.000');
-
-  await box.getByLabel('Provinsi').selectOption('Jawa Tengah');
-  await expect(box.locator('[data-sum-ship]')).toHaveText('Gratis');
-  msg = await waText(link);
-  expect(msg).toContain('*Cover Ban Serep Premium*\nUkuran cover: Ukuran Besar');
-  expect(msg).toContain('Warna: Hitam');
-  expect(msg).toContain('Harga: 2 × Rp 999.000\nOngkir: Gratis (Jawa & Bali)\n*Total: Rp 1.998.000*');
-
-  await box.getByLabel('Provinsi').selectOption('Sulawesi Selatan');
-  await expect(box.locator('[data-sum-ship]')).toHaveText('Dikonfirmasi via WhatsApp');
-  await expect(box.locator('[data-sum-total]')).toHaveText('Rp 1.998.000 + ongkir');
-
-  await box.getByRole('spinbutton', { name: 'Jumlah' }).fill('0');
-  await box.getByRole('spinbutton', { name: 'Jumlah' }).blur();
-  await expect(box.getByRole('spinbutton', { name: 'Jumlah' })).toHaveValue('1');
+  expect(await waText(kecil)).toContain('*Cover Ban Serep Premium*\nUkuran cover: Ukuran Kecil\nWarna: Hitam\nHarga: Rp 799.000\nJumlah: 1');
+  const msg = await waText(besar);
+  expect(msg).toContain('Ukuran cover: Ukuran Besar\nWarna: Hitam\nHarga: Rp 999.000');
+  expect(msg).toContain('*Data pengiriman*\nNama penerima: ');
 });
 
-test('the order is only sent once the delivery details are complete', async ({ page, context }) => {
-  await page.goto('/produk/cover-ban-serep-premium/');
-  const box = page.locator('[data-order]');
-  const link = box.locator('[data-order-link]');
-
-  // No size and no details: no WhatsApp tab opens, the size group is flagged and focused first.
-  let opened = false;
-  context.on('page', () => (opened = true));
-  await link.click();
-  await expect(box.locator('[data-order-error]')).toBeVisible();
-  await expect(box.locator('[data-size-group]')).toHaveAttribute('aria-invalid', 'true');
-  await expect(box.getByRole('radio', { name: /Ukuran Kecil/ })).toBeFocused();
-
-  // Size chosen, details still missing: the delivery fields are flagged and the first one is focused.
-  await box.locator('label', { hasText: 'Ukuran Besar' }).click();
-  await expect(box.locator('[data-size-group]')).not.toHaveAttribute('aria-invalid');
-  await link.click();
-  await expect(box.getByLabel('Nama penerima')).toHaveAttribute('aria-invalid', 'true');
-  await expect(box.getByLabel('Nama penerima')).toBeFocused();
-  await expect(box.getByLabel('Provinsi')).toHaveAttribute('aria-invalid', 'true');
-  expect(opened).toBe(false);
-
-  await box.getByLabel('Nama penerima').fill('Andi Pratama');
-  await expect(box.getByLabel('Nama penerima')).not.toHaveAttribute('aria-invalid');
-  await box.getByLabel('Nomor HP / WhatsApp').fill('0812 3456 7890');
-  await box.getByLabel('Alamat lengkap').fill('Jl. Melati No. 5, RT 02/RW 03, Cidokom');
-  await box.getByLabel('Kecamatan, kota/kabupaten').fill('Gunung Sindur, Kab. Bogor');
-  await box.getByLabel('Provinsi').selectOption('Jawa Barat');
-  await box.getByLabel(/Kode pos/).fill('16340');
-  await box.getByLabel(/Catatan/).fill('Mohon kabari sebelum kirim');
-
-  const msg = await waText(link);
-  expect(msg).toContain(
-    [
-      '*Data pengiriman*',
-      'Nama penerima: Andi Pratama',
-      'No. HP: 0812 3456 7890',
-      'Alamat: Jl. Melati No. 5, RT 02/RW 03, Cidokom',
-      'Kecamatan, kota/kabupaten: Gunung Sindur, Kab. Bogor',
-      'Provinsi: Jawa Barat',
-      'Kode pos: 16340',
-      'Catatan: Mohon kabari sebelum kirim',
-    ].join('\n'),
-  );
-
-  // Complete: the click goes through and opens WhatsApp in a new tab (offline here, so only the tab is checked).
-  const [wa] = await Promise.all([context.waitForEvent('page'), link.click()]);
-  expect(await link.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/6285186800193\?text=/);
-  await expect(box.locator('[data-order-error]')).toBeHidden();
-  await wa.close();
-});
-
-test('ticking the print option asks the customer to send a design', async ({ page }) => {
+test('english order buttons use the english size names', async ({ page }) => {
   await page.goto('/en/products/spare-tire-cover/');
-  const box = page.locator('[data-order]');
-  const link = box.locator('[data-order-link]');
-  expect(await waText(link)).not.toContain('design/logo');
-  await box.locator('label', { hasText: 'Small' }).first().click();
-  await box.getByLabel(/Print my own logo or design/).check();
+  const link = page.locator('[data-order] [data-ukuran="kecil"]').getByRole('link', { name: 'Order the Small cover on WhatsApp' });
   const msg = await waText(link);
   expect(msg).toContain('I would like to order:\n\n*Premium Spare Tire Cover*');
   expect(msg).toContain('Cover size: Small\n');
-  expect(msg).toContain("Printed design: Yes (free), I'll send my design/logo in this chat");
+  expect(msg).toContain('Printed logo/design (free): yes/no');
 });
 
 test('english product page uses the english name in WhatsApp text', async ({ page }) => {

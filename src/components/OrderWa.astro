@@ -1,0 +1,60 @@
+---
+/**
+ * Order box on the product page: one card per cover size with its price and a WhatsApp button that opens a
+ * pre-filled order for that size. There is no order form (owner's decision): quantity, print and delivery
+ * details are settled in the chat. Prices may only show on the home and product pages.
+ */
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { rupiah } from '../lib/format';
+import { waOrderLink } from '../lib/whatsapp';
+import type { UkuranCover } from '../data/ukuran-ban';
+import WaButton from './WaButton.astro';
+
+interface Props {
+  locale: Locale;
+  product: string;
+  /** Cover sizes with their price: kecil first, then besar. */
+  varian: { ukuran: UkuranCover; nama: string; catatan?: string; harga: number }[];
+  warna: string[];
+  id?: string;
+}
+const { locale, product, varian, warna, id = 'pesan' } = Astro.props;
+const d = t(locale).product;
+const c = {
+  id: {
+    order: (size: string) => `Pesan ${size} via WhatsApp`,
+    print: 'Cetak logo atau desain sendiri tanpa biaya tambahan: kirim desainnya di chat, mockup disetujui sebelum dicetak.',
+    sizeHelp: 'Ragu? Lihat kode di dinding ban serep: ring R17 ke atas berarti Ukuran Besar. Atau tanyakan tipe mobil Anda di chat, kami cek sebelum produksi.',
+  },
+  en: {
+    order: (size: string) => `Order the ${size} cover on WhatsApp`,
+    print: 'Print your own logo or design at no extra cost: send the design in the chat and approve a mockup before printing.',
+    sizeHelp: 'Not sure? Check the code on the spare tire’s sidewall: an R17 rim or larger takes the Large cover. Or ask about your car in the chat and we check before production.',
+  },
+}[locale];
+---
+<section id={id} aria-labelledby={`${id}-title`} class="card scroll-mt-24 p-6 sm:p-8" data-order>
+  <h2 id={`${id}-title`} class="text-2xl">{d.orderTitle}</h2>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{d.orderNote}</p>
+  <ul class="mt-7 grid gap-4">
+    {varian.map((v) => (
+      <li class="grid gap-4 rounded-[3px] border border-border p-5" data-ukuran={v.ukuran}>
+        <div>
+          <p class="flex flex-wrap items-baseline justify-between gap-x-3 font-semibold">
+            {v.nama}<span class="price tabular-nums">{rupiah(v.harga)}</span>
+          </p>
+          {v.catatan && <p class="mt-1 text-[0.8125rem] leading-relaxed text-muted">{v.catatan}</p>}
+        </div>
+        <WaButton
+          locale={locale}
+          label={c.order(v.nama)}
+          href={waOrderLink(locale, { product, variant: v.nama, price: v.harga, color: warna[0] })}
+          class="h-auto w-full whitespace-normal"
+        />
+      </li>
+    ))}
+  </ul>
+  <p class="mt-5 text-[0.8125rem] leading-relaxed text-muted">{c.sizeHelp}</p>
+  <p class="mt-3 text-[0.8125rem] leading-relaxed text-muted">{c.print} {d.shippingNote}</p>
+</section>

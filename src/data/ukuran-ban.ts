@@ -1,6 +1,6 @@
 /**
  * Spare tire size rules. Only two covers are made: kecil (small) and besar (large).
- * The buyer picks one in the order form; these helpers explain the rule on the site
+ * The buyer picks one on the product page; these helpers explain the rule on the site
  * (tire size code -> outer diameter -> cover size).
  */
 

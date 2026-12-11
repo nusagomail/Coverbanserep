@@ -1,6 +1,6 @@
 ---
 name: tulis-artikel
-description: Gunakan saat menulis atau mengubah artikel blog coverbanserep.id. Membuat pasangan ID dan EN dengan frontmatter yang benar, mendaftarkan kata kunci, memasang link internal, dan memeriksa hasilnya.
+description: Gunakan saat menulis atau mengubah artikel blog coverbanserep.com. Membuat pasangan ID dan EN dengan frontmatter yang benar, mendaftarkan kata kunci, memasang link internal, dan memeriksa hasilnya.
 ---
 
 # Menulis artikel blog

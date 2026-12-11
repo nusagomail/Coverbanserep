@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildRobots } from '../../src/lib/robots';
 
-const site = new URL('https://coverbanserep.id');
+const site = new URL('https://coverbanserep.com');
 const bots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended'];
 
 describe('buildRobots', () => {
@@ -13,7 +13,7 @@ describe('buildRobots', () => {
     const txt = buildRobots(site, true);
     expect(txt).toContain('User-agent: *\nAllow: /');
     for (const b of bots) expect(txt).toContain(`User-agent: ${b}\nAllow: /`);
-    expect(txt).toContain('Sitemap: https://coverbanserep.id/sitemap-index.xml');
+    expect(txt).toContain('Sitemap: https://coverbanserep.com/sitemap-index.xml');
     expect(txt).not.toContain('Disallow');
   });
 });

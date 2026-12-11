@@ -11,7 +11,7 @@ function run(cmd, args, env = {}) {
 
 for (const [url, outDir] of [
   ['https://coverbanserep.abc.workers.dev', 'dist-preview'],
-  ['https://coverbanserep.id', 'dist'],
+  ['https://coverbanserep.com', 'dist'],
 ]) {
   rmSync(outDir, { recursive: true, force: true });
   run('npx', ['astro', 'build', '--outDir', outDir], { SITE_URL: url });

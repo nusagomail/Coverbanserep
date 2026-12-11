@@ -46,7 +46,7 @@ const ld = [orgJsonLd(site, locale), ...jsonld];
     <link rel="manifest" href="/site.webmanifest" />
     <slot name="head" />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="alternate" type="application/rss+xml" title={`coverbanserep.id Blog (${locale.toUpperCase()})`} href={locale === 'id' ? '/rss.xml' : '/en/rss.xml'} />
+    <link rel="alternate" type="application/rss+xml" title={`coverbanserep.com Blog (${locale.toUpperCase()})`} href={locale === 'id' ? '/rss.xml' : '/en/rss.xml'} />
     <Seo
       title={title}
       description={description}

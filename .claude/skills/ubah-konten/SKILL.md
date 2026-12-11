@@ -1,6 +1,6 @@
 ---
 name: ubah-konten
-description: Gunakan saat mengubah teks, judul, FAQ, spesifikasi, harga, ukuran, atau foto di situs coverbanserep.id (beranda, halaman produk, tentang, kontak, privasi, koleksi). Memastikan ID dan EN berubah bersamaan, kata kunci dan aturan harga tetap terpenuhi, dan tidak ada klaim baru di luar docs/fakta-bisnis.md.
+description: Gunakan saat mengubah teks, judul, FAQ, spesifikasi, harga, ukuran, atau foto di situs coverbanserep.com (beranda, halaman produk, tentang, kontak, privasi, koleksi). Memastikan ID dan EN berubah bersamaan, kata kunci dan aturan harga tetap terpenuhi, dan tidak ada klaim baru di luar docs/fakta-bisnis.md.
 ---
 
 # Mengubah konten situs
