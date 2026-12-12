@@ -16,8 +16,10 @@ Bila pemilik menjawab pertanyaan terbuka, pindahkan jawabannya ke bagian "Sudah 
 
 **Produk**
 - Satu produk saja: Cover Ban Serep Premium. Warna hanya hitam polos.
-- Dua ukuran dengan harga tetap: **Kecil Rp 549.000** dan **Besar Rp 659.000** (pemilik, 11 Desember 2026;
-  sebelumnya Rp 799.000 dan Rp 999.000).
+- Dua ukuran dengan harga coret (pemilik, 12 Desember 2026): **Kecil Rp 429.000** (harga normal Rp 549.000) dan
+  **Besar Rp 479.000** (harga normal Rp 599.000). Harga normal tampil dicoret di depan harga yang berlaku; pesan
+  WhatsApp dan JSON-LD memakai harga yang berlaku. Pemilik menyebut ukurannya L dan XL; di situs tetap Kecil dan Besar.
+  Sebelumnya Rp 549.000 / Rp 659.000 (11 Desember 2026) dan Rp 799.000 / Rp 999.000.
 - Ukuran Besar untuk ban berdiameter 80 cm (800 mm) ke atas atau ring R17–R20, selain itu Ukuran Kecil
   (aturan di `src/data/ukuran-ban.ts`).
 - Jimny dan Katana dengan ban standar masuk Ukuran Kecil; yang sudah memakai ban besar 32 inci ke atas masuk

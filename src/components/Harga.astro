@@ -1,0 +1,31 @@
+---
+/**
+ * A cover price. When the size has a regular price (hargaNormal), it shows struck through before the price that
+ * applies, with screen-reader labels. Prices may only show on the home and product pages.
+ */
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { rupiah } from '../lib/format';
+
+interface Props {
+  locale: Locale;
+  harga: number;
+  hargaNormal?: number;
+  class?: string;
+  /** Colour of the struck-through price: text-muted on light cards, text-panel-muted on the dark panel. */
+  coretClass?: string;
+}
+
+const { locale, harga, hargaNormal, class: cls, coretClass = 'text-muted' } = Astro.props;
+const T = t(locale).product;
+---
+<span class:list={['inline-flex flex-wrap items-baseline gap-x-2', cls]}>
+  {hargaNormal && (
+    <>
+      <span class="sr-only">{T.priceRegular}</span>
+      <s class:list={['price text-[0.8em] font-semibold decoration-1', coretClass]}>{rupiah(hargaNormal)}</s>
+      <span class="sr-only">{T.priceNow}</span>
+    </>
+  )}
+  <span class="price tabular-nums">{rupiah(harga)}</span>
+</span>

@@ -6,16 +6,16 @@
  */
 import type { Locale } from '../i18n/ui';
 import { t } from '../i18n/ui';
-import { rupiah } from '../lib/format';
 import { waOrderLink } from '../lib/whatsapp';
 import type { UkuranCover } from '../data/ukuran-ban';
 import WaButton from './WaButton.astro';
+import Harga from './Harga.astro';
 
 interface Props {
   locale: Locale;
   product: string;
   /** Cover sizes with their price: kecil first, then besar. */
-  varian: { ukuran: UkuranCover; nama: string; catatan?: string; harga: number }[];
+  varian: { ukuran: UkuranCover; nama: string; catatan?: string; harga: number; hargaNormal?: number }[];
   warna: string[];
   id?: string;
 }
@@ -42,7 +42,7 @@ const c = {
       <li class="grid gap-4 rounded-[3px] border border-border p-5" data-ukuran={v.ukuran}>
         <div>
           <p class="flex flex-wrap items-baseline justify-between gap-x-3 font-semibold">
-            {v.nama}<span class="price tabular-nums">{rupiah(v.harga)}</span>
+            {v.nama}<Harga locale={locale} harga={v.harga} hargaNormal={v.hargaNormal} />
           </p>
           {v.catatan && <p class="mt-1 text-[0.8125rem] leading-relaxed text-muted">{v.catatan}</p>}
         </div>

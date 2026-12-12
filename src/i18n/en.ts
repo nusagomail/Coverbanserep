@@ -43,6 +43,8 @@ export const en: Dict = {
     en: 'English',
   },
   product: {
+    priceRegular: 'Regular price',
+    priceNow: 'now',
     gallery: 'Product photo gallery',
     galleryPrev: 'Previous photo',
     galleryNext: 'Next photo',

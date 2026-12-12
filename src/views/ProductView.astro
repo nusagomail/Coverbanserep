@@ -15,7 +15,7 @@ import WaButton from '../components/WaButton.astro';
 import PilihanUkuran from '../components/PilihanUkuran.astro';
 import Img from '../components/Img.astro';
 import { waUrl } from '../lib/whatsapp';
-import { rupiah } from '../lib/format';
+import Harga from '../components/Harga.astro';
 import { t, type Locale } from '../i18n/ui';
 import { pagePath, productPath } from '../i18n/routes';
 import { getPosts, getProdukByKey, produkAlternates, type ProdukEntry } from '../lib/content';
@@ -163,7 +163,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
           ))}
           <ul class="mt-7 grid gap-2 border-t border-border pt-6 text-[0.9375rem]">
             {data.varian.map((v) => (
-              <li class="flex items-center gap-3"><span class="h-px w-5 bg-accent" aria-hidden="true"></span><span>{v.nama}: <strong class="price">{rupiah(v.harga)}</strong></span></li>
+              <li class="flex items-center gap-3"><span class="h-px w-5 bg-accent" aria-hidden="true"></span><span>{v.nama}: <strong><Harga locale={locale} harga={v.harga} hargaNormal={v.hargaNormal} /></strong></span></li>
             ))}
             {copy.facts.map((f) => (
               <li class="flex items-center gap-3"><span class="h-px w-5 bg-accent" aria-hidden="true"></span>{f}</li>
@@ -228,7 +228,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
     id="ukuran"
     title={copy.sizesTitle}
     lead={copy.sizesLead}
-    sizes={copy.sizes.map((s, i) => ({ ...s, harga: data.varian[i]!.harga }))}
+    sizes={copy.sizes.map((s, i) => ({ ...s, harga: data.varian[i]!.harga, hargaNormal: data.varian[i]!.hargaNormal }))}
     note={copy.sizesNote}
     ctaLabel={copy.sizesCta}
     ctaHref={waUrl(copy.sizesWa)}

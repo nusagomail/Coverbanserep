@@ -93,7 +93,7 @@ const copy = {
     faq: [
       { tanya: 'Bagaimana cara mengetahui ukuran cover ban serep yang tepat?', jawab: 'Periksa kode ukuran pada dinding ban serep, misalnya 265/70 R17. Anda juga dapat mengirim foto kode tersebut melalui WhatsApp agar kami bantu memeriksa pilihan ukuran sebelum produksi.' },
       { tanya: 'Apa perbedaan cover ban serep ukuran Kecil dan Besar?', jawab: 'Ukuran Kecil ditujukan untuk ban berdiameter di bawah 80 cm, umumnya pada velg R15–R16. Ukuran Besar ditujukan untuk ban berdiameter 80 cm ke atas, umumnya pada velg R17–R20. Diameter ban tetap perlu diperiksa untuk memastikan pilihan yang tepat.' },
-      { tanya: 'Berapa harga cover ban serep premium?', jawab: 'Harga cover ban serep premium adalah Rp 549.000 untuk Ukuran Kecil dan Rp 659.000 untuk Ukuran Besar.' },
+      { tanya: 'Berapa harga cover ban serep premium?', jawab: 'Harga cover ban serep premium adalah Rp 429.000 untuk Ukuran Kecil (harga normal Rp 549.000) dan Rp 479.000 untuk Ukuran Besar (harga normal Rp 599.000).' },
       { tanya: 'Apakah cover ban serep bisa dicetak dengan logo sendiri?', jawab: 'Bisa. Cover dapat diberi logo komunitas, nama, monogram, atau desain pilihan Anda. Mockup akan dikirim untuk diperiksa sebelum produksi.' },
       { tanya: 'Apakah cetak logo dikenakan biaya tambahan?', jawab: 'Tidak. Cetak logo atau desain custom tersedia tanpa biaya tambahan. Kami buatkan mockup desain untuk Anda setujui sebelum dicetak.' },
       { tanya: 'Apakah tersedia pengiriman ke luar Pulau Jawa?', jawab: 'Pengiriman tersedia ke seluruh Indonesia. Gratis ongkir berlaku untuk wilayah Jawa dan Bali. Di luar Jawa dan Bali, ongkir disubsidi Rp 25.000 dan sisanya diinformasikan saat konfirmasi pesanan.' },
@@ -163,7 +163,7 @@ const copy = {
     faq: [
       { tanya: 'How do I find the right spare tire cover size?', jawab: 'Check the size code on your spare tire’s sidewall, for example 265/70 R17. You can also send a photo of the code on WhatsApp and we help check the size before production.' },
       { tanya: 'What is the difference between the Small and Large covers?', jawab: 'The Small cover is for tires under 80 cm across, usually on R15–R16 rims. The Large cover is for tires 80 cm across or more, usually on R17–R20 rims. The tire diameter still needs checking to be sure of the right choice.' },
-      { tanya: 'How much is the premium spare tire cover?', jawab: 'The premium spare tire cover costs Rp 549.000 for the Small size and Rp 659.000 for the Large size.' },
+      { tanya: 'How much is the premium spare tire cover?', jawab: 'The premium spare tire cover costs Rp 429.000 for the Small size (regular price Rp 549.000) and Rp 479.000 for the Large size (regular price Rp 599.000).' },
       { tanya: 'Can the spare tire cover be printed with my own logo?', jawab: 'Yes. The cover can carry a club logo, a name, a monogram or a design of your choice. We send a mockup for you to check before production.' },
       { tanya: 'Is there an extra charge for logo printing?', jawab: 'No. Logo and custom design printing comes at no extra cost. We make a mockup of your design for approval before printing.' },
       { tanya: 'Do you ship outside Java?', jawab: 'We ship anywhere in Indonesia. Shipping is free to Java and Bali. Outside Java and Bali, we cover Rp 25.000 of the shipping cost and confirm the rest along with your order.' },
@@ -240,7 +240,7 @@ const demoMessage = waOrderText(locale, {
     id="ukuran"
     title={copy.sizesTitle}
     lead={copy.sizesLead}
-    sizes={copy.sizes.map((s, i) => ({ ...s, harga: demo.data.varian[i]!.harga }))}
+    sizes={copy.sizes.map((s, i) => ({ ...s, harga: demo.data.varian[i]!.harga, hargaNormal: demo.data.varian[i]!.hargaNormal }))}
     note={copy.sizesNote}
     ctaLabel={copy.sizesCta}
     ctaHref={waUrl(copy.sizesWa)}

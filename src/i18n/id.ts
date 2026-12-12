@@ -42,6 +42,8 @@ export const id = {
     en: 'English',
   },
   product: {
+    priceRegular: 'Harga normal',
+    priceNow: 'harga sekarang',
     gallery: 'Galeri foto produk',
     galleryPrev: 'Foto sebelumnya',
     galleryNext: 'Foto berikutnya',
