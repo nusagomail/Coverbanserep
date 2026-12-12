@@ -405,3 +405,11 @@
     font-weight: 600;
   }
 }
+
+/* Slide galeri produk: bisa digeser tanpa menampilkan scrollbar. */
+.tanpa-scrollbar {
+  scrollbar-width: none;
+}
+.tanpa-scrollbar::-webkit-scrollbar {
+  display: none;
+}

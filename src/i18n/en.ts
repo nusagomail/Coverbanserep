@@ -43,6 +43,11 @@ export const en: Dict = {
     en: 'English',
   },
   product: {
+    gallery: 'Product photo gallery',
+    galleryPrev: 'Previous photo',
+    galleryNext: 'Next photo',
+    galleryThumbs: 'Choose a photo',
+    galleryPhoto: 'Photo {i} of {n}',
     from: 'From',
     uses: 'Made for',
     features: 'Materials and details',
