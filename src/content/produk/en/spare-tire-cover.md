@@ -67,7 +67,7 @@ varian:
     harga: 549000
   - ukuran: besar
     nama: Large
-    catatan: "Tires 80 cm or more, or on R17–R20 rims: e.g. Wrangler, Defender, G-Class, FJ Cruiser, Prado"
+    catatan: "Tires 80 cm or more, or on R17–R20 rims: e.g. Wrangler, Defender, G-Class, FJ Cruiser, Prado, plus a Jimny or Katana on 32-inch or larger tires"
     harga: 659000
 warna:
   - Black
