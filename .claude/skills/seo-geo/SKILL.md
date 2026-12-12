@@ -108,9 +108,11 @@ Ukuran yang paling jujur tetap jumlah chat WhatsApp yang masuk, bukan jumlah sit
 - Harga hanya di tempat yang diizinkan `CLAUDE.md`. Di JSON-LD `Product`, setiap `Offer` memakai `price` = harga
   sekarang dari `varian`; harga normal masuk `priceSpecification` bertipe `UnitPriceSpecification` dengan
   `priceType: https://schema.org/StrikethroughPrice` (`src/lib/jsonld.ts`). Jangan memberi `priceType` pada harga
-  sekarang. `priceValidUntil`/`validThrough` hanya bila promo benar-benar punya tanggal akhir; tanggal yang lewat membuat
-  listing tidak tampil.
-- Harga coret harus harga yang pernah benar-benar berlaku (UU 8/1999 Pasal 9, 10, dan 62 melarang diskon palsu).
+  sekarang. Akhir masa diskon dari `diskonSampai` di frontmatter produk menjadi `priceValidUntil`; tanggal yang lewat
+  membuat listing tidak tampil, jadi tes hasil build gagal setelah tanggal itu sampai harga diperbarui.
+- Harga coret harus harga normal yang sungguh ditetapkan dan diskonnya punya batas waktu yang benar-benar ditepati
+  (UU 8/1999 Pasal 9, 10, dan 62 melarang diskon palsu). Setelah `diskonSampai`, kembali ke harga normal atau perpanjang
+  dengan tanggal baru atas permintaan pemilik. Jangan menyebutnya "promo pembukaan".
 - `availability`, `shippingDetails`, dan `hasMerchantReturnPolicy` hanya bila faktanya tercatat di
   `docs/fakta-bisnis.md` (saat ini belum ada data stok, waktu produksi, atau retur).
 - Foto atau mockup buatan AI wajib diberi label dan metadata IPTC `TrainedAlgorithmicMedia`.

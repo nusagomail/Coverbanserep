@@ -71,6 +71,8 @@ varian:
     catatan: "Ban 80 cm ke atas atau ring R17–R20: mis. Wrangler, Defender, G-Class, FJ Cruiser, Prado, serta Jimny dan Katana yang memakai ban 32 inci ke atas"
     harga: 479000
     hargaNormal: 599000
+# Harga diskon (di bawah hargaNormal) berlaku sampai tanggal ini (pemilik, 12 Desember 2026).
+diskonSampai: 2027-03-31
 warna:
   - Hitam
 infoPesanan:

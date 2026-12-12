@@ -79,6 +79,8 @@ export function productJsonLd(
     nama: string; ringkasan: string; path: string; gambar: string[]; locale: Locale;
     /** Fixed price per cover size, in rupiah; hargaNormal is the struck-through regular price. */
     harga?: { nama: string; harga: number; hargaNormal?: number }[];
+    /** Last day the struck-through discount applies (Google: sale period end). */
+    diskonSampai?: Date;
   },
 ): object {
   const url = abs(site, p.path);
@@ -108,6 +110,7 @@ export function productJsonLd(
                     price: h.hargaNormal,
                     priceCurrency: 'IDR',
                   },
+                  ...(p.diskonSampai ? { priceValidUntil: p.diskonSampai.toISOString().slice(0, 10) } : {}),
                 }
               : {}),
             url,
