@@ -43,6 +43,17 @@ describe('jsonld', () => {
     expect(p).not.toHaveProperty('offers');
     const priced: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id', harga: [{ nama: 'Kecil', harga: 799000 }] });
     expect(priced.offers).toEqual([{ '@type': 'Offer', name: 'Kecil', price: 799000, priceCurrency: 'IDR', url: 'https://x.com/produk/n/', seller: { '@id': 'https://x.com/#organization' } }]);
+    // A struck-through regular price goes in a StrikethroughPrice spec; the current price stays plain.
+    const coret: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id', harga: [{ nama: 'Kecil', harga: 429000, hargaNormal: 549000 }] });
+    expect(coret.offers[0].price).toBe(429000);
+    expect(coret.offers[0]).not.toHaveProperty('priceType');
+    expect(coret.offers[0].priceSpecification).toEqual({
+      '@type': 'UnitPriceSpecification',
+      priceType: 'https://schema.org/StrikethroughPrice',
+      price: 549000,
+      priceCurrency: 'IDR',
+    });
+    expect(priced.offers[0]).not.toHaveProperty('priceSpecification');
     expect(p.brand['@id']).toBe('https://x.com/#organization');
     expect(p.url).toBe('https://x.com/produk/n/');
     expect(p.image[0]).toBe('https://x.com/a.png');

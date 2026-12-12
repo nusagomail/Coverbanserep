@@ -213,6 +213,7 @@ describe('pages', () => {
         if (data['@type'] === 'Product') {
           expect(data.offers.map((o: { price: number }) => o.price), f).toEqual([429000, 479000]);
           expect(data.offers.every((o: { priceCurrency: string }) => o.priceCurrency === 'IDR'), f).toBe(true);
+          expect(data.offers.map((o: { priceSpecification?: { price: number } }) => o.priceSpecification?.price), f).toEqual([549000, 599000]);
         } else expect(b.text, f).not.toMatch(/"offers"|"price"/);
       }
     }

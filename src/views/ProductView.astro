@@ -131,7 +131,7 @@ const jsonld = [
     path,
     gambar: data.gambar.map((g) => g.src.src),
     locale,
-    harga: data.varian.map((v) => ({ nama: v.nama, harga: v.harga })),
+    harga: data.varian.map((v) => ({ nama: v.nama, harga: v.harga, hargaNormal: v.hargaNormal })),
   }),
   breadcrumbJsonLd(site, crumbs),
   faqJsonLd(data.faq),
