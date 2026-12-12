@@ -15,7 +15,7 @@ test('product page asks about the product on WhatsApp', async ({ page }) => {
   expect(await waText(ask)).toContain('*Cover Ban Serep Premium*');
 
   // Hero image is the LCP candidate: eager + high priority.
-  const hero = page.locator('main figure img').first();
+  const hero = page.locator('main [data-slider-track] img').first();
   await expect(hero).toHaveAttribute('loading', 'eager');
   await expect(hero).toHaveAttribute('fetchpriority', 'high');
 });
@@ -127,4 +127,37 @@ test('unknown url shows the bilingual 404 page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halaman Tidak Ditemukan');
   await expect(page.getByRole('link', { name: 'Kembali ke Beranda' })).toHaveAttribute('href', '/');
   await expect(page.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/en/');
+});
+
+test('product photos are a slider: arrows, counter, thumbnails, keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/produk/cover-ban-serep-premium/');
+  const track = page.locator('[data-slider-track]');
+  const count = page.locator('[data-slider-count]');
+  const n = await track.locator('> li').count();
+  expect(n).toBeGreaterThan(1);
+  await expect(count).toHaveText(`1 / ${n}`);
+  await expect(page.getByRole('button', { name: 'Foto sebelumnya' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Foto berikutnya' }).click();
+  await expect(count).toHaveText(`2 / ${n}`);
+  await expect(page.locator('[data-slider-thumb="1"]')).toHaveAttribute('aria-current', 'true');
+  await page.locator(`[data-slider-thumb="${n - 1}"]`).click();
+  await expect(count).toHaveText(`${n} / ${n}`);
+  await expect(page.getByRole('button', { name: 'Foto berikutnya' })).toBeDisabled();
+  await track.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(count).toHaveText(`${n - 1} / ${n}`);
+  // One slide fills the track; the page itself never scrolls sideways.
+  const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  expect(sw).toBeLessThanOrEqual(cw);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('slider still swipes: thumbnails are links, arrows stay hidden', async ({ page }) => {
+    await page.goto('/produk/cover-ban-serep-premium/');
+    await expect(page.locator('[data-slider-prev]')).toBeHidden();
+    await expect(page.locator('a[href="#foto-2"]')).toBeVisible();
+    await expect(page.locator('#foto-2 img')).toHaveCount(1);
+  });
 });

@@ -42,6 +42,11 @@ export const id = {
     en: 'English',
   },
   product: {
+    gallery: 'Galeri foto produk',
+    galleryPrev: 'Foto sebelumnya',
+    galleryNext: 'Foto berikutnya',
+    galleryThumbs: 'Pilih foto',
+    galleryPhoto: 'Foto {i} dari {n}',
     from: 'Mulai',
     uses: 'Cocok untuk',
     features: 'Bahan dan detail',
