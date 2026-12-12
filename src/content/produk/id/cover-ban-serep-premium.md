@@ -64,11 +64,13 @@ varian:
   - ukuran: kecil
     nama: Ukuran Kecil
     catatan: "Ban di bawah 80 cm, ring R15–R16: mis. Jimny, Katana, Escudo, Grand Vitara, Rush lama, dan Terios lama"
-    harga: 549000
+    harga: 429000
+    hargaNormal: 549000
   - ukuran: besar
     nama: Ukuran Besar
     catatan: "Ban 80 cm ke atas atau ring R17–R20: mis. Wrangler, Defender, G-Class, FJ Cruiser, Prado, serta Jimny dan Katana yang memakai ban 32 inci ke atas"
-    harga: 659000
+    harga: 479000
+    hargaNormal: 599000
 warna:
   - Hitam
 infoPesanan:
@@ -88,7 +90,7 @@ faq:
   - tanya: Apa perbedaan cover ban serep ukuran Kecil dan Besar?
     jawab: Ukuran Kecil ditujukan untuk ban berdiameter di bawah 80 cm, umumnya pada velg R15–R16. Ukuran Besar ditujukan untuk ban berdiameter 80 cm ke atas, umumnya pada velg R17–R20. Diameter ban tetap perlu diperiksa untuk memastikan pilihan yang tepat.
   - tanya: Berapa harga cover ban serep premium?
-    jawab: Harga cover ban serep premium adalah Rp 549.000 untuk Ukuran Kecil dan Rp 659.000 untuk Ukuran Besar.
+    jawab: Harga cover ban serep premium adalah Rp 429.000 untuk Ukuran Kecil (harga normal Rp 549.000) dan Rp 479.000 untuk Ukuran Besar (harga normal Rp 599.000).
   - tanya: Apakah cover ban serep bisa dicetak dengan logo sendiri?
     jawab: Bisa. Cover dapat diberi logo komunitas, nama, monogram, atau desain pilihan Anda. Mockup akan dikirim untuk diperiksa sebelum produksi.
   - tanya: Apakah cetak logo dikenakan biaya tambahan?

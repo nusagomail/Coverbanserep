@@ -31,7 +31,7 @@ const produk = defineCollection({
       aplikasi: z.array(z.string()).min(3),
       fitur: z.array(z.string()).min(4),
       /**
-       * Cover sizes with their fixed price: kecil first, then besar. Which size a tire takes is worked out
+       * Cover sizes with their price (and optional struck-through regular price): kecil first, then besar. Which size a tire takes is worked out
        * in src/data/ukuran-ban.ts (ukuranCover). Each size gets its own WhatsApp order button.
        */
       varian: z
@@ -41,8 +41,11 @@ const produk = defineCollection({
             nama: z.string(),
             catatan: z.string().optional(),
             harga: z.number().int().positive(),
+            /** Regular price shown struck through before harga; must be higher than harga. */
+            hargaNormal: z.number().int().positive().optional(),
           }),
         )
+        .refine((v) => v.every((x) => !x.hargaNormal || x.hargaNormal > x.harga), 'hargaNormal must be higher than harga')
         .refine((v) => v.map((x) => x.ukuran).join() === ukuranCoverList.join(), 'varian must be kecil then besar'),
       warna: z.array(z.string()).min(1),
       infoPesanan: z.array(z.string()).min(3),

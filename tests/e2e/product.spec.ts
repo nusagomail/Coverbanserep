@@ -29,12 +29,12 @@ test('each size opens WhatsApp with a pre-filled order, without a form', async (
   const besar = box.locator('[data-ukuran="besar"]').getByRole('link', { name: 'Pesan Ukuran Besar via WhatsApp' });
   await expect(kecil).toBeVisible();
   await expect(besar).toHaveAttribute('target', '_blank');
-  await expect(box.locator('[data-ukuran="kecil"]')).toContainText('Rp 549.000');
-  await expect(box.locator('[data-ukuran="besar"]')).toContainText('Rp 659.000');
+  await expect(box.locator('[data-ukuran="kecil"]')).toContainText('Rp 429.000');
+  await expect(box.locator('[data-ukuran="besar"]')).toContainText('Rp 479.000');
 
-  expect(await waText(kecil)).toContain('*Cover Ban Serep Premium*\nUkuran cover: Ukuran Kecil\nWarna: Hitam\nHarga: Rp 549.000\nJumlah: 1');
+  expect(await waText(kecil)).toContain('*Cover Ban Serep Premium*\nUkuran cover: Ukuran Kecil\nWarna: Hitam\nHarga: Rp 429.000\nJumlah: 1');
   const msg = await waText(besar);
-  expect(msg).toContain('Ukuran cover: Ukuran Besar\nWarna: Hitam\nHarga: Rp 659.000');
+  expect(msg).toContain('Ukuran cover: Ukuran Besar\nWarna: Hitam\nHarga: Rp 479.000');
   expect(msg).toContain('*Data pengiriman*\nNama penerima: ');
 });
 
@@ -77,8 +77,8 @@ test('home shows both sizes with prices and the one product', async ({ page }) =
   await expect(page).toHaveURL(/#ukuran$/);
   const sizes = page.locator('#ukuran li');
   await expect(sizes).toHaveCount(2);
-  await expect(sizes.nth(0)).toContainText('Rp 549.000');
-  await expect(sizes.nth(1)).toContainText('Rp 659.000');
+  await expect(sizes.nth(0)).toContainText('Rp 429.000');
+  await expect(sizes.nth(1)).toContainText('Rp 479.000');
   const rows = page.locator('#produk li');
   await expect(rows).toHaveCount(1);
   await rows.nth(0).getByRole('link', { name: 'Cover Ban Serep Premium', exact: true }).click();

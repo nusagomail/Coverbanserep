@@ -64,11 +64,13 @@ varian:
   - ukuran: kecil
     nama: Small
     catatan: "Tires under 80 cm on R15–R16 rims: e.g. Jimny, Katana, Escudo, Grand Vitara, older Rush and Terios"
-    harga: 549000
+    harga: 429000
+    hargaNormal: 549000
   - ukuran: besar
     nama: Large
     catatan: "Tires 80 cm or more, or on R17–R20 rims: e.g. Wrangler, Defender, G-Class, FJ Cruiser, Prado, plus a Jimny or Katana on 32-inch or larger tires"
-    harga: 659000
+    harga: 479000
+    hargaNormal: 599000
 warna:
   - Black
 infoPesanan:
@@ -88,7 +90,7 @@ faq:
   - tanya: What is the difference between the Small and Large covers?
     jawab: The Small cover is for tires under 80 cm across, usually on R15–R16 rims. The Large cover is for tires 80 cm across or more, usually on R17–R20 rims. The tire diameter still needs checking to be sure of the right choice.
   - tanya: How much is the premium spare tire cover?
-    jawab: The premium spare tire cover costs Rp 549.000 for the Small size and Rp 659.000 for the Large size.
+    jawab: The premium spare tire cover costs Rp 429.000 for the Small size (regular price Rp 549.000) and Rp 479.000 for the Large size (regular price Rp 599.000).
   - tanya: Can the spare tire cover be printed with my own logo?
     jawab: Yes. The cover can carry a club logo, a name, a monogram or a design of your choice. We send a mockup for you to check before production.
   - tanya: Is there an extra charge for logo printing?

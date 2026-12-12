@@ -178,7 +178,12 @@ describe('pages', () => {
       expect(doc.querySelectorAll('form, input, select, textarea').length, f).toBe(0);
       for (const box of doc.querySelectorAll('[data-order]')) box.remove();
       const main = doc.querySelector('main')?.text ?? '';
-      if (withPrices.has(f)) for (const p of ['Rp 549.000', 'Rp 659.000']) expect(main, f).toContain(p);
+      if (withPrices.has(f)) {
+        for (const p of ['Rp 429.000', 'Rp 479.000']) expect(main, f).toContain(p);
+        // Struck-through regular prices sit in <s>, next to the price that applies.
+        const coret = doc.querySelectorAll('main s').map((s) => s.text.trim());
+        expect(coret, f).toEqual(expect.arrayContaining(['Rp 549.000', 'Rp 599.000']));
+      }
       else expect(main, f).not.toMatch(price);
       expect(doc.querySelector('meta[name="description"]')?.getAttribute('content') ?? '', f).not.toMatch(price);
       expect(doc.querySelector('title')?.text ?? '', f).not.toMatch(price);
@@ -188,9 +193,10 @@ describe('pages', () => {
       const en = f.startsWith('en/');
       const box = doc.querySelector('[data-order]')!;
       expect(box, f).toBeTruthy();
-      for (const [ukuran, harga] of [['kecil', 'Rp 549.000'], ['besar', 'Rp 659.000']]) {
+      for (const [ukuran, harga, coret] of [['kecil', 'Rp 429.000', 'Rp 549.000'], ['besar', 'Rp 479.000', 'Rp 599.000']]) {
         const card = box.querySelector(`[data-ukuran="${ukuran}"]`)!;
         expect(card.text, `${f}: ${ukuran}`).toContain(harga);
+        expect(card.querySelector('s')?.text.trim(), `${f}: ${ukuran}`).toBe(coret);
         const link = card.querySelector('a[href^="https://wa.me/"]')!;
         expect(link.text, `${f}: ${ukuran}`).toMatch(en ? /^\s*Order the (Small|Large) cover on WhatsApp\s*$/ : /^\s*Pesan Ukuran (Kecil|Besar) via WhatsApp\s*$/);
         const text = new URL(link.getAttribute('href')!).searchParams.get('text') ?? '';
@@ -203,7 +209,7 @@ describe('pages', () => {
       for (const b of loadHtml(f).querySelectorAll('script[type="application/ld+json"]')) {
         const data = JSON.parse(b.text);
         if (data['@type'] === 'Product') {
-          expect(data.offers.map((o: { price: number }) => o.price), f).toEqual([549000, 659000]);
+          expect(data.offers.map((o: { price: number }) => o.price), f).toEqual([429000, 479000]);
           expect(data.offers.every((o: { priceCurrency: string }) => o.priceCurrency === 'IDR'), f).toBe(true);
         } else expect(b.text, f).not.toMatch(/"offers"|"price"/);
       }
