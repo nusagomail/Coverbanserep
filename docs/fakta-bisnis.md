@@ -20,6 +20,8 @@ Bila pemilik menjawab pertanyaan terbuka, pindahkan jawabannya ke bagian "Sudah 
   sebelumnya Rp 799.000 dan Rp 999.000).
 - Ukuran Besar untuk ban berdiameter 80 cm (800 mm) ke atas atau ring R17–R20, selain itu Ukuran Kecil
   (aturan di `src/data/ukuran-ban.ts`).
+- Jimny dan Katana dengan ban standar masuk Ukuran Kecil; yang sudah memakai ban besar 32 inci ke atas masuk
+  Ukuran Besar (pemilik, 12 Desember 2026). Tidak ada daftar contoh mobil lain di luar yang sudah tertulis.
 - Cetak logo/desain sendiri gratis.
 - Tidak ada potongan kamera mundur atau lampu rem ketiga.
 - Gratis ongkir ke seluruh Jawa dan Bali. Di luar Jawa dan Bali ongkir disubsidi Rp 25.000; sisanya dikonfirmasi

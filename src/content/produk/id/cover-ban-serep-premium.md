@@ -67,7 +67,7 @@ varian:
     harga: 549000
   - ukuran: besar
     nama: Ukuran Besar
-    catatan: "Ban 80 cm ke atas atau ring R17–R20: mis. Wrangler, Defender, G-Class, FJ Cruiser, Prado"
+    catatan: "Ban 80 cm ke atas atau ring R17–R20: mis. Wrangler, Defender, G-Class, FJ Cruiser, Prado, serta Jimny dan Katana yang memakai ban 32 inci ke atas"
     harga: 659000
 warna:
   - Hitam
