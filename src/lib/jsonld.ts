@@ -77,8 +77,8 @@ export function productJsonLd(
   site: URL,
   p: {
     nama: string; ringkasan: string; path: string; gambar: string[]; locale: Locale;
-    /** Fixed price per cover size, in rupiah. */
-    harga?: { nama: string; harga: number }[];
+    /** Fixed price per cover size, in rupiah; hargaNormal is the struck-through regular price. */
+    harga?: { nama: string; harga: number; hargaNormal?: number }[];
   },
 ): object {
   const url = abs(site, p.path);
@@ -99,6 +99,17 @@ export function productJsonLd(
             name: h.nama,
             price: h.harga,
             priceCurrency: 'IDR',
+            ...(h.hargaNormal
+              ? {
+                  // Google merchant listings: the regular price is a StrikethroughPrice spec, the sale price stays in `price`.
+                  priceSpecification: {
+                    '@type': 'UnitPriceSpecification',
+                    priceType: 'https://schema.org/StrikethroughPrice',
+                    price: h.hargaNormal,
+                    priceCurrency: 'IDR',
+                  },
+                }
+              : {}),
             url,
             seller: { '@id': orgId(site) },
           })),
