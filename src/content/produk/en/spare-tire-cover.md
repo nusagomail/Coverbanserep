@@ -71,6 +71,8 @@ varian:
     catatan: "Tires 80 cm or more, or on R17–R20 rims: e.g. Wrangler, Defender, G-Class, FJ Cruiser, Prado, plus a Jimny or Katana on 32-inch or larger tires"
     harga: 479000
     hargaNormal: 599000
+# Harga diskon (di bawah hargaNormal) berlaku sampai tanggal ini (pemilik, 12 Desember 2026).
+diskonSampai: 2027-03-31
 warna:
   - Black
 infoPesanan:

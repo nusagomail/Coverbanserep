@@ -54,6 +54,10 @@ describe('jsonld', () => {
       priceCurrency: 'IDR',
     });
     expect(priced.offers[0]).not.toHaveProperty('priceSpecification');
+    // The discount end date goes in priceValidUntil (Google merchant listings: sale period).
+    const sampai: any = productJsonLd(site, { nama: 'N', ringkasan: 'R', path: '/produk/n/', gambar: ['/a.png'], locale: 'id', harga: [{ nama: 'Kecil', harga: 429000, hargaNormal: 549000 }], diskonSampai: new Date('2027-03-31') });
+    expect(sampai.offers[0].priceValidUntil).toBe('2027-03-31');
+    expect(coret.offers[0]).not.toHaveProperty('priceValidUntil');
     expect(p.brand['@id']).toBe('https://x.com/#organization');
     expect(p.url).toBe('https://x.com/produk/n/');
     expect(p.image[0]).toBe('https://x.com/a.png');

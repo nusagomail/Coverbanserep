@@ -214,6 +214,13 @@ describe('pages', () => {
           expect(data.offers.map((o: { price: number }) => o.price), f).toEqual([429000, 479000]);
           expect(data.offers.every((o: { priceCurrency: string }) => o.priceCurrency === 'IDR'), f).toBe(true);
           expect(data.offers.map((o: { priceSpecification?: { price: number } }) => o.priceSpecification?.price), f).toEqual([549000, 599000]);
+          // A discount needs an end date; once it has passed, update varian (harga/hargaNormal) and diskonSampai.
+          const hariIni = new Date().toISOString().slice(0, 10);
+          for (const o of data.offers as { priceSpecification?: unknown; priceValidUntil?: string }[]) {
+            if (!o.priceSpecification) continue;
+            expect(o.priceValidUntil, `${f}: diskon tanpa diskonSampai`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+            expect(o.priceValidUntil! >= hariIni, `${f}: masa diskon berakhir ${o.priceValidUntil}; perbarui harga di frontmatter produk`).toBe(true);
+          }
         } else expect(b.text, f).not.toMatch(/"offers"|"price"/);
       }
     }

@@ -24,7 +24,7 @@ masuk ke `docs/fakta-bisnis.md`; cara kerja baru masuk ke file ini atau ke skill
   paragraf pembuka. Mengubah salah satunya berarti mengecek kata kuncinya.
 - **Harga** (Rp 429.000 / Rp 479.000, harga normal dicoret Rp 549.000 / Rp 599.000) hanya tampil di beranda, halaman produk (termasuk tombol pesan per ukuran dan FAQ), dan
   JSON-LD Product. Tidak boleh di `<title>`, meta description, halaman koleksi, blog, halaman lain, atau `llms.txt`.
-  Angka harga diambil dari `varian` di frontmatter produk.
+  Angka harga diambil dari `varian` di frontmatter produk; diskon berlaku sampai `diskonSampai` (31 Maret 2027).
 - **Data usaha** (WhatsApp, alamat, jam) hanya di `src/data/bisnis.ts`. Jangan menulis nomor atau alamat langsung.
 - **Keamanan dan performa**: tanpa atribut `style` inline, tanpa blok `<style>`, tanpa `unsafe-inline`
   (CSP dihasilkan `integrations/headers.ts`); JavaScript < 15 KB gzip per halaman; tanpa embed peta.

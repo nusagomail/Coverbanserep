@@ -47,6 +47,8 @@ const produk = defineCollection({
         )
         .refine((v) => v.every((x) => !x.hargaNormal || x.hargaNormal > x.harga), 'hargaNormal must be higher than harga')
         .refine((v) => v.map((x) => x.ukuran).join() === ukuranCoverList.join(), 'varian must be kecil then besar'),
+      /** Last day the discount (harga below hargaNormal) applies; after it the regular price returns. */
+      diskonSampai: z.coerce.date().optional(),
       warna: z.array(z.string()).min(1),
       infoPesanan: z.array(z.string()).min(3),
       faq: z.array(z.object({ tanya: z.string(), jawab: z.string() })).min(3).max(12),
